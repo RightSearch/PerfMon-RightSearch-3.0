@@ -1,0 +1,2 @@
+6d4e7388f918cfdde1e0d4c8102e40d1d35ef30e7f2de34e88dfe206b35ef506  jmeter-plugins-perfmon-3.0.1-local.jar
+b58d6d45d07649f3686aac0bb614e82b5ec5fc0d20026077a2e11ca0191ff09a  ServerAgent-Windows-Only-3.0.0.zip

@@ -1,0 +1,11 @@
+*.log
+*.tmp
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+.vscode/
+/target/
+/*/target/
+/plugin/target/
+/agent/target/

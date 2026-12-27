@@ -1,0 +1,44 @@
+# Changelog — RightSearch PerfMon 3.0
+
+## Client plugin 3.0.1-local
+
+- 初学者指标目录：只保留 6 个常用指标家族、11 个子项：
+  CPU（使用率/空闲率）、Memory（使用率%/已用量GB）、Swap（已用GB）、
+  Disks I/O（读/写速率 MB/s）、Network I/O（接/发速率 MB/s）、TCP（已建立/等待关闭）。
+- 中文/English 切换：标题、表头、指标和参数下拉、图标题、图例、错误提示同步。
+- 自动单位：CPU/内存使用率 `%`，内存容量 `GB`，磁盘/网络速率 `MB/s`，TCP 连接数。
+- 同一类别同单位的曲线画在一张图，短图例 `localhost（标签）`；Memory 使用率% 与容量GB 分图。
+- 旧四字段 `metricConnections` 保持兼容；旧计划非法参数自动归一、重复行去重、颜色重映射，
+  配置加载时写回 TestElement。
+- Agent 启动前 TCP 探测：未启动时 GUI 中英双语弹窗、CLI 双语 stdout/jmeter.log；
+  跳过本次采集，无 Java 异常堆栈；`testEnded` 及时释放 workerHost。
+- 错误面板浅红样式，成功采样自动清错。
+- 移除参数助手、模板按钮、独立自动配色按钮、Rows/Settings/Preview、Configure 和
+  Log/Display Only 控件；顶部仅保留动态双语标题。
+- 版本 3.0.1-local：删除使用说明/作者栏，恢复普通面板颜色；3.0.0-local 曾加入 RightSearch
+  初学者标题和更精简的指标。
+- 69 个 JUnit 测试通过；真实 `cmn-jmeter-0.7.jar` 运行探针通过。
+
+## ServerAgent Windows Only 3.0.0
+
+在 2.2.4 老插件兼容版（SIGAR → OSHI 6.6.5）基础上：
+
+- 支持 `interval:0.5`：小数秒解析，Worker 500ms，最小 100ms 钳制。
+- 支持 `unit=gb`：使用 long 因子（1024^3），避免 int 溢出；JMX divider 增加 long 重载。
+- Maven `modern` profile 构建版本 3.0.0、`agent.extensions=true`；`legacy` 仍可构建 2.2.4。
+- 启动日志：`ServerAgent Windows Only v3.0.0 started`；
+  2.2.4 收到 3.0.0 专用小数/GB 时安全回退并记录警告。
+- 164 个测试通过（与 2.2.4 共用同一套核心测试，按 edition 断言差异）。
+
+## Core OSHI migration (shared by 2.2.4 / 3.0.0)
+
+- 移除 SIGAR 依赖与 DLL；新增 OSHI 6.6.5、JNA、JNA Platform、SLF4J 依赖，打进 `lib/`。
+- 重写 `CPUTotalMetric`、`CPUProcMetric`、`MemTotalMetric`、`MemProcMetric`、`SwapMetric`、
+  `DiskIOMetric`、`NetworkIOMetric`、`TCPStatMetric` 及工厂/服务。
+- `OshiMetrics` 统一缓存系统信息；`MetricParamsOshi` 支持 `pid/name`、常用 PTQL 子集、
+  `disk/fs/iface` 选择器；非法参数返回 NaN，不再崩溃。
+- CPU Windows `system` 合并 SYSTEM+IRQ+SOFTIRQ，首样本为0；网络速率用真实纳秒差分；
+  内存 `used=total-available`；磁盘/网络指标修正原语义；无效行隔离。
+- `--release 8`、Maven compiler 3.13.0、surefire 3.2.5、阿里云镜像 settings.xml。
+- 164 tests on both editions；真实 Agent 启动、Socket 探测、原版插件2.1+2.2.4 兼容验证、
+  新插件3.0.1+3.0.0 实际联调（5系列×8样本，中位间隔约511ms）。
