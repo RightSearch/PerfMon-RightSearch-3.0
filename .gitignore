@@ -5,6 +5,7 @@
 .DS_Store
 Thumbs.db
 .vscode/
+/dist/
 /target/
 /*/target/
 /plugin/target/

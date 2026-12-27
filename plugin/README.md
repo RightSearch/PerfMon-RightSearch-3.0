@@ -105,7 +105,7 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 - 安装：把 `target/jmeter-plugins-perfmon-3.0.1-local.jar` 复制到
   `$JMETER_HOME/lib/ext/`，同时确保 `$JMETER_HOME/lib/` 中存在公共库
   `jmeter-plugins-cmn-jmeter-0.7.jar`（包含 `CorrectedResultCollector`）和
-  `perfmon-2.2.2.jar`；仓库 `dist/PerfMon-Plugin-3.0.1-Bundle.zip` 已打包好三者。
+  `perfmon-2.2.2.jar`；GitHub Releases 的 `PerfMon-Plugin-3.0.1-Bundle.zip` 已打包好三者。
   删除旧的 PerfMon 插件，只保留一份本插件，然后重启 JMeter。
 
 ## 已知限制

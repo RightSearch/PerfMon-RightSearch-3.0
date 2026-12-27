@@ -10,7 +10,7 @@ ServerAgent 3.0.0.
 - `ServerAgent-Windows-Only-3.0.0.zip`
 - `PerfMon-Plugin-3.0.1-Bundle.zip` — **推荐**；插件 JAR + 2 个必须的公共依赖，全新 JMeter 直接合并到 `lib/`
 - `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar` — 单独依赖文件，需放入 `$JMETER_HOME/lib/`
-- Checksums: `dist/SHA256SUMS.txt` in the source repository.
+- Checksums: `SHA256SUMS.txt` release asset. Source code only lives in the git repository.
 
 ## Highlights
 
