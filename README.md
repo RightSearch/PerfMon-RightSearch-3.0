@@ -16,6 +16,8 @@ Both source code and ready-to-use binaries are in this repository.
 
 - 客户端插件：[dist/jmeter-plugins-perfmon-3.0.1-local.jar](dist/jmeter-plugins-perfmon-3.0.1-local.jar)
 - 配套 Agent：[dist/ServerAgent-Windows-Only-3.0.0.zip](dist/ServerAgent-Windows-Only-3.0.0.zip)
+- **全新 JMeter 推荐下载完整插件包**：[dist/PerfMon-Plugin-3.0.1-Bundle.zip](dist/PerfMon-Plugin-3.0.1-Bundle.zip)
+  （包含插件 JAR + `jmeter-plugins-cmn-jmeter-0.7.jar` + `perfmon-2.2.2.jar`，避免缺少依赖）
 - GitHub Releases 页面会附带同样的两个文件；`dist/SHA256SUMS.txt` 提供校验值。
 - `dist/` 中放的是已经构建好的文件；源码分别在 `plugin/` 和 `agent/`。
 
@@ -78,13 +80,28 @@ startAgent.bat --tcp-port 4444 --udp-port 0
 
 ### 2. Install the JMeter plugin
 
-关闭 JMeter，把 `jmeter-plugins-perfmon-3.0.1-local.jar` 复制到：
+**全新 JMeter 不能只复制一个插件 JAR！** 插件还依赖两个公共库，否则打开旧计划会报
+`ClassNotFoundException: kg.apc.jmeter.vizualizers.CorrectedResultCollector`。
+
+推荐直接使用 `dist/PerfMon-Plugin-3.0.1-Bundle.zip`：关闭 JMeter，解压后把里面的 `lib` 文件夹
+合并复制到 `$JMETER_HOME`。等价的手动复制方式：
+
+```text
+dist/lib/jmeter-plugins-cmn-jmeter-0.7.jar  →  $JMETER_HOME/lib/
+dist/lib/perfmon-2.2.2.jar                  →  $JMETER_HOME/lib/
+dist/jmeter-plugins-perfmon-3.0.1-local.jar →  $JMETER_HOME/lib/ext/
+```
+
+插件 JAR 的单独路径：
 
 ```text
 $JMETER_HOME/lib/ext/
 ```
 
 删除旧的 PerfMon 插件 JAR（同一 JMeter 只保留一份 PerfMon 插件），重启 JMeter。
+
+`dist/lib/` 里的两个依赖 JAR 也作为独立 Release 附件提供，若你已从别处安装过
+`jmeter-plugins-cmn-jmeter-0.7.jar` 与 `perfmon-2.2.2.jar`，可只替换插件 JAR。
 
 ### 3. Add the listener and run
 
@@ -120,6 +137,9 @@ PerfMon Metrics Collector — modified by RightSearch for beginners
 ├─ dist/
 │  ├─ jmeter-plugins-perfmon-3.0.1-local.jar
 │  ├─ ServerAgent-Windows-Only-3.0.0.zip
+│  ├─ PerfMon-Plugin-3.0.1-Bundle.zip
+│  ├─ lib/jmeter-plugins-cmn-jmeter-0.7.jar
+│  ├─ lib/perfmon-2.2.2.jar
 │  └─ SHA256SUMS.txt
 ├─ settings.xml                  阿里云 Maven 镜像配置
 ├─ CHANGELOG.md

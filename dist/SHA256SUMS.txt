@@ -1,2 +1,5 @@
 6d4e7388f918cfdde1e0d4c8102e40d1d35ef30e7f2de34e88dfe206b35ef506  jmeter-plugins-perfmon-3.0.1-local.jar
 b58d6d45d07649f3686aac0bb614e82b5ec5fc0d20026077a2e11ca0191ff09a  ServerAgent-Windows-Only-3.0.0.zip
+26c304faf602a6bafaaa6ddc6f923612d3f9eb60cf3e5ac4421db06f657158be  PerfMon-Plugin-3.0.1-Bundle.zip
+98124a4ea7c68f099835a00d91ce84b3d0e537d88dd4ca63ba8af704193bf3e6  lib\jmeter-plugins-cmn-jmeter-0.7.jar
+0c5212869802d71d3c88a8c4d357f34f15bead3b3fa94727b6404928d78a5d3e  lib\perfmon-2.2.2.jar

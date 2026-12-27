@@ -2,6 +2,10 @@
 
 ## Client plugin 3.0.1-local
 
+- **安装依赖说明（packaging fix）**：全新 JMeter 除 `jmeter-plugins-perfmon-3.0.1-local.jar`
+  外还需要公共库 `jmeter-plugins-cmn-jmeter-0.7.jar`（包含 `CorrectedResultCollector`）与
+  `perfmon-2.2.2.jar`，分别放 `lib/`，插件放 `lib/ext/`。新增
+  `dist/PerfMon-Plugin-3.0.1-Bundle.zip`，包含三者及安装说明。
 - 初学者指标目录：只保留 6 个常用指标家族、11 个子项：
   CPU（使用率/空闲率）、Memory（使用率%/已用量GB）、Swap（已用GB）、
   Disks I/O（读/写速率 MB/s）、Network I/O（接/发速率 MB/s）、TCP（已建立/等待关闭）。

@@ -8,6 +8,8 @@ ServerAgent 3.0.0.
 
 - `jmeter-plugins-perfmon-3.0.1-local.jar`
 - `ServerAgent-Windows-Only-3.0.0.zip`
+- `PerfMon-Plugin-3.0.1-Bundle.zip` — **推荐**；插件 JAR + 2 个必须的公共依赖，全新 JMeter 直接合并到 `lib/`
+- `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar` — 单独依赖文件，需放入 `$JMETER_HOME/lib/`
 - Checksums: `dist/SHA256SUMS.txt` in the source repository.
 
 ## Highlights
@@ -42,8 +44,11 @@ ServerAgent 3.0.0.
 
 1. 解压 `ServerAgent-Windows-Only-3.0.0.zip`，运行
    `startAgent.bat --tcp-port 4444 --udp-port 0`（需要 Java 8+）。
-2. 关闭 JMeter，把 `jmeter-plugins-perfmon-3.0.1-local.jar` 放进
-   `$JMETER_HOME/lib/ext/`，删除旧的 PerfMon 插件 JAR，重启 JMeter。
+2. 关闭 JMeter。全新 JMeter 推荐下载 `PerfMon-Plugin-3.0.1-Bundle.zip`，解压后把其中
+   `lib` 文件夹合并到 `$JMETER_HOME`。等价手动操作：`jmeter-plugins-cmn-jmeter-0.7.jar`
+   和 `perfmon-2.2.2.jar` 放 `$JMETER_HOME/lib/`，`jmeter-plugins-perfmon-3.0.1-local.jar`
+   放 `$JMETER_HOME/lib/ext/`。删除旧的 PerfMon 插件 JAR，重启 JMeter。
+   只复制插件 JAR 会因缺少 `CorrectedResultCollector` 而无法打开旧计划。
 3. 添加监听器 `PerfMon Metrics Collector — modified by RightSearch for beginners`，
    填 `localhost:4444`，选择指标和刷新间隔后运行。
 
@@ -51,8 +56,10 @@ ServerAgent 3.0.0.
 
 1. Extract `ServerAgent-Windows-Only-3.0.0.zip` and run
    `startAgent.bat --tcp-port 4444 --udp-port 0` on Windows (Java 8+).
-2. Put `jmeter-plugins-perfmon-3.0.1-local.jar` into `$JMETER_HOME/lib/ext/`,
-   remove old PerfMon plugin JARs, restart JMeter.
+2. Close JMeter. For a fresh JMeter use `PerfMon-Plugin-3.0.1-Bundle.zip`: extract it and
+   merge its `lib` folder into `$JMETER_HOME` (it contains the plugin in `lib/ext/` and the
+   two required dependencies `jmeter-plugins-cmn-jmeter-0.7.jar` and `perfmon-2.2.2.jar`
+   in `lib/`). Remove old PerfMon plugin JARs, restart JMeter.
 3. Add `PerfMon Metrics Collector — modified by RightSearch for beginners`, enter
    `localhost:4444`, choose a metric/parameter and run the test.
 
