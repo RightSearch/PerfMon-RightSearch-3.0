@@ -13,6 +13,15 @@ GitHub Releases，不提交到 Git 仓库。
 
 ---
 
+## Preview / 界面效果
+
+![PerfMon RightSearch 功能标注效果图](docs/preview.png)
+
+*功能标注图：可以切换语言、修改曲线标签和颜色、添加多台服务器、放大或缩小图表。
+最新版本的实际界面截图见 [plugin/docs/perfmon-ui-preview.png](plugin/docs/perfmon-ui-preview.png)。*
+
+---
+
 ## Download / 直接下载
 
 **所有可运行文件只放在 [GitHub Releases](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/latest)，
