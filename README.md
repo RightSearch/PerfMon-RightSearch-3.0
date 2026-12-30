@@ -9,6 +9,12 @@ A beginner-friendly JMeter PerfMon client plugin, together with its matching Win
 
 ---
 
+## Background and disclaimer
+
+This project is a beginner-oriented modification by **RightSearch** based on the open-source projects [undera/perfmon-agent](https://github.com/undera/perfmon-agent) and [undera/jmeter-plugins](https://github.com/undera/jmeter-plugins). Its purpose is to make PerfMon monitoring easier to install and use for newcomers. Even though tools such as InfluxDB and Prometheus are very powerful, beginners can still find their configuration and usage overwhelming; this project offers a simpler, more direct starting point. We gratefully acknowledge all upstream authors and contributors. This project is not affiliated with or endorsed by the upstream projects, the Apache Software Foundation or the vendors of the tools mentioned above. If any content or code unintentionally infringes your rights, please open a GitHub Issue in this repository; the relevant content will be removed or corrected as soon as possible after verification.
+
+---
+
 ## Preview
 
 ![PerfMon RightSearch feature overview](docs/preview.png)
@@ -23,13 +29,15 @@ All installable packages are published on [GitHub Releases](https://github.com/R
 
 The repository publishes **one current release and one legacy release**. **Install only one edition in a given JMeter copy and do not mix JARs from different editions.**
 
-### Current release V3.0.3 — Windows installer with bundled ServerAgent (recommended)
+Naming: first edition **V3.0.0** (legacy modular), second edition **V3.0.1** (single-file manual install, superseded), third edition **V3.0.2** (current complete Windows installer).
 
-Release: [V3.0.3](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3)
+### Third edition V3.0.2 — Windows installer with bundled ServerAgent and Java runtime (recommended)
 
-- **Complete Windows installer**: [PerfMon-RightSearch-3.0.3-Windows-Installer.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.3/PerfMon-RightSearch-3.0.3-Windows-Installer.zip)
+Release: [V3.0.2](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2)
+
+- **Complete Windows installer**: [PerfMon-RightSearch-3.0.2-Windows-Installer.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/PerfMon-RightSearch-3.0.2-Windows-Installer.zip)
   Extract the ZIP and double-click `Install-PerfMon-English.bat` (English UI) or `Install-PerfMon-Chinese.bat` (中文界面). The installer finds JMeter, moves old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\` (a reversible backup, not deletion), then installs the all-in-one JAR. **No need to identify or manually delete the old PerfMon plugin.**
-- **Everything included**: the ZIP contains the all-in-one plugin JAR (`jmeter-plugins-perfmon-3.0.1-all-in-one.jar`) and the matching `ServerAgent-Windows-Only-3.0.0.zip`. During startup the installer shows bilingual instructions for starting and using ServerAgent.
+- **Everything included**: the ZIP contains the all-in-one plugin JAR (`jmeter-plugins-perfmon-3.0.1-all-in-one.jar`) and the matching `ServerAgent-Windows-Only-3.0.0.zip`. ServerAgent includes its own minimal Java runtime, so **no local JDK/JRE is required** for beginners. During startup the installer shows ServerAgent instructions in the language selected by the `.bat`.
 - **Checksums**: `SHA256SUMS.txt`
 
 ### Legacy release V3.0.0 — Modular installation (kept for existing setups)
@@ -47,7 +55,7 @@ Source builds output to `plugin/target/` and `agent/target/`; both directories a
 
 | Edition / client plugin | Recommended ServerAgent | Notes |
 |---|---|---|
-| **V3.0.3** Windows Installer | Bundled `ServerAgent-Windows-Only-3.0.0.zip` | Automatically backs up old `*perfmon*.jar` files, installs the all-in-one JAR, and prints a bilingual ServerAgent guide |
+| **Third edition V3.0.2** Windows Installer | Bundled `ServerAgent-Windows-Only-3.0.0.zip` (with minimal Java runtime) | Automatically backs up old `*perfmon*.jar` files, installs the all-in-one JAR, and prints a ServerAgent guide in the selected language |
 | **V3.0.0** `jmeter-plugins-perfmon-3.0.1-local.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | Modular plugin; requires the two dependency JARs (or use the V3.0.0 Bundle) |
 | Original PerfMon client 2.1 / 2.2.x | `ServerAgent-Win10-Win11-Fix` 2.2.4 | Original protocol: integer-second refresh and b/kb/mb units |
 
@@ -78,6 +86,7 @@ Source builds output to `plugin/target/` and `agent/target/`; both directories a
 - CPU, Memory, Swap, Disk I/O, Network I/O and TCP metrics were rewritten on OSHI while preserving the original text protocol.
 - Compared with 2.2.4, 3.0.0 adds fractional seconds `interval:0.5` (500 ms worker, minimum 100 ms) and `unit=gb` (long arithmetic to avoid int overflow).
 - Compiled for Java 8 (`--release 8`); runtime validation was performed on Windows with JDK 17.
+- **Zero-install runtime for beginners**: the GitHub Release Windows package embeds a minimal `jlink` Java runtime built from Eclipse Temurin JDK 21.0.13.1+2. `startAgent.bat` automatically uses the bundled runtime, so no local JDK/JRE is required. The runtime is not committed to Git; see `agent/RUNTIME-NOTICE.txt`.
 - The 2.2.4 edition keeps the original protocol; 3.0-only fractional/GB parameters are handled with a safe fallback and a warning.
 
 More details: [CHANGELOG.md](CHANGELOG.md).
@@ -88,7 +97,7 @@ More details: [CHANGELOG.md](CHANGELOG.md).
 
 ### 1. Start ServerAgent 3.0.0
 
-Java 8 or later is required. Extract `ServerAgent-Windows-Only-3.0.0.zip` on Windows and run from the extracted directory:
+The bundled ServerAgent includes a minimal Java runtime, so **no separate JDK/JRE installation is required**. Extract `ServerAgent-Windows-Only-3.0.0.zip` to a simple path such as `D:\ServerAgent-3.0.0` (prefer ASCII, without spaces or unusual symbols) and run from the extracted directory:
 
 ```bat
 startAgent.bat --tcp-port 4444 --udp-port 0
@@ -98,13 +107,13 @@ For a remote server, allow inbound TCP 4444 in that server's firewall.
 
 ### 2. Install the JMeter plugin
 
-#### Current release V3.0.3 — Windows installer with bundled ServerAgent (recommended)
+#### Third edition V3.0.2 — Windows installer with bundled ServerAgent and Java runtime (recommended)
 
 1. Close JMeter.
-2. Download `PerfMon-RightSearch-3.0.3-Windows-Installer.zip` from the [V3.0.3 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3) and **extract it** (do not run from inside the ZIP).
+2. Download `PerfMon-RightSearch-3.0.2-Windows-Installer.zip` from the [V3.0.2 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2) and **extract it** (do not run from inside the ZIP).
 3. Double-click `Install-PerfMon-English.bat` for an English UI, or `Install-PerfMon-Chinese.bat` for a Chinese UI. It searches for JMeter automatically; if not found, enter the JMeter path when prompted or drag the JMeter folder onto the `.bat`.
 4. The installer moves old `*perfmon*.jar` files to `$JMETER_HOME\backup\PerfMon-RightSearch\<timestamp>\` (not deleted) and installs `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` into `lib\ext\`.
-5. At startup the installer also displays bilingual ServerAgent instructions. The Agent ZIP `ServerAgent-Windows-Only-3.0.0.zip` is inside the installer folder: extract it to a separate folder, run `startAgent.bat --tcp-port 4444 --udp-port 0`, then use `localhost:4444` for a local Agent or `<server-ip>:4444` for a remote one. Allow inbound TCP 4444 on a remote Windows server.
+5. At startup the installer also displays ServerAgent instructions in the language you selected. The Agent ZIP `ServerAgent-Windows-Only-3.0.0.zip` is inside the installer folder: extract it to a separate folder (for example `D:\ServerAgent-3.0.0`; avoid Chinese characters, spaces or unusual symbols in the path), run `startAgent.bat --tcp-port 4444 --udp-port 0`, then use `localhost:4444` for a local Agent or `<server-ip>:4444` for a remote one. The bundled runtime is used automatically, so no local Java is needed. Allow inbound TCP 4444 on a remote Windows server.
 6. Restart JMeter. To restore the old plugin later, remove the all-in-one JAR and copy the backed-up JARs back to `lib\ext\`.
 
 #### Legacy release V3.0.0 — modular installation (kept for existing setups)
@@ -194,7 +203,7 @@ All **69 client tests** and **164 Agent tests per edition** pass.
 ## Validation summary
 
 - 69 client JUnit tests pass; each Agent edition (2.2.4 and 3.0.0) passes 164 tests.
-- Current and legacy editions tested separately: the V3.0.3 installer backed up an old PerfMon JAR on a JMeter 5.6.3 copy and ran an existing test plan successfully; the V3.0.0 modular installation still works. The V3.0.3 installer ZIP includes `ServerAgent-Windows-Only-3.0.0.zip` and prints its bilingual usage guide.
+- Current and legacy editions tested separately: the V3.0.2 installer backed up an old PerfMon JAR on a JMeter 5.6.3 copy and ran an existing test plan successfully; the V3.0.0 modular installation still works. The V3.0.2 installer ZIP includes `ServerAgent-Windows-Only-3.0.0.zip` with its own minimal Java runtime; the launcher started ServerAgent 3.0.0 successfully without using the system JDK.
 - Real JMeter CLI + ServerAgent 3.0.0: 5 metric series, 8 samples per series, median timestamp delta about 511 ms.
 - Original plugin 2.1 + Agent 2.2.4: 5 series, 20 samples, about 1 sample per second; compatibility verified.
 - Runtime validation passed with the actual `jmeter-plugins-cmn-jmeter-0.7.jar` classpath (compiled against 0.8; only common APIs are used).

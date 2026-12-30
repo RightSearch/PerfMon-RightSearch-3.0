@@ -19,6 +19,9 @@
         <file>
             <source>LICENSE</source>
         </file>
+        <file>
+            <source>RUNTIME-NOTICE.txt</source>
+        </file>
     </files>
 
     <fileSets>

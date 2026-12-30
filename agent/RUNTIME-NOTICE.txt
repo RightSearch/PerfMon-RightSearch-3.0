@@ -1,0 +1,23 @@
+Bundled Java runtime notice
+===========================
+
+The Windows ServerAgent release package includes a minimal runtime image generated
+with jlink from Eclipse Temurin JDK 21.0.13.1+2 (OpenJDK 21, Windows x64).
+
+Runtime source:
+https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2
+
+Modules included:
+java.base, java.desktop, java.logging, java.management, java.naming, java.sql
+
+The OpenJDK runtime is distributed under the GNU General Public License v2 with
+the Classpath Exception (GPLv2+CE). The runtime's own legal notices are included
+in runtime/legal/. The ServerAgent application remains under Apache License 2.0
+(see LICENSE).
+
+The bundled runtime is used by startAgent.bat when runtime\bin\java.exe exists.
+If the runtime is absent (for example in a source build), startAgent.bat falls
+back to a system Java 8+ installation.
+
+The runtime is included only in the GitHub Release package, not in the Git
+source repository.

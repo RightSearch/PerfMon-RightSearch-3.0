@@ -28,12 +28,9 @@ Agent application to access system metrics on remote machines.
 
 _You do not need any root/admin privilege_. You can just unzip the the ServerAgent-X.X.X.zip somewhere on the server. Then launch the agent using `startAgent.sh` script on Unix, or `startAgent.bat` script on Windows.
 
-The agent is compiled for Java 8 and needs JRE 8 or later to run it.
-Note you can create yourself the agent package which includes its own JRE 
-so you don't have to install java on the server (We tested it on windows platform).
-To do this, just create a JRE folder in the agent folder and copy one installed 
-JRE inside. Change the java command inside the .bat file to the path to the 
-java executable and it will work.
+The agent is compiled for Java 8. The GitHub Release Windows package includes a minimal Java runtime generated with `jlink` from Eclipse Temurin JDK 21 (Windows x64), so no separate JDK/JRE installation is required. `startAgent.bat` uses the bundled `runtime\bin\java.exe` automatically and falls back to system Java 8+ only if the runtime is absent (for example in a source build).
+
+For the best compatibility on Windows, extract the package to a simple path such as `D:\ServerAgent-3.0.0`; avoid deep folders containing Chinese characters, spaces or unusual symbols. The launcher quotes its paths, but a simple path avoids command-prompt and antivirus edge cases.
 
 ## Building From Source
 
@@ -47,6 +44,8 @@ mvn -s settings.xml -B -Plegacy clean package
 # New-plugin companion 3.0.0
 mvn -s settings.xml -B -Pmodern clean package
 ```
+
+The Maven build produces the source Agent package without a runtime; it needs system Java 8+. The GitHub Release package is additionally prepared with a jlink runtime generated from Eclipse Temurin JDK 21.0.13.1+2 using modules `java.base,java.desktop,java.logging,java.management,java.naming,java.sql`, `--strip-debug`, `--no-header-files`, `--no-man-pages` and `--compress=zip-6`. See `RUNTIME-NOTICE.txt`; the runtime's `legal/` files are included.
 
 The runnable distributions are `target/ServerAgent-Windows-Only-2.2.4.zip` and
 `target/ServerAgent-Windows-Only-3.0.0.zip`. They keep the original layout

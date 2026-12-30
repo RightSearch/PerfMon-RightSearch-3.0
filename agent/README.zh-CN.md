@@ -29,7 +29,9 @@
 startAgent.bat --tcp-port 4444 --udp-port 0
 ```
 
-Agent 使用 Java 8 字节码，运行时需要 Java 8 或更高版本。远程访问时，Windows 防火墙需放行 TCP 4444。
+Agent 使用 Java 8 字节码。GitHub Release 的 Windows 安装包已经内置一个用 Eclipse Temurin JDK 21（Windows x64）通过 `jlink` 生成的最小 Java 运行时，**不需要另外安装 JDK/JRE**；`startAgent.bat` 会自动使用 `runtime\bin\java.exe`，只有缺少内置运行时（例如从源码自行构建）时才回退到系统中的 Java 8+。远程访问时，Windows 防火墙需放行 TCP 4444。
+
+为避免命令行编码和杀毒软件等边界问题，建议解压到简单路径，例如 `D:\ServerAgent-3.0.0`；尽量不要放在含中文、空格或特殊符号的深层目录。启动脚本已正确引用带空格的路径，但简单路径对初学者更稳妥。
 
 ## 从源码构建
 
@@ -44,6 +46,8 @@ mvn -s settings.xml -B -Pmodern clean package
 ```
 
 输出文件为 `target/ServerAgent-Windows-Only-2.2.4.zip` 和 `target/ServerAgent-Windows-Only-3.0.0.zip`。目录布局保持原样（`ServerAgent.jar`、`CMDRunner.jar`、`startAgent.bat`、`lib/`），`lib/` 中已打包 OSHI、JNA、SLF4J，不包含 SIGAR DLL/JAR。
+
+Maven 构建得到的是不含运行时的源码包，需要系统 Java 8+；GitHub Release 包另外使用 Eclipse Temurin JDK 21.0.13.1+2 的 `jlink` 生成运行时：模块为 `java.base,java.desktop,java.logging,java.management,java.naming,java.sql`，参数为 `--strip-debug --no-header-files --no-man-pages --compress=zip-6`。许可信息见 `RUNTIME-NOTICE.txt` 及运行时自带的 `legal/` 目录。
 
 ## 使用说明
 

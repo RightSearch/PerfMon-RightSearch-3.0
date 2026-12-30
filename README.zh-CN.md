@@ -2,14 +2,16 @@
 
 [English](README.md) | **简体中文（当前）**
 
-A beginner-friendly JMeter PerfMon client plugin, together with its matching Windows ServerAgent.
-This repository contains source code, tests, build configuration and documentation. Ready-to-use
-packages are published on GitHub Releases.
-
 面向初学者的 JMeter PerfMon 性能监控插件及配套 Windows ServerAgent。本仓库提供**客户端插件与 Agent 源码、自动化测试、构建配置和说明文档**；可运行的 JAR/ZIP 安装包统一在 GitHub Releases 发布。
 
 > 当前版本线：客户端插件 `3.0.1-local` + ServerAgent Windows Only `3.0.0`。  
 > 原版客户端兼容的 ServerAgent 2.2.4 维护在独立仓库：[ServerAgent-Win10-Win11-Fix](https://github.com/RightSearch/ServerAgent-Win10-Win11-Fix)。
+
+---
+
+## 背景与免责声明
+
+本项目由 **RightSearch** 基于开源项目 [undera/perfmon-agent](https://github.com/undera/perfmon-agent) 与 [undera/jmeter-plugins](https://github.com/undera/jmeter-plugins) 修改，面向 JMeter 初学者，目标是降低 PerfMon 性能监控的安装和使用门槛。即使 InfluxDB、Prometheus 等工具功能非常强大，初学者仍可能觉得配置和使用过于困难；本项目希望提供一个更简单、直接的选择。感谢所有上游作者和贡献者。本项目与上游项目、Apache Software Foundation 及上述工具厂商没有隶属或背书关系。若本项目的内容或代码无意侵犯了您的合法权益，请通过本仓库的 GitHub Issues 联系作者；核实后会尽快删除或更正相关内容。
 
 ---
 
@@ -25,13 +27,16 @@ packages are published on GitHub Releases.
 
 项目保留**一个当前版本和一个兼容旧版**；**同一台 JMeter 一次只安装其中一个版本，不要混装。**
 
-### 当前版本 V3.0.3 — 内置 ServerAgent 的 Windows 一键安装版（推荐）
+版本命名：第一版 **V3.0.0**（旧版模块化）、第二版 **V3.0.1**（单文件手动安装，已被当前版替代）、第三版 **V3.0.2**（当前完整 Windows 一键安装版）。
 
-Release 页面：[V3.0.3](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3)
+### 第三版 V3.0.2 — 内置 ServerAgent 与 Java 运行时的 Windows 一键安装版（推荐）
 
-- **完整 Windows 一键安装包**：[PerfMon-RightSearch-3.0.3-Windows-Installer.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.3/PerfMon-RightSearch-3.0.3-Windows-Installer.zip)  
+Release 页面：[V3.0.2](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2)
+
+- **完整 Windows 一键安装包**：[PerfMon-RightSearch-3.0.2-Windows-Installer.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/PerfMon-RightSearch-3.0.2-Windows-Installer.zip)  
   解压后双击 `Install-PerfMon-Chinese.bat`（中文界面）或 `Install-PerfMon-English.bat`（English UI），安装器会自动查找 JMeter、识别并备份旧 `*perfmon*.jar` 到 `backup\PerfMon-RightSearch\<时间戳>\`（移动备份，不删除），再安装 all-in-one JAR。**不需要自己找旧 PerfMon 插件，也不需要手动删除。**
-- **内置配套 Agent**：安装 ZIP 中已包含 `ServerAgent-Windows-Only-3.0.0.zip`；安装器启动时还会用中英文显示 ServerAgent 的使用方法。
+- **内置配套 Agent**：安装 ZIP 中已包含 `ServerAgent-Windows-Only-3.0.0.zip`；安装器启动时会按所选语言显示 ServerAgent 的使用方法。
+- **ServerAgent 已内置最小 Java 运行时**：初学者**不需要另外安装 JDK/JRE**；启动脚本会自动使用内置运行时。完整说明见下文的 Agent 使用步骤。
 - **校验文件**：`SHA256SUMS.txt`
 
 ### 兼容旧版 V3.0.0 — 模块化安装（保留，可继续使用）
@@ -49,7 +54,7 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 
 | 版本 / 客户端插件 | 推荐 ServerAgent | 说明 |
 |---|---|---|
-| **V3.0.3** Windows Installer | 安装包内置 `ServerAgent-Windows-Only-3.0.0.zip` | Windows 一键安装器：自动备份旧 `*perfmon*.jar`，安装 all-in-one，并用中英文提示 Agent 用法；无需手动删除旧插件 |
+| **第三版 V3.0.2** Windows Installer | 安装包内置 `ServerAgent-Windows-Only-3.0.0.zip`（含最小 Java 运行时） | Windows 一键安装器：自动备份旧 `*perfmon*.jar`，安装 all-in-one，并按所选语言提示 Agent 用法；无需手动删除旧插件 |
 | **兼容旧版 V3.0.0** `jmeter-plugins-perfmon-3.0.1-local.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | 原模块化插件，需要另外安装两个依赖 JAR；或使用 V3.0.0 Bundle |
 | 原版 PerfMon 客户端 2.1 / 2.2.x | `ServerAgent-Win10-Win11-Fix` 仓库的 2.2.4 | 保持原版协议，支持整数秒与 b/kb/mb 单位 |
 
@@ -80,6 +85,7 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 - 基于 OSHI 重写 CPU、Memory、Swap、Disk I/O、Network I/O、TCP 指标，同时保留原有文本协议。
 - 相较 2.2.4，3.0.0 新增小数秒 `interval:0.5`（Worker 500 ms，最小钳制 100 ms）和 `unit=gb`（使用 long 换算，避免 int 溢出）。
 - 编译目标为 Java 8（`--release 8`）；当前在 Windows 环境使用 JDK 17 完成运行验证。
+- **面向初学者的免安装运行时**：GitHub Release 的 Windows 包内置由 Eclipse Temurin JDK 21.0.13.1+2 通过 `jlink` 生成的最小 Java 运行时；`startAgent.bat` 会自动使用内置运行时，不需要本机 JDK/JRE。运行时不提交到 Git，许可信息见 `agent/RUNTIME-NOTICE.txt`。
 - 2.2.4 版本继续保持原协议兼容；收到 3.0 专用的小数秒或 GB 参数时会安全回退并记录警告。
 
 更多细节见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)。
@@ -90,7 +96,7 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 
 ### 1. Start ServerAgent 3.0.0
 
-需要 Java 8 或更高版本。解压 `ServerAgent-Windows-Only-3.0.0.zip`，在 Windows 解压目录运行：
+配套 ServerAgent 已内置最小 Java 运行时，**不需要另外安装 JDK/JRE**。把 `ServerAgent-Windows-Only-3.0.0.zip` 解压到简单路径（例如 `D:\ServerAgent-3.0.0`，建议不含中文、空格或特殊符号），在解压目录运行：
 
 ```bat
 startAgent.bat --tcp-port 4444 --udp-port 0
@@ -100,13 +106,13 @@ startAgent.bat --tcp-port 4444 --udp-port 0
 
 ### 2. Install the JMeter plugin
 
-#### 当前版本 V3.0.3 — 内置 ServerAgent 的 Windows 一键安装版（推荐）
+#### 第三版 V3.0.2 — 内置 ServerAgent 与 Java 运行时的 Windows 一键安装版（推荐）
 
 1. 关闭 JMeter。
-2. 从 [V3.0.3 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3) 下载 `PerfMon-RightSearch-3.0.3-Windows-Installer.zip` 并**解压**（不要在压缩包里直接运行）。
+2. 从 [V3.0.2 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2) 下载 `PerfMon-RightSearch-3.0.2-Windows-Installer.zip` 并**解压**（不要在压缩包里直接运行）。
 3. 双击 `Install-PerfMon-Chinese.bat`（中文界面）或 `Install-PerfMon-English.bat`（英文界面）。安装器会自动查找 JMeter；找不到时会提示输入/粘贴 JMeter 路径，也可以把 JMeter 文件夹拖到该 `.bat` 上。
 4. 安装器自动把旧 `*perfmon*.jar` 移动到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（不是删除），再把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`。
-5. 安装器启动时还会用中英文提示 ServerAgent 用法。配套的 `ServerAgent-Windows-Only-3.0.0.zip` 就在安装器文件夹里：把它解压到独立文件夹，运行 `startAgent.bat --tcp-port 4444 --udp-port 0`，本机 Agent 填 `localhost:4444`，远程 Agent 填服务器 IP:4444，并在远程 Windows 防火墙放行 TCP 4444。
+5. 安装器启动时会按所选语言提示 ServerAgent 用法。配套的 `ServerAgent-Windows-Only-3.0.0.zip` 就在安装器文件夹里：把它解压到独立文件夹（例如 `D:\ServerAgent-3.0.0`，路径建议不含中文、空格或特殊符号），运行 `startAgent.bat --tcp-port 4444 --udp-port 0`，本机 Agent 填 `localhost:4444`，远程 Agent 填服务器 IP:4444，并在远程 Windows 防火墙放行 TCP 4444。ServerAgent 自动使用内置运行时，不需要本机 Java。
 6. 重新启动 JMeter。若要换回旧插件，可先移除 all-in-one JAR，再把备份目录中的旧 JAR 复制回 `lib\ext\`。
 
 #### 兼容旧版 V3.0.0 — 模块化安装（保留）
@@ -197,7 +203,7 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 ## Validation / 验证摘要
 
 - 客户端 69 个 JUnit 测试通过；Agent 2.2.4 / 3.0.0 各 164 个测试通过。
-- 当前版本与兼容旧版分别验证：V3.0.3 安装器在已安装旧 PerfMon 插件的 JMeter 5.6.3 副本上自动备份旧 JAR 并成功运行旧计划；V3.0.0 模块化安装仍然正常。V3.0.3 安装 ZIP 已内置 `ServerAgent-Windows-Only-3.0.0.zip`，并在启动时显示双语 ServerAgent 使用说明。
+- 当前版本与兼容旧版分别验证：V3.0.2 安装器在已安装旧 PerfMon 插件的 JMeter 5.6.3 副本上自动备份旧 JAR 并成功运行旧计划；V3.0.0 模块化安装仍然正常。V3.0.2 安装 ZIP 已内置带最小 Java 运行时的 `ServerAgent-Windows-Only-3.0.0.zip`，启动脚本已使用内置运行时成功启动 ServerAgent 3.0.0，不依赖系统 JDK。
 - 真实 JMeter CLI + ServerAgent 3.0.0：5 个监控系列，每个系列 8 个样本，采样时间戳中位差约 511 ms。
 - 原版插件 2.1 + Agent 2.2.4：5 个系列、20 个样本，约 1 秒/点，兼容性验证通过。
 - 在实际 `jmeter-plugins-cmn-jmeter-0.7.jar` classpath 下运行验证通过（编译依赖为 0.8，仅使用两版本共有 API）。

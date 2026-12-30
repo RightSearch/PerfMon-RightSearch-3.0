@@ -91,7 +91,7 @@ function Find-JmeterCandidates {
 
 Write-Ui "" ""
 Write-Ui "============================================================" "============================================================" -Color Cyan
-Write-Ui " PerfMon RightSearch 3.0.3 - 一键安装器" " PerfMon RightSearch 3.0.3 - One-Click Installer" -Color Cyan
+Write-Ui " PerfMon RightSearch 3.0.2 - 一键安装器" " PerfMon RightSearch 3.0.2 - One-Click Installer" -Color Cyan
 Write-Ui "============================================================" "============================================================" -Color Cyan
 Write-Ui "安装器会自动识别并备份旧的 PerfMon 插件 JAR，不需要手动寻找或删除；旧文件可恢复。" "The installer finds and backs up old PerfMon plugin JARs for you. You do not need to find or delete them manually; backups are reversible."
 Write-Ui ""
@@ -109,11 +109,12 @@ Write-Ui "" ""
 Write-Ui "ServerAgent 使用说明" "How to use ServerAgent" -Color Cyan
 if (Test-Path -LiteralPath $agentZip -PathType Leaf) {
     Write-Ui "本安装包已内置配套 Agent：$AgentZipName" "The matching Agent is bundled in this installer package: $AgentZipName"
+    Write-Ui "ServerAgent 已内置最小 Java 运行时，不需要本机安装 JDK/JRE。" "ServerAgent includes a minimal Java runtime; no local JDK/JRE installation is required."
     Write-Ui "Agent ZIP 位置：$agentZip" "Agent ZIP path: $agentZip"
 } else {
     Write-Ui "安装包中未找到 $AgentZipName，请从 GitHub Release 单独下载。" "$AgentZipName was not found in this package; download it from the GitHub Release."
 }
-Write-Ui "1. 本机监控：把 $AgentZipName 解压到独立文件夹（不要放进 JMeter 目录），运行 startAgent.bat --tcp-port 4444 --udp-port 0，并保持窗口打开；需要 Java 8+。" "1. Local monitoring: extract $AgentZipName to a separate folder (not inside JMeter), run startAgent.bat --tcp-port 4444 --udp-port 0 and keep that window open. Java 8+ is required."
+Write-Ui "1. 本机监控：把 $AgentZipName 解压到简单路径下的独立文件夹（例如 D:\ServerAgent-3.0.0，建议不含中文、空格或特殊符号；不要放进 JMeter 目录），运行 startAgent.bat --tcp-port 4444 --udp-port 0，并保持窗口打开。启动脚本会自动使用内置 Java 运行时。" "1. Local monitoring: extract $AgentZipName to a separate folder under a simple path (for example D:\ServerAgent-3.0.0; avoid Chinese characters, spaces or unusual symbols; do not put it inside JMeter), run startAgent.bat --tcp-port 4444 --udp-port 0 and keep that window open. The launcher uses the bundled Java runtime automatically."
 Write-Ui "2. 监控其他 Windows 服务器：把解压后的整个文件夹复制到那台机器再运行；确保该机器防火墙允许 TCP 4444 入站。" "2. Remote monitoring: copy the extracted folder to that Windows server and run it there; allow inbound TCP 4444 in that server's firewall."
 Write-Ui "3. 然后启动 JMeter，在 PerfMon 监听器里填写：主机 localhost（本机）或服务器 IP（远程），端口 4444。" "3. Then start JMeter and set Host to localhost (local Agent) or the server IP (remote), Port 4444."
 Write-Ui "4. 若 Agent 没有启动，插件会显示中英文提示，不会抛出一屏 Java 异常。" "4. If the Agent is not running, the plugin shows a bilingual notice instead of a Java error stack trace."
@@ -216,7 +217,7 @@ try {
 if ($moved.Count -gt 0) {
     $backupInfo = Join-Path $backupDir "backup-info.txt"
     $info = @(
-        "PerfMon RightSearch 3.0.3 one-click installer automatic backup",
+        "PerfMon RightSearch 3.0.2 one-click installer automatic backup",
         "Backup time / 备份时间: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
         "JMeter folder / 原 JMeter 目录: $homePath",
         "Files moved from lib/ext (not deleted) / 以下原 lib/ext 文件已被移到这里（未删除）:",
