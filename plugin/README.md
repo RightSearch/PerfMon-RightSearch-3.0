@@ -1,108 +1,111 @@
-# PerfMon Metrics Collector — RightSearch 初学者版
+# PerfMon Metrics Collector — RightSearch Beginner Edition
 
-面向初学者的 JMeter PerfMon 客户端插件，版本 **3.0.1-local**。聚焦最常用的性能指标，提供中文 / English 切换、自动单位、按类别分组的图表，并保持对旧测试计划的兼容。
+**English | [简体中文](README.zh-CN.md)**
 
-![RightSearch 初学者版界面](docs/perfmon-ui-preview.png)
+A beginner-friendly JMeter PerfMon client plugin, version **3.0.1-local**. It focuses on the most common performance metrics and provides Chinese/English switching, automatic units, category-grouped charts and compatibility with existing test plans.
 
-![向下滚动查看其他类别](docs/perfmon-charts-scrolled.png)
+![RightSearch beginner UI](docs/perfmon-ui-preview.png)
 
-## 界面名称
+![Scroll down for other categories](docs/perfmon-charts-scrolled.png)
 
-- JMeter 中的监听器名称：
+## Listener name
+
+- Listener name shown in JMeter:
 
   ```text
   jp@gc - PerfMon Metrics Collector — modified by RightSearch for beginners
   ```
 
-- 中文界面顶部标题：
+- Title shown in the Chinese UI:
 
   ```text
   性能监控 PerfMon Collector — RightSearch 初学者修改版
   ```
 
-- 中文 / English 切换会同步更新标题、表头、下拉项、图表标题、图例和按钮。
-- 顶部保持 JMeter 常规面板样式，不额外显示帮助链接或作者栏。
+- Switching between 中文 and English updates the title, table headers, selectors, chart titles, legends and buttons.
+- The top area keeps the standard JMeter panel style; no extra help link or author bar is added.
 
-## 保留的监控项
+## Included measurements
 
-配置表共 6 列：`主机 / IP`、`端口`、`监控指标`、`指标参数`、`曲线标签（可不填）`、`曲线颜色`。
+The configuration table has six columns: `Host / IP`, `Port`, `Metric family`, `Metric parameter`, `Series label (optional)` and `Chart color`.
 
-| 监控指标 | 指标参数（下拉） | 自动单位 |
+| Metric family | Parameters (drop-down) | Automatic unit |
 |---|---|---|
-| CPU | CPU 使用率、CPU 空闲率 | `%` |
-| Memory | 内存使用率、内存已用量 | `%` / `GB` |
-| Swap | 已用交换空间 | `GB` |
-| Disks I/O | 磁盘读取速率、磁盘写入速率 | `MB/s` |
-| Network I/O | 网络接收速率、网络发送速率 | `MB/s` |
-| TCP | 已建立连接数、等待关闭连接数 | 个 |
+| CPU | CPU usage, CPU idle | `%` |
+| Memory | Memory usage, Memory used | `%` / `GB` |
+| Swap | Swap used | `GB` |
+| Disks I/O | Disk read rate, Disk write rate | `MB/s` |
+| Network I/O | Network receive rate, Network send rate | `MB/s` |
+| TCP | Established connections, Close-wait connections | count |
 
-**适用范围**：本插件聚焦上述 6 类常用指标。以下高级项不包含在当前初学者界面中，如有需要可使用原版插件或专业监控工具：
+**Scope**: this plugin focuses on the common measurements above. The following advanced items are not part of the current beginner UI; use the original plugin or a professional monitoring tool if you need them:
 
-- CPU 内核态 / 用户态 / iowait / 硬中断 / 软中断等细分指标；
-- 网卡链路速率、丢包、错误、溢出、包计数等；
-- Memory / Swap / 磁盘的长尾细分项；
-- TCP 除已建立、等待关闭外的全部状态细分；
-- 需要额外配置的 JMX、EXEC、TAIL 类别；
-- 按进程（Scope）采集的 CPU / Memory 指标。
+- CPU kernel/user/iowait/hardirq/softirq breakdown and similar details;
+- network link speed, packet drops, errors, overruns and packet counters;
+- long-tail Memory/Swap/Disk breakdowns;
+- TCP states other than established and close-wait;
+- JMX, EXEC and TAIL, which require additional configuration;
+- per-process (Scope) CPU/Memory collection.
 
-## 旧计划迁移
+## Legacy test-plan migration
 
-- 旧版四字段 `metricConnections` 保持兼容。
-- 旧计划中的常用项会尽量映射到当前保留的指标；无法识别的参数回退到该类默认项。
-- 重复行会去重，曲线颜色会按保留行重新映射。
-- 旧计划中的 JMX / EXEC / TAIL 会记录警告并跳过，不会误映射成 CPU。
-- 规范化后的配置会在加载时写回当前测试计划，无需用户手动重新配置。
+- The legacy four-field `metricConnections` format remains supported.
+- Common entries in old plans are mapped to the retained metrics where possible; unrecognized parameters fall back to the default for that family.
+- Duplicate rows are removed and chart colors are remapped to the retained rows.
+- Legacy JMX/EXEC/TAIL entries are logged with a warning and skipped; they are never silently mapped to CPU.
+- The normalized configuration is written back to the current test plan when it is loaded, so manual reconfiguration is not required.
 
-## 图表与错误提示
+## Charts and error handling
 
-- 只有一个“图表”页签，按“指标类别 + 自动单位”分组，向下滚动可查看其他类别。
-- 同一类别、同一单位的多条曲线显示在同一张图中，用颜色和短图例区分主机或子项。
-- 百分比图固定 0–100 纵轴；Memory 使用率（`%`）与已用量（`GB`）因量纲不同分为两张图。
-- 曲线标签可留空，留空时使用默认短标签；图例示例：`localhost（使用率）`。
-- 点击“曲线颜色”按钮可选择颜色或恢复自动配色，也可直接点击表格色块选色。
-- 采样失败时显示中英文错误说明并保留必要技术信息；下一次成功采样后自动清除旧错误。
+- There is one `Charts` tab, grouped by metric family + automatic unit; scroll down for other categories.
+- Series of the same family and unit appear in one chart, distinguished by color and short legends.
+- Percentage charts use a fixed 0–100 Y axis. Memory usage (`%`) and Memory used (`GB`) are separate charts because their units differ.
+- Series labels may be left blank to use the default short label; example legend: `localhost（使用率）`.
+- Use the `Chart color` button to pick a color or restore automatic colors; color swatches in the table are also editable.
+- Sampling errors are shown in Chinese and English with technical details; old errors are cleared after the next successful sample.
 
-### ServerAgent 启动前检查
+### ServerAgent preflight
 
-点击运行时会先检查配置的主机和端口（对主机/端口去重后做 TCP 探测）：
+Before collection starts, configured hosts/ports are checked (after de-duplicating host/port pairs) with a TCP probe:
 
-- ServerAgent 尚不可达时，JMeter GUI 显示中英双语提示并列出无法连接的地址，提示先启动 `startAgent.bat --tcp-port 4444`，随后重新运行测试；
-- 本次不启动采集，避免产生冗长的连接异常；启动 Agent 后重新运行即可；
-- 命令行 `jmeter -n ...` 无 GUI 时，同样的双语提示会输出到标准输出并写入 JMeter 日志；
-- 错误提示使用与图表协调的浅红色样式，不再使用醒目的黄色警告条。
+- When ServerAgent is unreachable, the JMeter GUI shows a bilingual warning listing the unreachable addresses and suggests starting `startAgent.bat --tcp-port 4444`, then rerunning the test;
+- Collection does not start for that run, avoiding a long connection-exception trace; start the Agent and rerun;
+- For command-line `jmeter -n ...`, the same bilingual notice goes to standard output and the JMeter log;
+- Error notices use a light red panel that fits the chart UI instead of a bright yellow warning bar.
 
-### 精简的界面
+### Simplified interface
 
-- 文件面板仅保留“文件名 + 浏览…”，隐藏与当前插件无关的 Configure、Save time/Save success 和 Log/Display Only 等旧选项。
-- 移除 Rows / Settings、Preview、Include labels/RegExp、Line width、Force max Y 等对当前使用场景无帮助的控件，只保留常用配置。
+- The file panel keeps only `Filename` and `Browse…`; legacy options unrelated to this plugin (Configure, Save time/Save success, Log/Display Only and similar) are hidden.
+- Rows/Settings, Preview, Include labels/RegExp, Line width, Force max Y and similar controls that are not useful for the current workflow are removed; common configuration controls remain.
 
-## 配套版本
+## Compatible editions
 
-| 客户端插件 | 推荐 ServerAgent | 支持特性 |
+| Client plugin | Recommended ServerAgent | Supported features |
 |---|---|---|
-| `3.0.1-local` | `ServerAgent-Windows-Only-3.0.0.zip` | `0.5 / 1 / 2 / 5 秒`刷新；0.5 秒发送 `interval:0.5`；GB 发送 `unit=gb` |
-| 原版插件 2.1 / 2.2.x | 独立仓库 `ServerAgent-Win10-Win11-Fix` 的 2.2.4 | 整数秒刷新与 `b/kb/mb` 原版协议 |
+| `3.0.1-local` | `ServerAgent-Windows-Only-3.0.0.zip` | `0.5 / 1 / 2 / 5 s` refresh; `interval:0.5` for 0.5 s; `unit=gb` for GB |
+| Original plugin 2.1 / 2.2.x | ServerAgent 2.2.4 in the separate `ServerAgent-Win10-Win11-Fix` repository | Integer-second refresh and original `b/kb/mb` protocol |
 
-客户端本版支持旧四字段 `metricConnections`，并新增 `metricColors`、`uiLanguage`、`intervalMs` 属性。两个 Agent 版本各有 164 个测试。
+This client supports legacy four-field `metricConnections` and adds `metricColors`, `uiLanguage` and `intervalMs`. Each Agent edition passes 164 tests.
 
-## 构建与安装
+## Build and install
 
 ```text
 mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.desktop/java.awt.font=ALL-UNNAMED --add-opens java.desktop/java.awt=ALL-UNNAMED" clean package
 ```
 
-- 客户端 **69 个 JUnit 测试全部通过**，覆盖指标目录、表格/参数/标签/颜色持久化、自动单位、旧计划修复与去重、图表分组与短图例、双语切换、Agent 启动前检查、错误清除等。
-- 在真实 JMeter 5.6.3 公共库 `jmeter-plugins-cmn-jmeter-0.7.jar` classpath 下完成运行时验证（编译依赖为 0.8，仅使用两版本共有 API）。
-- **第三版 V3.0.2｜一键安装（推荐初学者）**：从 GitHub V3.0.2 Release 下载 `PerfMon-OneClick-Installer-3.0.2.zip`，解压后关闭 JMeter 并双击 `Install-PerfMon.bat`。安装器会自动查找 JMeter、把旧 `*perfmon*.jar` 移动到 `backup\PerfMon-RightSearch\<时间戳>\` 备份（不删除），然后安装 all-in-one JAR；不需要自己找/删旧 PerfMon 插件。
-- **第二版 V3.0.1｜安装（手动单文件）**：从 GitHub V3.0.1 Release 下载 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`，只需复制到 `$JMETER_HOME/lib/ext/`；该 JAR 已内置 `jmeter-plugins-cmn-jmeter-0.7.jar` 与 `perfmon-2.2.2.jar`，无需在 `$JMETER_HOME/lib/` 另放依赖。删除旧的 PerfMon 插件 JAR 后重启 JMeter。
-- **第一版 V3.0.0｜模块化安装（保留）**：自行构建或使用 `jmeter-plugins-perfmon-3.0.1-local.jar` 时，需要同时安装 `jmeter-plugins-cmn-jmeter-0.7.jar`（包含 `CorrectedResultCollector`）和 `perfmon-2.2.2.jar` 到 `$JMETER_HOME/lib/`；第一版 Release 的 `PerfMon-Plugin-3.0.1-Bundle.zip` 已按正确目录打包三个文件。同一 JMeter 只安装一种版本，不要在已经使用 all-in-one JAR 的环境中重复安装这些依赖。
+- All **69 client JUnit tests pass**, covering the metric catalog, persistence of rows/parameters/labels/colors, automatic units, legacy plan repair and de-duplication, grouped charts and short legends, bilingual switching, Agent preflight and error clearing.
+- Runtime validation passed on the actual JMeter 5.6.3 library `jmeter-plugins-cmn-jmeter-0.7.jar` classpath (compiled against 0.8; only common APIs are used).
+- **Installation options**:
+  - **Third edition V3.0.2 (recommended for beginners)**: download `PerfMon-OneClick-Installer-3.0.2.zip`; it backs up old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\` and installs the all-in-one JAR.
+  - **Second edition V3.0.1 (manual single file)**: copy `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` to `$JMETER_HOME/lib/ext/`; it already bundles the two runtime dependencies.
+  - **First edition V3.0.0 (modular)**: copy `jmeter-plugins-perfmon-3.0.1-local.jar` to `$JMETER_HOME/lib/ext/` and place `jmeter-plugins-cmn-jmeter-0.7.jar` plus `perfmon-2.2.2.jar` in `$JMETER_HOME/lib/`; or use the V3.0.0 `PerfMon-Plugin-3.0.1-Bundle.zip`. Remove old PerfMon plugin JARs and restart JMeter. Install only one edition in a given JMeter copy.
 
-## 已知限制
+## Known limits
 
-- 仅针对 Windows ServerAgent 完成实际验证；Linux Agent 未验证，当前界面也不提供 Linux 专用指标。
-- 高级 CPU 细分、网络丢包/错误计数、JMX/EXEC/TAIL、按进程采集等能力不在当前界面中提供；有相关需求时可使用原版插件或专业监控工具。
-- 插件仅连接配置表中填写的主机和端口，不发送遥测数据。
+- Runtime validation covers Windows ServerAgent only; Linux Agent was not validated and the current UI does not provide Linux-specific metrics.
+- Advanced CPU breakdown, network drop/error counters, JMX/EXEC/TAIL and per-process collection are not available in the current UI; use the original plugin or a professional monitoring tool for those needs.
+- The plugin only connects to hosts and ports specified in its configuration table and sends no telemetry.
 
 ---
 
-主要修改者 / Maintainer：**RightSearch**。详见仓库根目录 [README](../README.md)、[NOTICE](../NOTICE.md) 与 [CHANGELOG](../CHANGELOG.md)。
+Maintainer: **RightSearch**. See the repository [README](../README.md), [NOTICE](../NOTICE.md) and [CHANGELOG](../CHANGELOG.md).

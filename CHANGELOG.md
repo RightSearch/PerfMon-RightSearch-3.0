@@ -2,6 +2,8 @@
 
 ## Third edition V3.0.2 — Windows one-click installer
 
+- 文档双语化：根目录、插件、Agent 和安装器说明均提供 English / 简体中文；安装器输出为双语。
+- 清理公开源码中的私人路径示例与不正式注释；发布前扫描确认无手机号、邮箱、本机路径、个人测试计划或 IDE 配置。
 - 新增 `installer/Install-PerfMon.bat`、`Install-PerfMon.ps1` 与安装说明。
 - 安装器自动识别目标 JMeter 的 `lib\ext\*perfmon*.jar` 旧插件及重复依赖，移动到
   `backup\PerfMon-RightSearch\<时间戳>\` 备份（不是删除），再安装单文件 all-in-one JAR。

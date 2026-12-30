@@ -18,7 +18,7 @@ class UDPInputStream extends InputStream {
     public UDPInputStream(DatagramSocket sock) {
         socket = sock;
 
-        byte[] buffer = new byte[4096]; // fixme: remove magic constants
+        byte[] buffer = new byte[4096]; // 4 KB UDP receive buffer
         packet = new DatagramPacket(buffer, 4096);
     }
 

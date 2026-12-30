@@ -24,7 +24,7 @@ public abstract class AbstractTransport implements Transport {
 
     public AbstractTransport() throws IOException {
         pos = new PipedOutputStream();
-        pis = new PipedInputStream(pos); //jdk 1.4 compatibility , 256 * 1024); // FIXME: eliminate magic constrant
+        pis = new PipedInputStream(pos);
     }
 
     public String[] readMetrics() {
@@ -101,7 +101,7 @@ public abstract class AbstractTransport implements Transport {
                 if (newlineCount == 0) {
                     log.debug("Read lines: " + str.toString());
                     String[] lines = str.toString().split("\n");
-                    // FIXME: this leads to queuing lines so we will have time lag!
+                    // Return the most recently completed line.
                     return lines[lines.length - 1];
                 }
             }

@@ -54,5 +54,57 @@
   - 重新运行 JMeter CLI 加载旧测试计划正常，无 `ClassNotFoundException` / XML 加载异常。
 - 第二版“干净 JMeter 单独放 all-in-one”和第一版“干净 JMeter 放模块化插件 + 两个依赖”也分别验证通过。
 
-License: Apache-2.0（based on undera/perfmon-agent and undera/jmeter-plugins）.  
+## English
+
+**PerfMon RightSearch 3.0.2 — Third Edition: One-Click Installer (backs up old plugins)**
+
+This is the third edition, published separately from first edition `V3.0.0` and second edition `V3.0.1`.
+
+### Downloads — V3.0.2
+
+- **Recommended beginner installer**: `PerfMon-OneClick-Installer-3.0.2.zip`
+  Contains `Install-PerfMon.bat`, `Install-PerfMon.ps1`, `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` and a bilingual readme.
+- **Matching Agent**: `ServerAgent-Windows-Only-3.0.0.zip`
+- **Checksums**: `SHA256SUMS.txt`
+
+### How to use
+
+1. Close JMeter.
+2. Download and extract `PerfMon-OneClick-Installer-3.0.2.zip` (do not run it from inside the ZIP).
+3. Double-click `Install-PerfMon.bat`.
+   - It searches for the JMeter folder automatically.
+   - If not found, enter or paste the JMeter path; you can also drag the JMeter folder onto `Install-PerfMon.bat`.
+4. The installer:
+   - finds old `*perfmon*.jar` files in `lib\ext`;
+   - **moves** them to `$JMETER_HOME\backup\PerfMon-RightSearch\<timestamp>\` (a backup, not deletion);
+   - copies `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` to `lib\ext`;
+   - prints the installation result and backup path.
+5. Start JMeter again.
+
+The all-in-one JAR includes the plugin and its runtime dependencies (`jmeter-plugins-cmn-jmeter-0.7.jar`, `perfmon-2.2.2.jar`). No additional PerfMon dependency is needed in `$JMETER_HOME/lib/`.
+
+### Why old plugin JARs are moved, not left in place
+
+Old plugin JARs and the new all-in-one JAR both contain classes such as `kg.apc.jmeter.perfmon.PerfMonCollector`. Keeping both in `lib\ext` can load the old version or cause class conflicts. The installer therefore moves old JARs out of `lib\ext` into a backup folder instead of mixing them with the new JAR.
+
+- Old files are **not deleted**; they remain in `backup\PerfMon-RightSearch\<timestamp>\`.
+- To restore: remove `lib\ext\jmeter-plugins-perfmon-3.0.1-all-in-one.jar`, then copy the backup JARs back to `lib\ext`.
+- Test plans (`.jmx`) and user data are not modified.
+
+### Relationship to the other editions
+
+| Edition | Release | Installation |
+|---|---|---|
+| Third V3.0.2 | This Release | Windows one-click installer; backs up old PerfMon JARs, then installs all-in-one |
+| Second V3.0.1 | [V3.0.1](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1) | Manual single file: copy `all-in-one.jar` to `lib\ext` |
+| First V3.0.0 | [V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0) | Modular: plugin JAR plus two dependency JARs (or the Bundle ZIP) |
+
+The three editions have separate Releases and assets. **Install only one edition in a given JMeter copy.**
+
+### Verification
+
+- On a JMeter 5.6.3 copy with the first-edition plugin and dependency JARs installed, the V3.0.2 installer moved the old `jmeter-plugins-perfmon-3.0.1-local.jar` to `backup\PerfMon-RightSearch\<timestamp>\`; `lib\ext` then contained only the all-in-one JAR, and JMeter CLI loaded and ran the existing test plan with no `ClassNotFoundException` or XML error.
+- V3.0.1 (all-in-one JAR alone in a clean JMeter) and V3.0.0 (modular plugin plus dependencies in a clean JMeter) were also verified separately.
+
+License: Apache-2.0 (based on undera/perfmon-agent and undera/jmeter-plugins).  
 Maintainer: RightSearch.

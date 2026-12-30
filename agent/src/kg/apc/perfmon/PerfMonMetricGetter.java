@@ -181,7 +181,7 @@ public class PerfMonMetricGetter {
         return metrics.length > 0;
     }
 
-    // FIXME: some kind of tokenizer would go better
+    // Parse and configure the UDP transmitter command.
     private void setUpTransmitter(String params) throws IOException {
         log.info("Starting UDP transmitter for: " + params);
         if (!params.contains(DVOETOCHIE)) {

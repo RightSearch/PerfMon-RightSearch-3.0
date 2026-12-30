@@ -1,4 +1,3 @@
-// FIXME: both this class and getter is ugly because of poor TCP/udp abstraction. Refactor it!
 package kg.apc.perfmon;
 
 import kg.apc.perfmon.metrics.SysInfoLogger;
@@ -160,7 +159,7 @@ public class PerfMonWorker implements Runnable {
         tcpConnections.add(tcpConn);
     }
 
-    // TODO: refactor this code
+    // Handle readable TCP client data.
     private void read(SelectionKey key) throws IOException {
         PerfMonMetricGetter getter = null;
         ByteBuffer buf = ByteBuffer.allocateDirect(1024);

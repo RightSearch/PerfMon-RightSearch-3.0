@@ -1,135 +1,135 @@
 # PerfMon RightSearch 3.0
 
-A beginner-friendly JMeter PerfMon client plugin, together with its matching Windows ServerAgent.
-This repository contains source code, tests, build configuration and documentation. Ready-to-use
-packages are published on GitHub Releases.
+**English | [简体中文](README.zh-CN.md)**
 
-面向初学者的 JMeter PerfMon 性能监控插件及配套 Windows ServerAgent。本仓库提供**客户端插件与 Agent 源码、自动化测试、构建配置和说明文档**；可运行的 JAR/ZIP 安装包统一在 GitHub Releases 发布。
+A beginner-friendly JMeter PerfMon client plugin, together with its matching Windows ServerAgent. This repository contains source code, tests, build configuration and documentation. Ready-to-use packages are published on GitHub Releases.
 
-> 当前版本线：客户端插件 `3.0.1-local` + ServerAgent Windows Only `3.0.0`。  
-> 原版客户端兼容的 ServerAgent 2.2.4 维护在独立仓库：[ServerAgent-Win10-Win11-Fix](https://github.com/RightSearch/ServerAgent-Win10-Win11-Fix)。
+> Current client plugin: `3.0.1-local` · ServerAgent Windows Only: `3.0.0`  
+> The legacy-compatible ServerAgent 2.2.4 is maintained separately in [ServerAgent-Win10-Win11-Fix](https://github.com/RightSearch/ServerAgent-Win10-Win11-Fix).
 
 ---
 
-## Preview / 界面效果
+## Preview
 
-![PerfMon RightSearch 功能标注效果图](docs/preview.png)
+![PerfMon RightSearch feature overview](docs/preview.png)
 
-*功能标注图：切换语言、修改曲线标签和颜色、添加多台服务器、放大或缩小图表。*
+*Feature overview: switch language, edit series labels and colors, add multiple servers, and enlarge or shrink a chart.*
 
 ---
 
-## Download / 下载
+## Download
 
-项目提供**三个独立的安装版本**。三版资产分别存放在不同的 GitHub Release 中，互不覆盖；**同一台 JMeter 一次只安装其中一个版本，不要混装。**
+All installable packages are published on [GitHub Releases](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases). The source repository does not store build outputs.
 
-### 第三版 V3.0.2 — 一键安装（推荐给初学者 / 自动备份旧插件）
+The project provides **three independent installation editions**. Their assets live in separate GitHub Releases and do not overwrite each other. **Install only one edition in a given JMeter copy and do not mix JARs from different editions.**
 
-Release 页面：[V3.0.2](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2)
+### Third edition V3.0.2 — One-click installer (recommended for beginners; backs up old plugin JARs)
 
-- **一键安装包**：[PerfMon-OneClick-Installer-3.0.2.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/PerfMon-OneClick-Installer-3.0.2.zip)  
-  解压后双击 `Install-PerfMon.bat`，安装器会自动查找 JMeter、识别并备份旧 `*perfmon*.jar` 到 `backup\PerfMon-RightSearch\<时间戳>\`（移动备份，不删除），再安装 all-in-one JAR。**不需要自己找旧 PerfMon 插件，也不需要手动删除。**
-- **配套 Agent**：[ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/ServerAgent-Windows-Only-3.0.0.zip)
-- **校验文件**：`SHA256SUMS.txt`
+Release: [V3.0.2](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2)
 
-### 第二版 V3.0.1 — 单文件安装（推荐全新 JMeter）
+- **One-click installer**: [PerfMon-OneClick-Installer-3.0.2.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/PerfMon-OneClick-Installer-3.0.2.zip)
+  Extract the ZIP and double-click `Install-PerfMon.bat`. The installer finds JMeter, moves old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\` (a reversible backup, not deletion), then installs the all-in-one JAR. **No need to identify or manually delete the old PerfMon plugin.**
+- **Matching Agent**: [ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/ServerAgent-Windows-Only-3.0.0.zip)
+- **Checksums**: `SHA256SUMS.txt`
 
-Release 页面：[V3.0.1](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1)
+### Second edition V3.0.1 — Single-file plugin (manual, recommended for a fresh JMeter)
 
-- **插件（只需一个文件）**：[jmeter-plugins-perfmon-3.0.1-all-in-one.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/jmeter-plugins-perfmon-3.0.1-all-in-one.jar)  
-  已内置 `jmeter-plugins-cmn-jmeter-0.7.jar` 与 `perfmon-2.2.2.jar`，复制到 `$JMETER_HOME/lib/ext/` 即可。
-- **配套 Agent**：[ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/ServerAgent-Windows-Only-3.0.0.zip)
-- **校验文件**：`SHA256SUMS.txt`
+Release: [V3.0.1](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1)
 
-### 第一版 V3.0.0 — 模块化安装（保留，可继续使用）
+- **Plugin (one file only)**: [jmeter-plugins-perfmon-3.0.1-all-in-one.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/jmeter-plugins-perfmon-3.0.1-all-in-one.jar)
+  Bundles `jmeter-plugins-cmn-jmeter-0.7.jar` and `perfmon-2.2.2.jar`; copy it to `$JMETER_HOME/lib/ext/`.
+- **Matching Agent**: [ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/ServerAgent-Windows-Only-3.0.0.zip)
+- **Checksums**: `SHA256SUMS.txt`
 
-Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0)
+### First edition V3.0.0 — Modular installation (kept for existing setups)
 
-- **推荐完整目录包**：[PerfMon-Plugin-3.0.1-Bundle.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/PerfMon-Plugin-3.0.1-Bundle.zip)
-- **模块化插件 JAR**：[jmeter-plugins-perfmon-3.0.1-local.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/jmeter-plugins-perfmon-3.0.1-local.jar)
-- **依赖 JAR**：[jmeter-plugins-cmn-jmeter-0.7.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/jmeter-plugins-cmn-jmeter-0.7.jar)、[perfmon-2.2.2.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/perfmon-2.2.2.jar)
-- **配套 Agent**：[ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/ServerAgent-Windows-Only-3.0.0.zip)
+Release: [V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0)
 
-从源码构建时，产物分别生成在 `plugin/target/`、`agent/target/`；这两个目录已被 `.gitignore` 忽略。
+- **Recommended directory bundle**: [PerfMon-Plugin-3.0.1-Bundle.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/PerfMon-Plugin-3.0.1-Bundle.zip)
+- **Modular plugin JAR**: [jmeter-plugins-perfmon-3.0.1-local.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/jmeter-plugins-perfmon-3.0.1-local.jar)
+- **Dependencies**: [jmeter-plugins-cmn-jmeter-0.7.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/jmeter-plugins-cmn-jmeter-0.7.jar), [perfmon-2.2.2.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/perfmon-2.2.2.jar)
+- **Matching Agent**: [ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.0/ServerAgent-Windows-Only-3.0.0.zip)
 
-### Compatibility / 兼容矩阵
+Source builds output to `plugin/target/` and `agent/target/`; both directories are ignored by `.gitignore`.
 
-| 版本 / 客户端插件 | 推荐 ServerAgent | 说明 |
+### Compatibility
+
+| Edition / client plugin | Recommended ServerAgent | Notes |
 |---|---|---|
-| **第三版 V3.0.2** OneClick Installer | `ServerAgent-Windows-Only-3.0.0.zip` | Windows 一键安装器：自动备份旧 `*perfmon*.jar`，安装 all-in-one；无需手动删除旧插件 |
-| **第二版 V3.0.1** `all-in-one.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | 单个 JAR 含插件与全部依赖；支持 0.5 秒刷新、GB 单位和 Agent 启动前检查 |
-| **第一版 V3.0.0** `jmeter-plugins-perfmon-3.0.1-local.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | 原模块化插件，需要另外安装两个依赖 JAR；或使用第一版 Bundle |
-| 原版 PerfMon 客户端 2.1 / 2.2.x | `ServerAgent-Win10-Win11-Fix` 仓库的 2.2.4 | 保持原版协议，支持整数秒与 b/kb/mb 单位 |
+| **V3.0.2** OneClick Installer | `ServerAgent-Windows-Only-3.0.0.zip` | Automatically backs up old `*perfmon*.jar` files and installs the all-in-one JAR |
+| **V3.0.1** `all-in-one.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | Single JAR with all runtime dependencies; supports 0.5 s refresh, GB units and Agent preflight |
+| **V3.0.0** `jmeter-plugins-perfmon-3.0.1-local.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | Modular plugin; requires the two dependency JARs (or use the V3.0.0 Bundle) |
+| Original PerfMon client 2.1 / 2.2.x | `ServerAgent-Win10-Win11-Fix` 2.2.4 | Original protocol: integer-second refresh and b/kb/mb units |
 
 ---
 
-## Features / 功能特性
+## Features
 
-### Client plugin / 客户端插件
+### Client plugin
 
-- **Focused metrics / 常用指标精简**：保留 6 个指标类别和 11 个常用子项：
-  - CPU：使用率、空闲率（`%`）
-  - Memory：使用率（`%`）、已用量（`GB`）
-  - Swap：已使用（`GB`）
-  - Disks I/O：读取速率、写入速率（`MB/s`）
-  - Network I/O：接收速率、发送速率（`MB/s`）
-  - TCP：已建立连接数、等待关闭连接数
-- **Bilingual UI / 中英文切换**：标题、表头、指标与参数选项、图表标题、图例和错误提示随语言设置同步更新。
-- **Automatic units / 自动单位**：根据所选指标自动匹配单位，无需手动输入 `unit=kb` 等原始参数。
-- **Grouped charts / 按类别分组**：同一类别、同一单位的曲线显示在一张图中，用颜色和短图例区分不同主机或子项；Memory 使用率（`%`）与已用量（`GB`）因单位不同分为两张图，可向下滚动查看。
-- **Agent preflight / 启动前检查**：运行前检查配置的主机和端口。ServerAgent 尚不可达时，JMeter GUI 显示中英双语提示，CLI 输出对应提示并写入 `jmeter.log`，同时跳过本次采集，避免产生冗长的连接异常。启动 Agent 后重新运行即可。
-- **Error handling / 错误提示**：采样失败时显示中英文错误说明，下一次成功采样后自动清除旧错误。
-- **Legacy JMX migration / 旧计划迁移**：兼容旧版四字段 `metricConnections`；对非法指标参数、重复行和旧单位进行规范化，并回写到当前测试计划，减少手动重新配置。
-- **Simplified UI / 精简界面**：精简参数助手、模板按钮、多余页签、Preview、Log/Display Only 和 Configure 对话框，仅保留常用配置与图表控件。
+- **Focused metrics**: 6 metric families and 11 common measurements:
+  - CPU: usage, idle (`%`)
+  - Memory: usage (`%`), used (`GB`)
+  - Swap: used (`GB`)
+  - Disks I/O: read rate, write rate (`MB/s`)
+  - Network I/O: receive rate, send rate (`MB/s`)
+  - TCP: established connections, close-wait connections
+- **Bilingual UI**: title, table headers, metric/parameter selectors, chart titles, legends and error messages follow the language setting.
+- **Automatic units**: units are selected from the metric definition; no manual `unit=kb` or similar raw parameters are required.
+- **Grouped charts**: series of the same metric family and unit share one chart, distinguished by color and short legends. Memory usage (`%`) and Memory used (`GB`) are separate charts because their units differ. Scroll down to see other categories.
+- **Agent preflight**: before starting collection, configured hosts/ports are checked. If ServerAgent is unreachable, the GUI shows a bilingual warning; CLI output and `jmeter.log` receive the same notice and collection is skipped instead of emitting a long connection-exception trace. Start the Agent and run again.
+- **Error handling**: sampling errors are shown in Chinese and English and cleared automatically after the next successful sample.
+- **Legacy JMX migration**: old four-field `metricConnections` data stays supported; invalid metric parameters, duplicate rows and old units are normalized and written back to the current test plan.
+- **Simplified UI**: parameter helpers, template buttons, redundant tabs, Preview, Log/Display Only and Configure controls are removed; common configuration and chart controls remain.
 
 ### ServerAgent Windows Only 3.0.0
 
-- 采集层由旧版 SIGAR 迁移至 **OSHI 6.6.5**；通过 JNA 调用，不再依赖 SIGAR DLL/JAR。
-- 基于 OSHI 重写 CPU、Memory、Swap、Disk I/O、Network I/O、TCP 指标，同时保留原有文本协议。
-- 相较 2.2.4，3.0.0 新增小数秒 `interval:0.5`（Worker 500 ms，最小钳制 100 ms）和 `unit=gb`（使用 long 换算，避免 int 溢出）。
-- 编译目标为 Java 8（`--release 8`）；当前在 Windows 环境使用 JDK 17 完成运行验证。
-- 2.2.4 版本继续保持原协议兼容；收到 3.0 专用的小数秒或 GB 参数时会安全回退并记录警告。
+- The collection layer moved from legacy SIGAR to **OSHI 6.6.5** (via JNA; no SIGAR DLL/JAR).
+- CPU, Memory, Swap, Disk I/O, Network I/O and TCP metrics were rewritten on OSHI while preserving the original text protocol.
+- Compared with 2.2.4, 3.0.0 adds fractional seconds `interval:0.5` (500 ms worker, minimum 100 ms) and `unit=gb` (long arithmetic to avoid int overflow).
+- Compiled for Java 8 (`--release 8`); runtime validation was performed on Windows with JDK 17.
+- The 2.2.4 edition keeps the original protocol; 3.0-only fractional/GB parameters are handled with a safe fallback and a warning.
 
-更多细节见 [CHANGELOG.md](CHANGELOG.md)。
+More details: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## Quick start / 快速上手
+## Quick start
 
 ### 1. Start ServerAgent 3.0.0
 
-需要 Java 8 或更高版本。解压 `ServerAgent-Windows-Only-3.0.0.zip`，在 Windows 解压目录运行：
+Java 8 or later is required. Extract `ServerAgent-Windows-Only-3.0.0.zip` on Windows and run from the extracted directory:
 
 ```bat
 startAgent.bat --tcp-port 4444 --udp-port 0
 ```
 
-监控远程服务器时，请确保该服务器的防火墙允许 TCP 4444 入站。
+For a remote server, allow inbound TCP 4444 in that server's firewall.
 
 ### 2. Install the JMeter plugin
 
-#### 第三版 V3.0.2 — 一键安装（推荐初学者）
+#### Third edition V3.0.2 — one-click installer (recommended for beginners)
 
-1. 关闭 JMeter。
-2. 从 [V3.0.2 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2) 下载 `PerfMon-OneClick-Installer-3.0.2.zip` 并**解压**（不要在压缩包里直接运行）。
-3. 双击 `Install-PerfMon.bat`。安装器会自动查找 JMeter；找不到时会提示输入/粘贴 JMeter 路径，也可以把 JMeter 文件夹拖到该 `.bat` 上。
-4. 安装器自动把旧 `*perfmon*.jar` 移动到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（不是删除），再把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`。
-5. 重新启动 JMeter。若要换回旧插件，可先移除 all-in-one JAR，再把备份目录中的旧 JAR 复制回 `lib\ext\`。
+1. Close JMeter.
+2. Download `PerfMon-OneClick-Installer-3.0.2.zip` from the [V3.0.2 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2) and **extract it** (do not run from inside the ZIP).
+3. Double-click `Install-PerfMon.bat`. It searches for JMeter automatically; if not found, enter the JMeter path when prompted or drag the JMeter folder onto the `.bat`.
+4. The installer moves old `*perfmon*.jar` files to `$JMETER_HOME\backup\PerfMon-RightSearch\<timestamp>\` (not deleted) and installs `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` into `lib\ext\`.
+5. Restart JMeter. To restore the old plugin later, remove the all-in-one JAR and copy the backed-up JARs back to `lib\ext\`.
 
-#### 第二版 V3.0.1 — 单文件安装（手动，适合全新 JMeter）
+#### Second edition V3.0.1 — single-file manual install (fresh JMeter)
 
-1. 关闭 JMeter。
-2. 从 [V3.0.1 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1) 下载 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`。
-3. 只把这**一个 JAR** 复制到 `$JMETER_HOME/lib/ext/`。
-4. 删除旧的 PerfMon 插件 JAR，重启 JMeter。
+1. Close JMeter.
+2. Download `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` from the [V3.0.1 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1).
+3. Copy **this single JAR** into `$JMETER_HOME/lib/ext/`.
+4. Remove any old PerfMon plugin JAR and restart JMeter.
 
-第二版 `all-in-one` 已经包含插件本身以及运行所需的 `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`，**不需要**再把任何依赖放到 `$JMETER_HOME/lib/`。已在全新 JMeter 5.6.3 环境中验证：只放这一个文件即可正常加载使用 PerfMon 监听器的旧测试计划。
+`all-in-one` already contains the plugin plus `jmeter-plugins-cmn-jmeter-0.7.jar` and `perfmon-2.2.2.jar`; do not add those dependencies to `$JMETER_HOME/lib/`. Verified on a clean JMeter 5.6.3 installation: the old test plan using a PerfMon listener loads normally with only this file installed.
 
-> 如果此前的 JMeter 已按第一版模块化方式安装过 `jmeter-plugins-perfmon-3.0.1-local.jar`、`jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`，请先移除这三个文件，再只放第二版 `all-in-one` JAR，避免重复类。若其他插件也依赖公共库 `jmeter-plugins-cmn-jmeter-0.7.jar`，请保留它并继续使用第一版模块化安装方式。
+> If the JMeter copy was previously installed with the first-edition modular files (`jmeter-plugins-perfmon-3.0.1-local.jar`, `jmeter-plugins-cmn-jmeter-0.7.jar`, `perfmon-2.2.2.jar`), remove those three files before installing `all-in-one`. If another plugin also relies on `jmeter-plugins-cmn-jmeter-0.7.jar`, keep the shared library and use the first-edition modular installation instead.
 
-#### 第一版 V3.0.0 — 模块化安装（保留）
+#### First edition V3.0.0 — modular installation (kept)
 
-从 [V3.0.0 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0) 下载 `PerfMon-Plugin-3.0.1-Bundle.zip`，包含原模块化插件 JAR + 两个依赖 JAR：关闭 JMeter，解压后将其中的 `lib` 文件夹合并到 `$JMETER_HOME`。对应路径：
+Download `PerfMon-Plugin-3.0.1-Bundle.zip` from the [V3.0.0 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0). It contains the modular plugin JAR and the two dependency JARs. Close JMeter, extract the ZIP and merge its `lib` folder into `$JMETER_HOME`:
 
 ```text
 lib/jmeter-plugins-cmn-jmeter-0.7.jar          →  $JMETER_HOME/lib/
@@ -137,55 +137,58 @@ lib/perfmon-2.2.2.jar                          →  $JMETER_HOME/lib/
 lib/ext/jmeter-plugins-perfmon-3.0.1-local.jar →  $JMETER_HOME/lib/ext/
 ```
 
-如果环境中已经安装同版本的这两个依赖，也可只将模块化插件 `jmeter-plugins-perfmon-3.0.1-local.jar` 放入 `$JMETER_HOME/lib/ext/`。注意：**仅复制模块化插件 JAR 到全新 JMeter 会缺少依赖**，此时可能提示 `ClassNotFoundException: kg.apc.jmeter.vizualizers.CorrectedResultCollector`。
+If the same dependency versions are already installed, you can copy only `jmeter-plugins-perfmon-3.0.1-local.jar` into `$JMETER_HOME/lib/ext/`. Note: **copying only the modular plugin JAR into a fresh JMeter is incomplete** and may report `ClassNotFoundException: kg.apc.jmeter.vizualizers.CorrectedResultCollector`.
 
 ### 3. Add the listener and run
 
-在测试计划中添加监听器：
+Add this listener to the test plan:
 
 ```text
 PerfMon Metrics Collector — modified by RightSearch for beginners
 ```
 
-在监听的配置表中选择“主机 / IP”（Agent 运行在本机时可使用 `localhost`）、“端口”（`4444`）、“监控指标”和“指标参数”；曲线标签与颜色可选。设置刷新间隔后开始测试即可。
+Select `Host / IP` (use `localhost` when the Agent is local), `Port` (`4444`), `Metric family` and `Metric parameter`; series label and color are optional. Set a refresh interval and start the test.
 
-> 如果运行时 ServerAgent 尚未启动，界面会给出中英文提示并跳过本次采集；启动 Agent 后重新运行即可。
+> If ServerAgent is not running when the test starts, a bilingual notice is shown and this collection is skipped. Start the Agent and run again.
 
 ---
 
-## Repository structure / 仓库结构
+## Repository structure
 
 ```text
 .
-├─ plugin/                       JMeter PerfMon 客户端插件源码
+├─ plugin/                       JMeter PerfMon client plugin source
 │  ├─ pom.xml
-│  ├─ README.md                  插件详细说明
-│  ├─ docs/                      界面截图
-│  ├─ src/main/                  插件源码
-│  └─ src/test/                  69 个测试
-├─ agent/                        ServerAgent Windows Only 源码
-│  ├─ pom.xml                    Maven profiles: 2.2.4 legacy / 3.0.0 modern（默认 3.0.0）
-│  ├─ README.md                  Agent 详细说明
-│  ├─ src/                       采集源码
-│  ├─ test/                      164 个测试
+│  ├─ README.md                  Plugin guide (English)
+│  ├─ README.zh-CN.md            Plugin guide (简体中文)
+│  ├─ docs/                      UI screenshots
+│  ├─ src/main/                  plugin source
+│  └─ src/test/                  69 tests
+├─ agent/                        ServerAgent Windows Only source
+│  ├─ pom.xml                    Maven profiles: 2.2.4 legacy / 3.0.0 modern (3.0.0 default)
+│  ├─ README.md                  Agent guide (English)
+│  ├─ README.zh-CN.md            Agent guide (简体中文)
+│  ├─ src/                       collection source
+│  ├─ test/                      164 tests
 │  ├─ startAgent.bat / .sh
-│  └─ zip.xml                    ZIP 发行配置
+│  └─ zip.xml                    ZIP assembly configuration
+├─ installer/                    Windows one-click installer source (third edition)
 ├─ docs/
-│  └─ preview.png                功能标注效果图
-├─ settings.xml                  阿里云 Maven 镜像配置
+│  └─ preview.png                Annotated feature overview
+├─ settings.xml                  Aliyun Maven mirror configuration
 ├─ CHANGELOG.md
 ├─ NOTICE.md
 ├─ LICENSE                       Apache License 2.0
-└─ README.md
+└─ README.md / README.zh-CN.md
 ```
 
-> 仓库仅跟踪源码、测试与文档；安装包由 GitHub Releases 提供。构建输出目录 `plugin/target/` 和 `agent/target/` 已在 `.gitignore` 中忽略。
+> The repository tracks source code, tests and documentation only; installers and packages are provided via GitHub Releases. The `plugin/target/` and `agent/target/` build output directories are ignored by `.gitignore`.
 
 ---
 
-## Build from source / 从源码构建
+## Build from source
 
-环境要求：JDK 17（或支持 `--release 8` 的 JDK）、Maven 3.9.x、Windows 验证环境。
+Requirements: JDK 17 (or a JDK that supports `--release 8`), Maven 3.9.x, Windows validation environment.
 
 ### Build Agent 3.0.0
 
@@ -194,7 +197,7 @@ cd agent
 mvn -s ../settings.xml -B clean package
 ```
 
-默认构建 3.0.0，输出 `target/ServerAgent-Windows-Only-3.0.0.zip`。如需构建 2.2.4 原版客户端兼容版，可使用 `-Plegacy`。
+The default build produces 3.0.0 at `target/ServerAgent-Windows-Only-3.0.0.zip`. Use `-Plegacy` to build the 2.2.4 original-client-compatible edition.
 
 ### Build plugin 3.0.1-local
 
@@ -203,29 +206,29 @@ cd plugin
 mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.desktop/java.awt.font=ALL-UNNAMED --add-opens java.desktop/java.awt=ALL-UNNAMED" clean package
 ```
 
-客户端 **69 个测试**、Agent **每个版本 164 个测试**全部通过。
+All **69 client tests** and **164 Agent tests per edition** pass.
 
 ---
 
-## Validation / 验证摘要
+## Validation summary
 
-- 客户端 69 个 JUnit 测试通过；Agent 2.2.4 / 3.0.0 各 164 个测试通过。
-- 三个安装版本分别验证：第三版安装器在已安装旧 PerfMon 插件的 JMeter 5.6.3 副本上自动备份旧 JAR 并成功运行旧计划；第二版仅放 all-in-one JAR 也能加载旧计划；第一版模块化安装仍然正常。
-- 真实 JMeter CLI + ServerAgent 3.0.0：5 个监控系列，每个系列 8 个样本，采样时间戳中位差约 511 ms。
-- 原版插件 2.1 + Agent 2.2.4：5 个系列、20 个样本，约 1 秒/点，兼容性验证通过。
-- 在实际 `jmeter-plugins-cmn-jmeter-0.7.jar` classpath 下运行验证通过（编译依赖为 0.8，仅使用两版本共有 API）。
-- ServerAgent 未启动场景：CLI 输出中英双语提示，无 Java 异常堆栈；启动 Agent 后重新运行可正常采集。
+- 69 client JUnit tests pass; each Agent edition (2.2.4 and 3.0.0) passes 164 tests.
+- Three installation editions tested separately: the V3.0.2 installer backed up an old PerfMon JAR on a JMeter 5.6.3 copy and ran an existing test plan successfully; V3.0.1 with only the all-in-one JAR loaded the plan; V3.0.0 modular installation still works.
+- Real JMeter CLI + ServerAgent 3.0.0: 5 metric series, 8 samples per series, median timestamp delta about 511 ms.
+- Original plugin 2.1 + Agent 2.2.4: 5 series, 20 samples, about 1 sample per second; compatibility verified.
+- Runtime validation passed with the actual `jmeter-plugins-cmn-jmeter-0.7.jar` classpath (compiled against 0.8; only common APIs are used).
+- ServerAgent unavailable: CLI prints a bilingual notice with no Java exception stack trace; rerunning after starting the Agent collects normally.
 
-**已知限制 / Known limits**：仅在 Windows 环境完成实际验证，其他操作系统、机型与 JDK 版本尚未逐一实测；OSHI 的磁盘、文件系统和网卡列表在启动时缓存，不支持热插拔后的自动刷新；高级 CPU 细分、网络丢包/错误计数及 JMX/EXEC/TAIL 等能力不包含在当前初学者界面中。
+**Known limits**: Runtime validation was performed on Windows only; other operating systems, hardware and JDK versions were not individually tested. OSHI disk, filesystem and network interface lists are cached at startup and do not refresh after hardware hot-plug. Advanced CPU breakdown, network drop/error counters, JMX/EXEC/TAIL and similar capabilities are not included in this beginner UI.
 
 ---
 
-## License & attribution
+## License and attribution
 
-本仓库基于以下上游项目修改，遵循 Apache License 2.0（见 [LICENSE](LICENSE)）：
+This repository is a modified distribution of the following upstream projects under the Apache License 2.0 (see [LICENSE](LICENSE)):
 
 - [undera/perfmon-agent](https://github.com/undera/perfmon-agent) — ServerAgent
-- [undera/jmeter-plugins](https://github.com/undera/jmeter-plugins) — PerfMon 客户端插件
+- [undera/jmeter-plugins](https://github.com/undera/jmeter-plugins) — PerfMon client plugin
 
-主要修改者 / Maintainer：**RightSearch**。修改说明见 [NOTICE.md](NOTICE.md) 与 [CHANGELOG.md](CHANGELOG.md)。  
-仓库仅包含源代码、测试、构建配置和文档，不包含个人测试计划、运行日志、本机路径或 IDE 配置。
+Maintainer: **RightSearch**. See [NOTICE.md](NOTICE.md) and [CHANGELOG.md](CHANGELOG.md).  
+The repository contains source code, tests, build configuration and documentation only; it does not contain personal test plans, run logs, local paths or IDE settings.

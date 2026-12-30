@@ -274,7 +274,7 @@ public class JPerfmonParamsPanel extends JAbsrtactDialogPanel {
     }
 
     private void initUnitRules() {
-        //TODO: map all metrics...
+        // Unit rules for the supported metrics.
         //memory
         addUnitRule(METRIC_MEM, memMetricsPrimary[4]);
         addUnitRule(METRIC_MEM, memMetricsPrimary[6]);

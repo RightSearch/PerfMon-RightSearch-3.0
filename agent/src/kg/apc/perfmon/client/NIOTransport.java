@@ -46,7 +46,7 @@ class NIOTransport extends AbstractTransport {
     }
 
     public String readln() {
-        ByteBuffer buf = ByteBuffer.allocateDirect(4096); // FIXME: magic constants are bad
+        ByteBuffer buf = ByteBuffer.allocateDirect(4096); // 4 KB read buffer
         int nlCount = 0;
 
         try {

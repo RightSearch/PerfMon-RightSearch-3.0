@@ -1,19 +1,21 @@
 # ServerAgent Windows Only
 
+**English | [简体中文](README.zh-CN.md)**
+
 Agent application to access system metrics on remote machines.
 
 > The Windows collection layer is backed by [OSHI](https://github.com/oshi/oshi) 6.6.5 instead of the unmaintained SIGAR library.
 
-> This local distribution is Windows-only and has two builds from the same OSHI core:
-> **2.2.4** for the original/legacy PerfMon client plugins, and **3.0.0** for the locally
-> developed PerfMon client plugin. Both pass 164 tests.
+> This Windows-only distribution is built from one OSHI core and provides two editions:
+> **2.2.4** for the original/legacy PerfMon client plugins, and **3.0.0** for the RightSearch
+> PerfMon 3.0.1 client plugin. Both pass 164 tests.
 
 ## Editions
 
 | Edition | Use with | Protocol |
 |---|---|---|
 | `ServerAgent-Windows-Only-2.2.4.zip` | Original client plugin (verified with original 2.1) | Original protocol only: integer-second `interval`, `b/kb/mb` units |
-| `ServerAgent-Windows-Only-3.0.0.zip` | Local PerfMon plugin 2.1.4-local | Adds `interval:0.5` (500 ms) and `unit=gb` on top of everything in 2.2.4 |
+| `ServerAgent-Windows-Only-3.0.0.zip` | RightSearch PerfMon 3.0.1 client plugin | Adds `interval:0.5` (500 ms) and `unit=gb` on top of everything in 2.2.4 |
 
 - 2.2.4 ignores fractional `interval` with a warning and treats `unit=gb` as the original
   unknown-unit fallback (1), so it cannot be accidentally used for 3.0.0-only features.
