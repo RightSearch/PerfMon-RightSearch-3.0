@@ -7,6 +7,11 @@ A beginner-friendly JMeter PerfMon client plugin, together with its matching Win
 > Current client plugin: `3.0.1-local` · ServerAgent Windows Only: `3.0.0`  
 > The legacy-compatible ServerAgent 2.2.4 is maintained separately in [ServerAgent-Win10-Win11-Fix](https://github.com/RightSearch/ServerAgent-Win10-Win11-Fix).
 
+## Before you open JMeter — order of use
+
+> **Close JMeter → extract the installer ZIP → run `Install-PerfMon-Chinese.bat` or `Install-PerfMon-English.bat` → follow the installer → start JMeter.**  
+> Run the `.bat` installer **before** opening JMeter; the installer refuses to modify files while that JMeter is running. If you move JMeter to another folder, run the `.bat` again for the new folder so the plugin is installed into that JMeter's `lib\ext`.
+
 ---
 
 ## Background and disclaimer

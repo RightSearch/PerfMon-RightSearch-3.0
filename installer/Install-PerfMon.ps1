@@ -382,6 +382,7 @@ Write-Ui "============================================================" "=======
 Write-Ui " PerfMon RightSearch $PackageVersion - 一键安装器" " PerfMon RightSearch $PackageVersion - One-Click Installer" -Color Cyan
 Write-Ui "============================================================" "============================================================" -Color Cyan
 Write-Ui "支持安装/更新插件，以及从备份恢复安装前的旧插件。" "This installer can install/update the plugin or restore the previous plugin from backup."
+Write-Ui "重要：请先关闭 JMeter。安装/恢复完成后再重新启动 JMeter。" "IMPORTANT: Close JMeter first. Start JMeter again only after installation/restore has finished." -Color Yellow
 
 $operation = $Action.Trim().ToLowerInvariant()
 if ($operation -eq "menu") {

@@ -2,6 +2,12 @@ PerfMon RightSearch Third Edition - Windows Installer (V3.0.2)
 PerfMon RightSearch 第三版 · Windows 一键安装器（V3.0.2，内置 ServerAgent 与 Java 运行时）
 ================================================================
 
+IMPORTANT / 重要：
+- Close JMeter first. Run this `.bat` installer BEFORE opening JMeter; installation is blocked while JMeter is running.
+- 请先关闭 JMeter。必须在打开 JMeter **之前**运行本 `.bat` 安装器；JMeter 正在运行时安装器不会修改文件。
+- If you move JMeter to another folder, run the `.bat` again for the new folder.
+- 如果移动了 JMeter 到新文件夹，需要对新位置的 JMeter 再运行一次 `.bat`。
+
 ENGLISH
 -------
 This is the current third edition. It installs or updates the JMeter PerfMon plugin, backs up old

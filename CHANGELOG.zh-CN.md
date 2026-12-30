@@ -4,6 +4,7 @@
 
 ## 第三版 V3.0.2 — 当前版本
 
+- 在首页 README、安装器输出和包内 README 的最显眼位置增加中英文使用顺序提醒：先关闭 JMeter，先运行 `.bat` 安装器，安装完成后再打开 JMeter；如果移动 JMeter 到新文件夹，需要对新位置重新运行 `.bat`。
 - 新增 `PerfMon-RightSearch-3.0.2-Windows-Installer.zip`：面向初学者的单个完整 Windows 安装包。
 - ZIP 包含 `Install-PerfMon-English.bat`、`Install-PerfMon-Chinese.bat`、共用的 `Install-PerfMon.ps1`、`jmeter-plugins-perfmon-3.0.1-all-in-one.jar`、`ServerAgent-Windows-Only-3.0.0.zip`、`README.txt`、`LICENSE`、`NOTICE.md`。
 - 两个 `.bat` 命名直接区分语言：`Install-PerfMon-Chinese.bat` 显示中文界面，`Install-PerfMon-English.bat` 显示英文界面；两者使用同一套安全的安装逻辑。

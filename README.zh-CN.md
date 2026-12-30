@@ -7,6 +7,11 @@
 > 当前版本线：客户端插件 `3.0.1-local` + ServerAgent Windows Only `3.0.0`。  
 > 原版客户端兼容的 ServerAgent 2.2.4 维护在独立仓库：[ServerAgent-Win10-Win11-Fix](https://github.com/RightSearch/ServerAgent-Win10-Win11-Fix)。
 
+## 使用前必读 — 打开 JMeter 之前先运行安装器
+
+> **先关闭 JMeter → 解压安装包 → 双击 `Install-PerfMon-Chinese.bat`（英文界面用 `Install-PerfMon-English.bat`）→ 按安装器提示操作 → 再启动 JMeter。**  
+> 必须在打开 JMeter **之前**运行 `.bat` 安装器；JMeter 正在运行时安装器会拒绝修改文件。以后如果把 JMeter 移动到其他文件夹，需要对新位置的 JMeter 再运行一次 `.bat`，插件才会安装到新 JMeter 的 `lib\ext`。
+
 ---
 
 ## 背景与免责声明

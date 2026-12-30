@@ -4,6 +4,14 @@ The current release for beginners. Version naming: first edition **V3.0.0** (leg
 
 面向初学者的当前版本。版本命名：第一版 **V3.0.0**（旧版模块化）、第二版 **V3.0.1**（不内置运行时的 Windows 一键安装版，同时保留手动单文件方式）、第三版 **V3.0.2**（本次发布）。三个版本分别保留在独立 Release；同一个 JMeter 一次只安装一个版本。
 
+## Before you open JMeter / 打开 JMeter 之前
+
+> **Close JMeter → extract this ZIP → run `Install-PerfMon-Chinese.bat` or `Install-PerfMon-English.bat` → follow the prompts → start JMeter.**  
+> Run the installer **before** opening JMeter. Installation/restore is blocked while JMeter is running. If you move JMeter to another folder, run the `.bat` again for the new folder so the plugin is installed in that JMeter's `lib\ext`.
+>
+> **先关闭 JMeter → 解压本 ZIP → 运行 `Install-PerfMon-Chinese.bat` 或 `Install-PerfMon-English.bat` → 按提示操作 → 再启动 JMeter。**  
+> 必须在打开 JMeter **之前**运行安装器；JMeter 正在运行时安装/恢复会被拒绝。如果移动了 JMeter 到新文件夹，需要对新位置的 JMeter 再运行一次 `.bat`。
+
 ## Download / 下载
 
 - `PerfMon-RightSearch-3.0.2-Windows-Installer.zip` — the single complete package / 一个完整的安装包
