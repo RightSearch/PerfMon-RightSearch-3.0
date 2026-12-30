@@ -4,10 +4,11 @@
 
 ## 第三版增强 V3.0.3 — 内置 ServerAgent 与双语使用提示
 
-- `PerfMon-OneClick-Installer-3.0.3.zip` 现在同时包含 `ServerAgent-Windows-Only-3.0.0.zip`，不用再单独下载 Agent。
+- 最终安装包统一命名：`PerfMon-RightSearch-3.0.3-Windows-Installer.zip`，同时包含 `ServerAgent-Windows-Only-3.0.0.zip`，不用再单独下载 Agent。
 - `Install-PerfMon.bat` 启动时用中英文提示 ServerAgent 使用方法（本机/远程、TCP 4444、Java 8+、JMeter 主机与端口），并显示内置 Agent ZIP 的路径。
 - 安装器界面和包内说明进一步双语化（English / 简体中文）；插件与 Agent 功能不变。
 - 在已安装第一版旧插件的 JMeter 5.6.3 副本上实测：旧 JAR 自动备份，all-in-one 安装成功，旧测试计划可加载运行，安装包内包含 Agent ZIP。
+- 发布清理：删除中间版本 `V3.0.1`、`V3.0.2` 的 Release/Tag 及过时发布说明；只保留当前版 `V3.0.3` 与兼容旧版 `V3.0.0`，历史变更保留在本更新日志。
 
 ## Third edition V3.0.2 — Windows one-click installer
 

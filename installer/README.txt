@@ -15,7 +15,7 @@ What is in the ZIP
 
 How to use
 1. Close JMeter.
-2. Extract PerfMon-OneClick-Installer-3.0.3.zip to a folder (do not run it from inside the ZIP).
+2. Extract PerfMon-RightSearch-3.0.3-Windows-Installer.zip to a folder (do not run it from inside the ZIP).
 3. Double-click Install-PerfMon.bat.
 4. The installer searches for JMeter automatically. If it cannot find JMeter, enter or paste
    the JMeter folder path; you can also drag the JMeter folder onto Install-PerfMon.bat.
@@ -62,7 +62,7 @@ Notes
 
 【安装步骤】
 1. 关闭正在运行的 JMeter。
-2. 把 PerfMon-OneClick-Installer-3.0.3.zip 解压到任意文件夹（不要直接在压缩包里双击）。
+2. 把 PerfMon-RightSearch-3.0.3-Windows-Installer.zip 解压到任意文件夹（不要直接在压缩包里双击）。
 3. 双击 Install-PerfMon.bat。
 4. 安装器会自动寻找 JMeter 目录。如果没有找到，会提示输入或粘贴 JMeter 路径；
    也可以直接把 JMeter 文件夹拖到 Install-PerfMon.bat 上。

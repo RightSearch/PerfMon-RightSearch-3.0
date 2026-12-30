@@ -96,9 +96,8 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 - All **69 client JUnit tests pass**, covering the metric catalog, persistence of rows/parameters/labels/colors, automatic units, legacy plan repair and de-duplication, grouped charts and short legends, bilingual switching, Agent preflight and error clearing.
 - Runtime validation passed on the actual JMeter 5.6.3 library `jmeter-plugins-cmn-jmeter-0.7.jar` classpath (compiled against 0.8; only common APIs are used).
 - **Installation options**:
-- **Third edition V3.0.3 (recommended for beginners)**: download `PerfMon-OneClick-Installer-3.0.3.zip`; it backs up old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\`, installs the all-in-one JAR, and includes the matching `ServerAgent-Windows-Only-3.0.0.zip` plus bilingual ServerAgent startup instructions.
-  - **Second edition V3.0.1 (manual single file)**: copy `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` to `$JMETER_HOME/lib/ext/`; it already bundles the two runtime dependencies.
-  - **First edition V3.0.0 (modular)**: copy `jmeter-plugins-perfmon-3.0.1-local.jar` to `$JMETER_HOME/lib/ext/` and place `jmeter-plugins-cmn-jmeter-0.7.jar` plus `perfmon-2.2.2.jar` in `$JMETER_HOME/lib/`; or use the V3.0.0 `PerfMon-Plugin-3.0.1-Bundle.zip`. Remove old PerfMon plugin JARs and restart JMeter. Install only one edition in a given JMeter copy.
+- **Current release V3.0.3 (recommended for beginners)**: download `PerfMon-RightSearch-3.0.3-Windows-Installer.zip` from the V3.0.3 Release; it backs up old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\`, installs the all-in-one JAR, and includes the matching `ServerAgent-Windows-Only-3.0.0.zip` plus bilingual ServerAgent startup instructions.
+- **Legacy release V3.0.0 (modular)**: copy `jmeter-plugins-perfmon-3.0.1-local.jar` to `$JMETER_HOME/lib/ext/` and place `jmeter-plugins-cmn-jmeter-0.7.jar` plus `perfmon-2.2.2.jar` in `$JMETER_HOME/lib/`; or use the V3.0.0 `PerfMon-Plugin-3.0.1-Bundle.zip`. Remove old PerfMon plugin JARs and restart JMeter. Install only one edition in a given JMeter copy.
 
 ## Known limits
 
