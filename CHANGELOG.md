@@ -15,6 +15,7 @@
 - Source hygiene: removed private path examples and informal TODO/FIXME comments; all 110 Java files carry a license identifier; no personal contact details, local paths, credentials, logs, IDE files or build outputs are tracked.
 - Verified: 69 client tests and 164 Agent tests pass; the bundled runtime starts ServerAgent 3.0.0 successfully; the installer was tested on a JMeter 5.6.3 copy with an old PerfMon JAR, which was backed up while the existing test plan loaded and ran.
 - Re-run behavior: a second run detects the identical all-in-one JAR and exits without overwriting or creating a new backup; leftover old JARs are backed up separately. Backup folder names include milliseconds and a suffix if needed, avoiding collisions on quick repeated runs.
+- Conflict case: if a same-named all-in-one JAR has different content (hash mismatch), it is treated as an old JAR, moved to backup, and the correct bundled version is installed.
 
 ## Second edition V3.0.1 — superseded single-file manual package
 
