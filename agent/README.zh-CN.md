@@ -58,4 +58,4 @@ mvn -s settings.xml -B -Pmodern clean package
 ## 开源协议与署名
 
 基于 [undera/perfmon-agent](https://github.com/undera/perfmon-agent) 修改，遵循 Apache License 2.0（见 `LICENSE`）。
-Maintainer：**RightSearch**。完整变更见仓库根目录 [CHANGELOG.md](../CHANGELOG.md) 与 [NOTICE.md](../NOTICE.md)。
+Maintainer：**RightSearch**。完整变更见仓库根目录 [CHANGELOG.zh-CN.md](../CHANGELOG.zh-CN.md) 与 [NOTICE.md](../NOTICE.md)。

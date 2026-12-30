@@ -107,4 +107,4 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 
 ---
 
-主要修改者 / Maintainer：**RightSearch**。详见仓库根目录 [README](../README.md)、[NOTICE](../NOTICE.md) 与 [CHANGELOG](../CHANGELOG.md)。
+主要修改者 / Maintainer：**RightSearch**。详见仓库根目录 [中文 README](../README.zh-CN.md)、[NOTICE](../NOTICE.md) 与 [CHANGELOG.zh-CN.md](../CHANGELOG.zh-CN.md)。

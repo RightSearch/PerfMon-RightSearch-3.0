@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 package kg.apc.perfmon.metrics.jmx;
 
 import org.apache.jorphan.logging.LoggingManager;

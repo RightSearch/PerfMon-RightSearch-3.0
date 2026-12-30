@@ -92,7 +92,7 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 - 编译目标为 Java 8（`--release 8`）；当前在 Windows 环境使用 JDK 17 完成运行验证。
 - 2.2.4 版本继续保持原协议兼容；收到 3.0 专用的小数秒或 GB 参数时会安全回退并记录警告。
 
-更多细节见 [CHANGELOG.md](CHANGELOG.md)。
+更多细节见 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)。
 
 ---
 
@@ -178,7 +178,7 @@ PerfMon Metrics Collector — modified by RightSearch for beginners
 ├─ docs/
 │  └─ preview.png                功能标注效果图
 ├─ settings.xml                  阿里云 Maven 镜像配置
-├─ CHANGELOG.md
+├─ CHANGELOG.md / CHANGELOG.zh-CN.md
 ├─ NOTICE.md
 ├─ LICENSE                       Apache License 2.0
 ├─ README.md                     English
@@ -233,5 +233,5 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 - [undera/perfmon-agent](https://github.com/undera/perfmon-agent) — ServerAgent
 - [undera/jmeter-plugins](https://github.com/undera/jmeter-plugins) — PerfMon 客户端插件
 
-主要修改者 / Maintainer：**RightSearch**。修改说明见 [NOTICE.md](NOTICE.md) 与 [CHANGELOG.md](CHANGELOG.md)。  
+主要修改者 / Maintainer：**RightSearch**。修改说明见 [NOTICE.md](NOTICE.md) 与 [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)。
 仓库仅包含源代码、测试、构建配置和文档，不包含个人测试计划、运行日志、本机路径或 IDE 配置。

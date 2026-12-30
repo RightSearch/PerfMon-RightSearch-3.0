@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 package kg.apc.perfmon.client;
 
 import java.io.IOException;

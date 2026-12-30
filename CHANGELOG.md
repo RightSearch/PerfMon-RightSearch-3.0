@@ -1,63 +1,50 @@
 # Changelog — RightSearch PerfMon 3.0
 
+**English | [简体中文](CHANGELOG.zh-CN.md)**
+
 ## Third edition V3.0.2 — Windows one-click installer
 
-- 文档双语化：根目录、插件、Agent 和安装器说明均提供 English / 简体中文；安装器输出为双语。
-- 清理公开源码中的私人路径示例与不正式注释；发布前扫描确认无手机号、邮箱、本机路径、个人测试计划或 IDE 配置。
-- 新增 `installer/Install-PerfMon.bat`、`Install-PerfMon.ps1` 与安装说明。
-- 安装器自动识别目标 JMeter 的 `lib\ext\*perfmon*.jar` 旧插件及重复依赖，移动到
-  `backup\PerfMon-RightSearch\<时间戳>\` 备份（不是删除），再安装单文件 all-in-one JAR。
-- 自动检测常见 JMeter 目录；找不到时支持输入路径或把 JMeter 文件夹拖到 bat 上。
-- 安装前后尽可能回滚：移动旧文件或复制新 JAR 失败时恢复旧文件；安装成功后提示重启 JMeter。
-- 在已安装第一版旧插件的 JMeter 5.6.3 副本上实测：旧 JAR 自动进备份目录，仅保留
-  all-in-one JAR，旧测试计划加载/启动/运行正常，无 `ClassNotFoundException`。
+- Bilingual documentation: the root, plugin, Agent and installer guides are available in English and Simplified Chinese; installer output is bilingual.
+- Removed private path examples and informal comments from public source; pre-release scans confirm no phone numbers, personal email addresses, local paths, personal test plans, secrets or IDE settings.
+- Added `installer/Install-PerfMon.bat`, `Install-PerfMon.ps1` and a bilingual installer readme.
+- The installer automatically finds `*perfmon*.jar` old plugin files (and duplicate dependency JARs) in the target JMeter's `lib\ext`, moves them to `backup\PerfMon-RightSearch\<timestamp>\` (a reversible backup, not deletion), then installs the single-file all-in-one JAR.
+- Detects common JMeter folders automatically; if not found, accepts a typed path or a JMeter folder dropped onto the `.bat`.
+- Best-effort rollback: if moving old files or copying the new JAR fails, old files are restored; on success it prompts for a JMeter restart.
+- Verified on a JMeter 5.6.3 copy with the first-edition plugin: the old JAR was moved to backup, only the all-in-one JAR remained in `lib\ext`, and the existing test plan loaded, started and ran with no `ClassNotFoundException`.
 
 ## Client plugin 3.0.1-local
 
-- **安装依赖说明（packaging fix）**：全新 JMeter 除 `jmeter-plugins-perfmon-3.0.1-local.jar`
-  外还需要公共库 `jmeter-plugins-cmn-jmeter-0.7.jar`（包含 `CorrectedResultCollector`）与
-  `perfmon-2.2.2.jar`，分别放 `lib/`，插件放 `lib/ext/`。新增
-  `PerfMon-Plugin-3.0.1-Bundle.zip` 作为 GitHub Release 资产发布，包含三者及安装说明。
-  **最简安装**：新增 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`，合并插件和上述两个依赖；
-  全新 JMeter 只需将这一个 JAR 放入 `lib/ext/`。已在干净 JMeter 5.6.3 环境验证旧计划加载。
-  仓库只保留源码和文档，不提交 `dist/` 或构建产物。
-- 初学者指标目录：只保留 6 个常用指标家族、11 个子项：
-  CPU（使用率/空闲率）、Memory（使用率%/已用量GB）、Swap（已用GB）、
-  Disks I/O（读/写速率 MB/s）、Network I/O（接/发速率 MB/s）、TCP（已建立/等待关闭）。
-- 中文/English 切换：标题、表头、指标和参数下拉、图标题、图例、错误提示同步。
-- 自动单位：CPU/内存使用率 `%`，内存容量 `GB`，磁盘/网络速率 `MB/s`，TCP 连接数。
-- 同一类别同单位的曲线画在一张图，短图例 `localhost（标签）`；Memory 使用率% 与容量GB 分图。
-- 旧四字段 `metricConnections` 保持兼容；旧计划非法参数自动归一、重复行去重、颜色重映射，
-  配置加载时写回 TestElement。
-- Agent 启动前 TCP 探测：未启动时 GUI 中英双语弹窗、CLI 双语 stdout/jmeter.log；
-  跳过本次采集，无 Java 异常堆栈；`testEnded` 及时释放 workerHost。
-- 错误面板浅红样式，成功采样自动清错。
-- 移除参数助手、模板按钮、独立自动配色按钮、Rows/Settings/Preview、Configure 和
-  Log/Display Only 控件；顶部仅保留动态双语标题。
-- 版本 3.0.1-local：删除使用说明/作者栏，恢复普通面板颜色；3.0.0-local 曾加入 RightSearch
-  初学者标题和更精简的指标。
-- 69 个 JUnit 测试通过；真实 `cmn-jmeter-0.7.jar` 运行探针通过。
+- **Installation dependency note (packaging fix)**: on a fresh JMeter, `jmeter-plugins-perfmon-3.0.1-local.jar` also needs common libraries `jmeter-plugins-cmn-jmeter-0.7.jar` (contains `CorrectedResultCollector`) and `perfmon-2.2.2.jar` in `lib/`; the plugin goes in `lib/ext/`.
+  - Released `PerfMon-Plugin-3.0.1-Bundle.zip` as a GitHub Release asset containing the three files and installation notes.
+  - **Simplest install**: added `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`, which merges the plugin and both dependencies; on a fresh JMeter only this one JAR is needed in `lib/ext/`. Verified on a clean JMeter 5.6.3 environment.
+  - The repository tracks source and documentation only; no `dist/` or build outputs are committed.
+- Beginner metric catalog: six common metric families and 11 sub-items:
+  CPU (usage/idle), Memory (usage %/used GB), Swap (used GB), Disks I/O (read/write rate MB/s), Network I/O (receive/send rate MB/s), TCP (established/close-wait).
+- Chinese/English switching covers titles, table headers, metric and parameter selectors, chart titles, legends and error messages.
+- Automatic units: CPU/Memory usage `%`, memory capacity `GB`, disk/network rates `MB/s`, TCP connection count.
+- Series of the same family and unit share one chart with short legends such as `localhost（标签）`; Memory usage % and Memory GB are separate charts.
+- Legacy four-field `metricConnections` stays supported; invalid parameters, duplicate rows and old units are normalized and written back to the test plan when loaded.
+- Agent preflight: a TCP probe before collection; if ServerAgent is unavailable, GUI shows a bilingual dialog, CLI writes the notice to stdout and `jmeter.log`, and collection is skipped without a connection-exception stack trace; `testEnded` releases `workerHost`.
+- Sampling errors are shown on a light red panel and cleared automatically after the next successful sample.
+- Removed parameter helper, template button, standalone auto-color button, Rows/Settings/Preview, Configure and Log/Display Only controls; the top bar keeps only the dynamic bilingual title.
+- Version 3.0.1-local removed the help/author row and restored the standard panel color; 3.0.0-local introduced the RightSearch beginner title and the simplified metrics.
+- 69 JUnit tests pass; a runtime probe with the actual `cmn-jmeter-0.7.jar` passes.
 
 ## ServerAgent Windows Only 3.0.0
 
-在 2.2.4 老插件兼容版（SIGAR → OSHI 6.6.5）基础上：
+Based on the 2.2.4 legacy-plugin-compatible edition (SIGAR → OSHI 6.6.5):
 
-- 支持 `interval:0.5`：小数秒解析，Worker 500ms，最小 100ms 钳制。
-- 支持 `unit=gb`：使用 long 因子（1024^3），避免 int 溢出；JMX divider 增加 long 重载。
-- Maven `modern` profile 构建版本 3.0.0、`agent.extensions=true`；`legacy` 仍可构建 2.2.4。
-- 启动日志：`ServerAgent Windows Only v3.0.0 started`；
-  2.2.4 收到 3.0.0 专用小数/GB 时安全回退并记录警告。
-- 164 个测试通过（与 2.2.4 共用同一套核心测试，按 edition 断言差异）。
+- Supports `interval:0.5`: fractional-second parsing, 500 ms worker, minimum clamped to 100 ms.
+- Supports `unit=gb`: long factor (1024^3) avoids int overflow; JMX divider adds a long overload.
+- Maven `modern` profile builds 3.0.0 with `agent.extensions=true`; `legacy` still builds 2.2.4.
+- Startup log: `ServerAgent Windows Only v3.0.0 started`; 2.2.4 safely falls back on 3.0-only fractional/GB parameters and logs a warning.
+- 164 tests pass per edition (same core suite, edition-specific assertions).
 
 ## Core OSHI migration (shared by 2.2.4 / 3.0.0)
 
-- 移除 SIGAR 依赖与 DLL；新增 OSHI 6.6.5、JNA、JNA Platform、SLF4J 依赖，打进 `lib/`。
-- 重写 `CPUTotalMetric`、`CPUProcMetric`、`MemTotalMetric`、`MemProcMetric`、`SwapMetric`、
-  `DiskIOMetric`、`NetworkIOMetric`、`TCPStatMetric` 及工厂/服务。
-- `OshiMetrics` 统一缓存系统信息；`MetricParamsOshi` 支持 `pid/name`、常用 PTQL 子集、
-  `disk/fs/iface` 选择器；非法参数返回 NaN，不再崩溃。
-- CPU Windows `system` 合并 SYSTEM+IRQ+SOFTIRQ，首样本为0；网络速率用真实纳秒差分；
-  内存 `used=total-available`；磁盘/网络指标修正原语义；无效行隔离。
-- `--release 8`、Maven compiler 3.13.0、surefire 3.2.5、阿里云镜像 settings.xml。
-- 164 tests on both editions；真实 Agent 启动、Socket 探测、原版插件2.1+2.2.4 兼容验证、
-  新插件3.0.1+3.0.0 实际联调（5系列×8样本，中位间隔约511ms）。
+- Removed SIGAR dependency and DLL; added OSHI 6.6.5, JNA, JNA Platform and SLF4J dependencies bundled in `lib/`.
+- Rewrote `CPUTotalMetric`, `CPUProcMetric`, `MemTotalMetric`, `MemProcMetric`, `SwapMetric`, `DiskIOMetric`, `NetworkIOMetric`, `TCPStatMetric` and their factory/service classes.
+- `OshiMetrics` caches system information; `MetricParamsOshi` supports `pid/name`, a common PTQL subset and `disk/fs/iface` selectors; invalid parameters return NaN instead of crashing.
+- Windows CPU `system` combines SYSTEM+IRQ+SOFTIRQ with a zero first sample; network rates use real nanosecond deltas; memory `used=total-available`; disk/network semantics corrected; invalid rows isolated.
+- `--release 8`, Maven compiler 3.13.0, Surefire 3.2.5, Aliyun mirror in `settings.xml`.
+- 164 tests on both editions; real Agent startup, Socket probes, original plugin 2.1 + Agent 2.2.4 compatibility, and new plugin 3.0.1 + Agent 3.0.0 validation (5 series × 8 samples, median interval about 511 ms).

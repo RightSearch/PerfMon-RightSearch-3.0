@@ -77,7 +77,7 @@ stop it once the last client is disconnected. It is recommended to use this feat
 TCP connections:
 
 ```
-$ undera@undera-HP:/tmp/serverAgent$ ./startAgent.sh --udp-port 0 --auto-shutdown
+$ ./startAgent.sh --udp-port 0 --auto-shutdown
 INFO    2011-11-25 19:48:59.321 [kg.apc.p] (): Agent will shutdown when all clients disconnected
 INFO    2011-11-25 19:48:59.424 [kg.apc.p] (): Binding TCP to 4444
 ```
