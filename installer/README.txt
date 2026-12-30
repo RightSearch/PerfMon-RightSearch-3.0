@@ -66,6 +66,11 @@ How to use ServerAgent (also shown during install/update)
 4. If the Agent is not running, the plugin shows a bilingual notice instead of a Java error stack trace.
 
 Notes
+- Permissions: install/update and restore need write access to lib\ext and backup. A user-writable JMeter
+  folder on C: (for example C:\apache-jmeter-5.6.3 or a folder under the user profile) normally needs no
+  administrator rights; protected folders such as C:\Program Files\... do. If write access is missing,
+  the installer explains this bilingually and offers a Windows UAC prompt to continue as administrator
+  in a new window. Declining leaves files unchanged.
 - An old PerfMon plugin JAR must not remain in lib\ext together with the new JAR, because duplicate
   class names can conflict. The installer handles this automatically.
 - Close JMeter before running install/update or restore.
@@ -132,6 +137,9 @@ Notes
 4. 如果 Agent 没启动，插件会显示中英文提示，不会抛出一屏 Java 异常。
 
 【说明】
+- 权限：安装/更新和恢复需要写入 lib\ext 与 backup 的权限。C 盘上当前用户可写的 JMeter 目录（例如
+  `C:\apache-jmeter-5.6.3` 或用户目录下的文件夹）通常不需要管理员权限；`C:\Program Files\...` 等受保护目录才需要。
+  若没有写入权限，安装器会用中英文说明，并可弹出 Windows UAC 提示在新窗口中用管理员身份继续；取消不会改动文件。
 - 同一个 JMeter 的 lib\ext 中不能再保留旧的 PerfMon 插件 JAR，否则同名类会冲突；安装器会自动处理。
 - 安装/更新或恢复前，请先关闭 JMeter。
 - 安装器不会删除用户数据，也不会修改测试计划（.jmx）。

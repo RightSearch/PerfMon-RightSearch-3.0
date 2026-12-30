@@ -131,6 +131,8 @@ For a remote server, allow inbound TCP 4444 in that server's firewall.
 
 > **Re-running is safe**: the installer compares the installed all-in-one JAR with its bundled copy. If they are identical it reports "already installed" and changes nothing. If an old extra PerfMon JAR remains alongside it, only that old JAR is moved to backup. Backup folders use a unique timestamp, so repeated runs do not overwrite earlier backups.
 
+> **Permissions**: install/update and restore need write access only to `$JMETER_HOME\lib\ext` and `$JMETER_HOME\backup`. A user-writable JMeter folder on C: (for example `C:\apache-jmeter-5.6.3` or a folder under the user profile) normally does **not** require administrator rights. Protected folders such as `C:\Program Files\...` do. If write access is missing, the installer shows a bilingual explanation and offers a Windows UAC prompt to continue as administrator in a new window; declining leaves files unchanged.
+
 #### Second edition V3.0.1 — Windows installer without bundled runtime (manual single-file option also kept)
 
 1. Close JMeter.

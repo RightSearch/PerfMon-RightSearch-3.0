@@ -92,6 +92,15 @@ The intermediate V3.0.3 package was removed and its work was folded into the cur
 - 如果 TCP 预检无法连接配置的 `host:port`，插件会逐条显示 `无法连接 / Cannot connect: host:port`。
 - 监控本机时会提示把 Host/IP 改为 `localhost`（或 `127.0.0.1`）；监控远程机器时，必须在目标机器上启动 ServerAgent 并在防火墙放行对应 TCP 端口。只在当前电脑启动 Agent 不能采集另一台机器的指标。
 
+## Permissions / 管理员权限
+
+- The installer probes write access to `$JMETER_HOME\lib\ext` and `$JMETER_HOME` before install/update or restore.
+- A user-writable JMeter folder on C: (for example `C:\apache-jmeter-5.6.3` or a folder under the user profile) normally needs no administrator rights. Protected folders such as `C:\Program Files\...` do.
+- If write access is missing, a bilingual message explains the issue and offers a Windows UAC prompt to continue as administrator in a new window. Declining the UAC prompt or having insufficient permissions leaves files unchanged.
+- 安装/更新或恢复前会探测 `$JMETER_HOME\lib\ext` 与 `$JMETER_HOME` 的写入权限。
+- C 盘上当前用户可写的 JMeter 目录（例如 `C:\apache-jmeter-5.6.3` 或用户目录下的文件夹）通常不需要管理员权限；`C:\Program Files\...` 等受保护目录需要。
+- 若没有写入权限，会用中英文解释原因，并可弹出 Windows UAC 提示在新窗口中用管理员身份继续；取消 UAC 或权限不足时不会改动任何文件。
+
 ## Verification / 验证
 
 - The bundled runtime started `ServerAgent Windows Only v3.0.0` successfully on Windows and listened on the configured TCP port.

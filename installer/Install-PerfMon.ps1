@@ -6,7 +6,9 @@
     [Parameter(Position = 2)]
     [string]$Action = "Menu",
     [Parameter(Position = 3)]
-    [string]$PackageVersion = ""
+    [string]$PackageVersion = "",
+    [switch]$ElevatedChild,
+    [switch]$NoElevate
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,6 +48,75 @@ function Get-UiPrompt {
     param([string]$Zh, [string]$En)
     if ($locale -eq "en") { return $En }
     return $Zh
+}
+
+function Finish {
+    param([int]$Code = 0)
+    if ($ElevatedChild) {
+        Write-Host ""
+        [void](Read-Host (Get-UiPrompt "按回车键关闭管理员安装器窗口" "Press Enter to close the administrator installer window"))
+    }
+    exit $Code
+}
+
+function Test-IsAdministrator {
+    $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal = New-Object Security.Principal.WindowsPrincipal($identity)
+    return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+function Test-DirectoryWritable {
+    param([string]$Dir)
+    try {
+        $probe = Join-Path $Dir (".perfmon-write-test-" + [guid]::NewGuid().ToString("N") + ".tmp")
+        [IO.File]::WriteAllText($probe, "PerfMon installer write test")
+        Remove-Item -LiteralPath $probe -Force -ErrorAction Stop
+        return $true
+    } catch {
+        return $false
+    }
+}
+
+function Ensure-JmeterWriteAccess {
+    param([string]$HomePath, [string]$ActionName)
+    $extDir = Join-Path $HomePath "lib\ext"
+    if ((Test-DirectoryWritable $extDir) -and (Test-DirectoryWritable $HomePath)) { return }
+
+    Write-Ui "" ""
+    Write-Ui "没有权限修改 JMeter 目录：$HomePath" "No permission to modify the JMeter folder: $HomePath" -Color Yellow
+    Write-Ui "安装/更新与恢复都需要修改 lib\ext 和 backup。放在 C 盘的用户可写目录（如 C:\apache-jmeter-5.6.3 或用户目录）通常不需要管理员权限；Program Files 等受保护目录需要管理员权限。" "Install/update and restore both need write access to lib\ext and backup. A user-writable folder on C: (for example C:\apache-jmeter-5.6.3 or a user folder) normally needs no administrator rights; protected locations such as Program Files do need administrator rights."
+    if (Test-IsAdministrator) {
+        Write-Ui "即使具有管理员权限仍然无法写入该目录。请检查目录权限、安全软件或文件是否被占用。" "The folder is still not writable even with administrator rights. Check folder permissions, security software or locked files." -Color Red
+        Finish 1
+    }
+    if ($ElevatedChild -or $NoElevate) {
+        Write-Ui "修改这个 JMeter 目录需要管理员权限。" "Administrator permission is required to modify this JMeter folder." -Color Yellow
+        Finish 1
+    }
+
+    Write-Ui "" ""
+    Write-Ui "需要管理员权限。是否现在弹出 Windows UAC 提示，并以管理员身份在新窗口中继续？[Y/N]" "Administrator permission is required. Show the Windows UAC prompt and continue as administrator in a new window now? [Y/N]" -Color Cyan
+    $answer = Read-Host (Get-UiPrompt "输入 Y 继续，或输入 N 取消" "Enter Y to continue, or N to cancel")
+    if ($null -eq $answer) { $answer = "" }
+    $answer = $answer.Trim().ToLowerInvariant()
+    if ($answer -ne "y" -and $answer -ne "yes") {
+        Write-Ui "已取消。可以右键对应的 .bat 选择“以管理员身份运行”；或者把 JMeter 移到当前用户可写的目录（例如 C:\apache-jmeter-5.6.3）后重试。" "Cancelled. Right-click the .bat and choose 'Run as administrator', or move JMeter to a folder writable by the current user (for example C:\apache-jmeter-5.6.3) and try again."
+        Finish 1
+    }
+
+    $argLine = @(
+        '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'),
+        '-JmeterHome', ('"' + $HomePath + '"'), '-Language', $Language,
+        '-Action', $ActionName, '-PackageVersion', ('"' + $PackageVersion + '"'), '-ElevatedChild'
+    ) -join ' '
+    try {
+        Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $argLine -ErrorAction Stop | Out-Null
+    } catch {
+        Write-Ui "未获得管理员权限（UAC 已取消或被拒绝）。请右键对应的 .bat 选择“以管理员身份运行”，或把 JMeter 移到用户可写目录后重试。" "Administrator permission was not granted (UAC was cancelled or denied). Right-click the .bat and choose 'Run as administrator', or move JMeter to a user-writable folder and try again." -Color Yellow
+        Finish 1
+    }
+    Write-Ui "已请求管理员权限，并将在新窗口中继续。请按新窗口的提示操作。" "Administrator permission was requested; continuing in a new window. Follow the prompts in that window."
+    exit 0
 }
 
 function Resolve-JmeterHome {
@@ -151,6 +222,7 @@ function Invoke-Restore {
         throw "Cannot find $extDir. / 找不到 $extDir，这不是有效的 JMeter 目录。"
     }
     Assert-JmeterNotRunning $homePath
+    Ensure-JmeterWriteAccess $homePath "restore"
 
     $backupRoot = Join-Path $homePath "backup\PerfMon-RightSearch"
     $previousDir = Join-Path $backupRoot "Previous"
@@ -334,10 +406,10 @@ if ($operation -eq "menu") {
     }
 }
 
-if ($operation -eq "exit") { exit 0 }
+if ($operation -eq "exit") { Finish 0 }
 if ($operation -eq "restore") {
     Invoke-Restore
-    exit 0
+    Finish 0
 }
 if ($operation -ne "install") {
     throw "Unknown action: $Action / 未知操作：$Action"
@@ -363,6 +435,7 @@ if (-not (Test-Path -LiteralPath $extDir)) {
     throw "Cannot find $extDir. / 找不到 $extDir，这不是有效的 JMeter 目录。"
 }
 Assert-JmeterNotRunning $homePath
+Ensure-JmeterWriteAccess $homePath "install"
 
 $oldJars = New-Object System.Collections.Generic.List[System.IO.FileInfo]
 $destJar = Join-Path $extDir $BundleJarName
@@ -466,7 +539,7 @@ if ($upToDate) {
     }
     Write-Ui "恢复旧版：重新运行本安装器并选择 [2] 恢复旧插件。" "To restore: run this installer again and choose [2] Restore previous plugin."
     Write-Ui "" ""
-    exit 0
+    Finish 0
 }
 
 Write-Ui "" ""
@@ -487,3 +560,4 @@ Write-Ui "all-in-one JAR 已内置依赖，不需要在 lib\ 放其他 PerfMon �
 Write-Ui "配套 ServerAgent 压缩包位于：$agentZip" "Bundled ServerAgent ZIP: $agentZip"
 Write-Ui "解压后运行 startAgent.bat --tcp-port 4444 --udp-port 0；使用说明见上方。" "Extract it and run startAgent.bat --tcp-port 4444 --udp-port 0; see the guide above."
 Write-Ui "" ""
+Finish 0
