@@ -17,12 +17,14 @@
 - Verified: 69 client tests and 164 Agent tests pass; the bundled runtime starts ServerAgent 3.0.0 successfully; the installer was tested on a JMeter 5.6.3 copy with an old PerfMon JAR, which was backed up while the existing test plan loaded and ran.
 - Re-run behavior: a second run detects the identical all-in-one JAR and exits without overwriting or creating a new backup; leftover old JARs are backed up separately. Backup folder names include milliseconds and a suffix if needed, avoiding collisions on quick repeated runs.
 - Conflict case: if a same-named all-in-one JAR has different content (hash mismatch), it is treated as an old JAR, moved to backup, and the correct bundled version is installed.
+- Installer menu: both named `.bat` files open a bilingual menu — **[1] install/update** (with automatic backup), **[2] restore the previous plugin from backup**, **[0] exit**. Restore lists available backup folders with their JAR names (newest first), copies the selected old JARs back to `lib\ext`, and first moves current PerfMon JARs to `backup\PerfMon-RightSearch-Removed\<timestamp>\` so the restore itself is reversible. Repeated restore is a no-op; no-backup and invalid-input cases produce clear messages.
 
 ## Second edition V3.0.1 — single-file manual package (available)
 
 - Packaged the client plugin with its runtime dependencies as `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`; on a fresh JMeter only this JAR is needed in `lib/ext/`.
 - Also provided the original modular files (`jmeter-plugins-perfmon-3.0.1-local.jar`, `jmeter-plugins-cmn-jmeter-0.7.jar`, `perfmon-2.2.2.jar`) and `PerfMon-Plugin-3.0.1-Bundle.zip` for existing setups.
 - Restored as a separate Release after user feedback: the V3.0.1 Release keeps the single-file `all-in-one.jar`, the standalone `ServerAgent-Windows-Only-3.0.0.zip` **without a bundled Java runtime**, and `SHA256SUMS.txt`. It is the manual alternative for users who already have Java 8+; the third edition V3.0.2 is the recommended current installer with a bundled runtime.
+- Also provides `PerfMon-RightSearch-3.0.1-Windows-Installer.zip`: the same bilingual install/update/restore menu and automatic backup logic as the third edition, but its bundled Agent has **no Java runtime** (Java 8+ is required on the Agent machine). The original manual single-file assets remain available in the same Release.
 
 ## First edition V3.0.0 — legacy modular release
 

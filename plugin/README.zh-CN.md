@@ -96,7 +96,7 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 - 客户端 **69 个 JUnit 测试全部通过**，覆盖指标目录、表格/参数/标签/颜色持久化、自动单位、旧计划修复与去重、图表分组与短图例、双语切换、Agent 启动前检查、错误清除等。
 - 在真实 JMeter 5.6.3 公共库 `jmeter-plugins-cmn-jmeter-0.7.jar` classpath 下完成运行时验证（编译依赖为 0.8，仅使用两版本共有 API）。
 - **第三版 V3.0.2｜一键安装（推荐初学者）**：从 GitHub V3.0.2 Release 下载 `PerfMon-RightSearch-3.0.2-Windows-Installer.zip`，解压后关闭 JMeter；中文界面双击 `Install-PerfMon-Chinese.bat`，English UI 双击 `Install-PerfMon-English.bat`。安装器会自动查找 JMeter、把旧 `*perfmon*.jar` 移动到 `backup\PerfMon-RightSearch\<时间戳>\` 备份（不删除），然后安装 all-in-one JAR；不需要自己找/删旧 PerfMon 插件。安装 ZIP 已内置带最小 Java 运行时的 `ServerAgent-Windows-Only-3.0.0.zip`，安装器启动时还会用对应语言说明 ServerAgent 用法。
-- **第二版 V3.0.1｜手动单文件安装（不内置运行时）**：从 V3.0.1 Release 下载 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`，复制到 `$JMETER_HOME/lib/ext/`；配套的独立 `ServerAgent-Windows-Only-3.0.0.zip` 不内置运行时，运行它的机器需要 Java 8+。
+- **第二版 V3.0.1｜Windows 一键安装版（不内置运行时）**：从 V3.0.1 Release 下载 `PerfMon-RightSearch-3.0.1-Windows-Installer.zip`，在中英文菜单里选择安装/更新或恢复旧插件；配套的独立 `ServerAgent-Windows-Only-3.0.0.zip` 不内置运行时，运行它的机器需要 Java 8+。该 Release 也保留手动单文件 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`。
 - **兼容旧版 V3.0.0｜模块化安装（保留）**：自行构建或使用 `jmeter-plugins-perfmon-3.0.1-local.jar` 时，需要同时安装 `jmeter-plugins-cmn-jmeter-0.7.jar`（包含 `CorrectedResultCollector`）和 `perfmon-2.2.2.jar` 到 `$JMETER_HOME/lib/`；V3.0.0 Release 的 `PerfMon-Plugin-3.0.1-Bundle.zip` 已按正确目录打包三个文件。同一 JMeter 只安装一种版本，不要在已经使用 all-in-one JAR 的环境中重复安装这些依赖。
 
 ## 已知限制

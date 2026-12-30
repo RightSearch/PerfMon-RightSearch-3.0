@@ -27,7 +27,7 @@
 
 项目保留**三个版本**：当前第三版、第二版单文件手动安装版、第一版兼容旧版；**同一台 JMeter 一次只安装其中一个版本，不要混装。**
 
-版本命名：第一版 **V3.0.0**（旧版模块化）、第二版 **V3.0.1**（单文件手动安装，不含内置 Java 运行时）、第三版 **V3.0.2**（当前完整 Windows 一键安装版，含内置运行时）。
+版本命名：第一版 **V3.0.0**（旧版模块化）、第二版 **V3.0.1**（不内置 Java 运行时的 Windows 一键安装版，同时保留手动单文件方式）、第三版 **V3.0.2**（当前完整 Windows 一键安装版，含内置运行时）。
 
 ### 第三版 V3.0.2 — 内置 ServerAgent 与 Java 运行时的 Windows 一键安装版（推荐）
 
@@ -39,12 +39,14 @@ Release 页面：[V3.0.2](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 - **ServerAgent 已内置最小 Java 运行时**：初学者**不需要另外安装 JDK/JRE**；启动脚本会自动使用内置运行时。完整说明见下文的 Agent 使用步骤。
 - **校验文件**：`SHA256SUMS.txt`
 
-### 第二版 V3.0.1 — 单文件手动安装（不内置 Java 运行时）
+### 第二版 V3.0.1 — 不内置 Java 运行时的 Windows 一键安装版
 
 Release 页面：[V3.0.1](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1)
 
-- **插件（只需一个文件）**：[jmeter-plugins-perfmon-3.0.1-all-in-one.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/jmeter-plugins-perfmon-3.0.1-all-in-one.jar)  
-  已内置插件本身以及 `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`，复制到 `$JMETER_HOME/lib/ext/` 即可。
+- **Windows 安装器**：[PerfMon-RightSearch-3.0.1-Windows-Installer.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/PerfMon-RightSearch-3.0.1-Windows-Installer.zip)  
+  内含中英文 `.bat` 入口。菜单提供 **[1] 安装/更新**（自动备份旧插件 JAR）与 **[2] 从备份恢复安装前的旧插件**。安装包内含 all-in-one 插件与**不内置 Java 运行时**的独立 Agent；运行该 Agent 的机器需要 Java 8+。
+- **手动单文件插件**：[jmeter-plugins-perfmon-3.0.1-all-in-one.jar](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/jmeter-plugins-perfmon-3.0.1-all-in-one.jar)  
+  已内置 `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`；手动安装时复制到 `$JMETER_HOME/lib/ext/`。
 - **配套 Agent**：[ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.1/ServerAgent-Windows-Only-3.0.0.zip)  
   这是**不内置 Java 运行时**的独立 Agent，运行它的机器需要 Java 8+；如果不想安装 Java，请使用第三版。
 - **校验文件**：`SHA256SUMS.txt`
@@ -124,16 +126,17 @@ startAgent.bat --tcp-port 4444 --udp-port 0
 3. 双击 `Install-PerfMon-Chinese.bat`（中文界面）或 `Install-PerfMon-English.bat`（英文界面）。安装器会自动查找 JMeter；找不到时会提示输入/粘贴 JMeter 路径，也可以把 JMeter 文件夹拖到该 `.bat` 上。
 4. 安装器自动把旧 `*perfmon*.jar` 移动到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（不是删除），再把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`。
 5. 安装器启动时会按所选语言提示 ServerAgent 用法。配套的 `ServerAgent-Windows-Only-3.0.0.zip` 就在安装器文件夹里：把它解压到独立文件夹（例如 `D:\ServerAgent-3.0.0`，路径建议不含中文、空格或特殊符号），运行 `startAgent.bat --tcp-port 4444 --udp-port 0`，本机 Agent 填 `localhost:4444`，远程 Agent 填服务器 IP:4444，并在远程 Windows 防火墙放行 TCP 4444。ServerAgent 自动使用内置运行时，不需要本机 Java。
-6. 重新启动 JMeter。若要换回旧插件，可先移除 all-in-one JAR，再把备份目录中的旧 JAR 复制回 `lib\ext\`。
+6. 重新启动 JMeter。若要换回旧插件，重新运行安装器，选择 **[2] 恢复安装前的旧插件**，再选择备份。
 
 > **重复运行是安全的**：安装器会比较已安装的 all-in-one JAR 与安装包内置版本。若二者相同，会提示“已经安装”，不会覆盖文件，也不会新增备份；若同一目录还残留其他旧 PerfMon JAR，则只备份这些旧文件。备份目录带唯一时间戳，重复运行不会覆盖以前的备份。
 
-#### 第二版 V3.0.1 — 单文件手动安装（不内置运行时）
+#### 第二版 V3.0.1 — 不内置 Java 运行时的 Windows 一键安装版（也保留手动单文件方式）
 
 1. 关闭 JMeter。
-2. 从 [V3.0.1 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1) 下载 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`。
-3. 只把这**一个 JAR** 复制到 `$JMETER_HOME/lib/ext/`；删除旧的 PerfMon 插件 JAR，重启 JMeter。
-4. 另行下载 V3.0.1 的 `ServerAgent-Windows-Only-3.0.0.zip`。这个第二版 Agent 不内置运行时，运行它的机器需要 Java 8+。
+2. 从 [V3.0.1 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1) 下载并解压 `PerfMon-RightSearch-3.0.1-Windows-Installer.zip`，双击 `Install-PerfMon-Chinese.bat` 或 `Install-PerfMon-English.bat`，选择 **[1] 安装或更新**。
+3. 安装器会自动备份旧 `*perfmon*.jar` 并安装 all-in-one JAR；需要恢复时再次运行安装器，选择 **[2] 恢复安装前的旧插件**。
+4. 第二版配套的 Agent **不内置 Java 运行时**，运行 Agent 的机器需要 Java 8+；如果不想安装 Java，请使用第三版 V3.0.2。
+5. 手动方式仍保留：从 V3.0.1 下载 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`，只把这一个 JAR 复制到 `$JMETER_HOME/lib/ext/`。
 
 #### 兼容旧版 V3.0.0 — 模块化安装（保留）
 

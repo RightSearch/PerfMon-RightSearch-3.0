@@ -17,12 +17,14 @@
 - 验证：客户端 69 个测试、Agent 164 个测试全部通过；内置运行时成功启动 ServerAgent 3.0.0；安装器在带旧 PerfMon JAR 的 JMeter 5.6.3 副本上实测成功，旧 JAR 已备份，旧测试计划可加载并运行。
 - 重复运行行为：第二次运行会识别到相同的 all-in-one JAR，直接提示“已经安装”并退出，不覆盖文件、不新增备份；若同一目录残留其他旧 JAR，只备份这些旧文件。备份目录名包含毫秒并在必要时添加后缀，避免快速重复运行时目录冲突。
 - 冲突情况：若同名 all-in-one JAR 的内容不同（哈希不一致），会将它当作旧 JAR 移入备份，再安装安装包内正确的版本。
+- 安装器菜单：两个中英文 `.bat` 启动后会显示双语菜单 —— **[1] 安装/更新**（自动备份）、**[2] 从备份恢复安装前的旧插件**、**[0] 退出**。恢复功能会列出可用备份目录及其中 JAR 文件名（最新在前），把所选旧 JAR 复制回 `lib\ext`，并先把当前 PerfMon JAR 移到 `backup\PerfMon-RightSearch-Removed\<时间戳>\`，因此恢复操作也可撤回。重复恢复不会改变文件；没有备份或输入错误都有明确提示。
 
 ## 第二版 V3.0.1 — 单文件手动安装版（独立保留）
 
 - 把客户端插件与运行依赖合并为 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`；全新 JMeter 只需在 `lib/ext/` 放这个 JAR。
 - 同时提供原模块化文件和 `PerfMon-Plugin-3.0.1-Bundle.zip`（`jmeter-plugins-perfmon-3.0.1-local.jar`、`jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`），给已有环境使用。
 - 根据反馈恢复为独立 Release：V3.0.1 保留单文件 `all-in-one.jar`、**不含内置 Java 运行时**的独立 `ServerAgent-Windows-Only-3.0.0.zip` 和 `SHA256SUMS.txt`。这是给已经安装 Java 8+ 的用户使用的手动安装版本；第三版 V3.0.2 是当前推荐的、带内置运行时的一键安装版。
+- 同时提供 `PerfMon-RightSearch-3.0.1-Windows-Installer.zip`：与第三版相同的中英文安装/更新/恢复菜单和自动备份逻辑，但内置 Agent **不含 Java 运行时**（运行 Agent 的机器需要 Java 8+）。原手动单文件资产仍保留在同一个 Release。
 
 ## 第一版 V3.0.0 — 兼容旧版的模块化版本
 
