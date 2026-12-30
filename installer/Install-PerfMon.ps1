@@ -50,6 +50,53 @@ function Get-UiPrompt {
     return $Zh
 }
 
+function Initialize-ConsoleFont {
+    try {
+        if (-not ("PerfMonConsoleFont" -as [type])) {
+            Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class PerfMonConsoleFont {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct CONSOLE_FONT_INFO_EX {
+        public uint cbSize;
+        public uint nFont;
+        public short dwFontSizeX;
+        public short dwFontSizeY;
+        public uint FontFamily;
+        public uint FontWeight;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+        public string FaceName;
+    }
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern IntPtr GetStdHandle(int nStdHandle);
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool GetCurrentConsoleFontEx(IntPtr hConsoleOutput, bool bMaximumWindow, ref CONSOLE_FONT_INFO_EX lpConsoleCurrentFontEx);
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool SetCurrentConsoleFontEx(IntPtr hConsoleOutput, bool bMaximumWindow, ref CONSOLE_FONT_INFO_EX lpConsoleCurrentFontEx);
+    public static bool SetFont(string faceName) {
+        IntPtr h = GetStdHandle(-11);
+        if (h == IntPtr.Zero || h == new IntPtr(-1)) return false;
+        CONSOLE_FONT_INFO_EX info = new CONSOLE_FONT_INFO_EX();
+        info.cbSize = (uint)Marshal.SizeOf(typeof(CONSOLE_FONT_INFO_EX));
+        if (!GetCurrentConsoleFontEx(h, false, ref info)) return false;
+        info.nFont = 0;
+        info.FontFamily = 0;
+        info.FontWeight = 0;
+        info.FaceName = faceName;
+        return SetCurrentConsoleFontEx(h, false, ref info);
+    }
+}
+"@ -ErrorAction Stop
+        }
+        foreach ($face in @("NSimSun", "新宋体", "SimSun", "Microsoft YaHei", "Microsoft YaHei UI")) {
+            if ([PerfMonConsoleFont]::SetFont($face)) { return }
+        }
+    } catch {
+        # Font switching is best-effort; continue with the console's default font.
+    }
+}
+
 function Finish {
     param([int]$Code = 0)
     if ($ElevatedChild) {
@@ -376,6 +423,8 @@ function Show-AgentGuide {
     Write-Ui "4. 若 Agent 没有启动，插件会显示中英文提示，不会抛出一屏 Java 异常。" "4. If the Agent is not running, the plugin shows a bilingual notice instead of a Java error stack trace."
     Write-Ui ""
 }
+
+if ($locale -ne "en") { Initialize-ConsoleFont }
 
 Write-Ui "" ""
 Write-Ui "============================================================" "============================================================" -Color Cyan
