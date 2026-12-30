@@ -251,5 +251,11 @@ public class PerfMonCollectorTest {
         assertTrue(message.contains("Performance monitoring was not started"));
         assertTrue(message.contains("127.0.0.1:" + closedPort));
         assertTrue(message.contains("startAgent.bat --tcp-port 4444"));
+        assertTrue(message.contains("无法连接的地址 / Unreachable addresses"));
+        assertTrue(message.contains("无法连接 / Cannot connect: 127.0.0.1:" + closedPort));
+        assertTrue(message.contains("请把 Host / IP 改为 localhost（或 127.0.0.1）"));
+        assertTrue(message.contains("set Host / IP to localhost (or 127.0.0.1)"));
+        assertTrue(message.contains("ServerAgent 必须运行在那台机器上"));
+        assertTrue(message.contains("ServerAgent must be running on that machine"));
     }
 }

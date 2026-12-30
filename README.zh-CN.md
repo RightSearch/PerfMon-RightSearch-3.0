@@ -85,7 +85,7 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 - **Bilingual UI / 中英文切换**：标题、表头、指标与参数选项、图表标题、图例和错误提示随语言设置同步更新。
 - **Automatic units / 自动单位**：根据所选指标自动匹配单位，无需手动输入 `unit=kb` 等原始参数。
 - **Grouped charts / 按类别分组**：同一类别、同一单位的曲线显示在一张图中，用颜色和短图例区分不同主机或子项；Memory 使用率（`%`）与已用量（`GB`）因单位不同分为两张图，可向下滚动查看。
-- **Agent preflight / 启动前检查**：运行前检查配置的主机和端口。ServerAgent 尚不可达时，JMeter GUI 显示中英双语提示，CLI 输出对应提示并写入 `jmeter.log`，同时跳过本次采集，避免产生冗长的连接异常。启动 Agent 后重新运行即可。
+- **Agent preflight / 启动前检查**：运行前检查配置的主机和端口。ServerAgent 尚不可达时，JMeter GUI 显示中英双语提示：逐条列出无法连接的 `主机:端口`，提示监控本机时应使用 `localhost`/`127.0.0.1`，并说明监控远程机器必须在目标机器上启动 Agent 且放行 TCP 端口。CLI 输出对应提示并写入 `jmeter.log`，同时跳过本次采集，避免产生冗长的连接异常。
 - **Error handling / 错误提示**：采样失败时显示中英文错误说明，下一次成功采样后自动清除旧错误。
 - **Legacy JMX migration / 旧计划迁移**：兼容旧版四字段 `metricConnections`；对非法指标参数、重复行和旧单位进行规范化，并回写到当前测试计划，减少手动重新配置。
 - **Simplified UI / 精简界面**：精简参数助手、模板按钮、多余页签、Preview、Log/Display Only 和 Configure 对话框，仅保留常用配置与图表控件。

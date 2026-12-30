@@ -82,6 +82,13 @@ The intermediate V3.0.3 package was removed and its work was folded into the cur
 - OpenJDK runtime license: GPLv2 with the Classpath Exception; see `runtime/legal/` inside the Agent ZIP and `RUNTIME-NOTICE.txt`.
 - The runtime is included only in the Release package, not in the Git source repository.
 
+## Unreachable-Agent guidance / 无法连接时的提示
+
+- If the TCP preflight cannot reach a configured `host:port`, the plugin now lists each failed endpoint as `无法连接 / Cannot connect: host:port`.
+- It advises `localhost` (or `127.0.0.1`) when monitoring this computer, and explains that remote monitoring requires ServerAgent on the remote machine with its TCP port allowed in the firewall. Starting the Agent only on the current computer cannot collect another machine's metrics.
+- 如果 TCP 预检无法连接配置的 `host:port`，插件会逐条显示 `无法连接 / Cannot connect: host:port`。
+- 监控本机时会提示把 Host/IP 改为 `localhost`（或 `127.0.0.1`）；监控远程机器时，必须在目标机器上启动 ServerAgent 并在防火墙放行对应 TCP 端口。只在当前电脑启动 Agent 不能采集另一台机器的指标。
+
 ## Verification / 验证
 
 - The bundled runtime started `ServerAgent Windows Only v3.0.0` successfully on Windows and listened on the configured TCP port.

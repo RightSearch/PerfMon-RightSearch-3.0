@@ -68,7 +68,7 @@ The configuration table has six columns: `Host / IP`, `Port`, `Metric family`, `
 
 Before collection starts, configured hosts/ports are checked (after de-duplicating host/port pairs) with a TCP probe:
 
-- When ServerAgent is unreachable, the JMeter GUI shows a bilingual warning listing the unreachable addresses and suggests starting `startAgent.bat --tcp-port 4444`, then rerunning the test;
+- When ServerAgent is unreachable, the JMeter GUI shows a bilingual warning listing each unreachable address as `无法连接 / Cannot connect: host:port`. It suggests `localhost`/`127.0.0.1` for local monitoring, notes that a remote machine needs ServerAgent running on that machine with its TCP port allowed, and suggests starting `startAgent.bat --tcp-port 4444`, then rerunning the test;
 - Collection does not start for that run, avoiding a long connection-exception trace; start the Agent and rerun;
 - For command-line `jmeter -n ...`, the same bilingual notice goes to standard output and the JMeter log;
 - Error notices use a light red panel that fits the chart UI instead of a bright yellow warning bar.

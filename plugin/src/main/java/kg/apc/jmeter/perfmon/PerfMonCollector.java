@@ -236,9 +236,15 @@ public class PerfMonCollector extends CorrectedResultCollector implements Runnab
         message.append("请先启动 ServerAgent（例如运行 startAgent.bat --tcp-port 4444），然后重新运行测试。本次性能监控未启动。\n");
         message.append("[English] Cannot connect to ServerAgent: the PerfMon Agent is not running at the addresses below.\n");
         message.append("Please start ServerAgent first (for example: startAgent.bat --tcp-port 4444), then run the test again. Performance monitoring was not started for this run.\n\n");
+        message.append("无法连接的地址 / Unreachable addresses:\n");
         for (String endpoint : endpoints) {
-            message.append("  • ").append(endpoint).append('\n');
+            message.append("  • 无法连接 / Cannot connect: ").append(endpoint).append('\n');
         }
+        message.append("\n");
+        message.append("【中文】如果正在监控本机：请把 Host / IP 改为 localhost（或 127.0.0.1），并确认本机的 ServerAgent 已启动。\n");
+        message.append("如果正在监控远程机器（例如上面列出的 IP）：ServerAgent 必须运行在那台机器上，并确认那台机器的防火墙允许该 TCP 端口；只在当前电脑启动 Agent 不能采集另一台机器的指标。\n");
+        message.append("[English] If monitoring this computer: set Host / IP to localhost (or 127.0.0.1) and make sure ServerAgent is running on this computer.\n");
+        message.append("If monitoring a remote machine (for example, the IP listed above): ServerAgent must be running on that machine and its firewall must allow the TCP port. Starting the Agent only on this computer cannot collect another machine's metrics.\n");
         return message.toString().trim();
     }
 
@@ -253,7 +259,7 @@ public class PerfMonCollector extends CorrectedResultCollector implements Runnab
                     JOptionPane.showMessageDialog(
                             GuiPackage.getInstance() == null ? null : GuiPackage.getInstance().getMainFrame(),
                             message,
-                            "PerfMon — ServerAgent 未启动 / ServerAgent is not running",
+                            "PerfMon — ServerAgent 未启动或无法连接 / ServerAgent is not running or unreachable",
                             JOptionPane.WARNING_MESSAGE);
                 }
             };

@@ -68,7 +68,7 @@
 
 点击运行时会先检查配置的主机和端口（对主机/端口去重后做 TCP 探测）：
 
-- ServerAgent 尚不可达时，JMeter GUI 显示中英双语提示并列出无法连接的地址，提示先启动 `startAgent.bat --tcp-port 4444`，随后重新运行测试；
+- ServerAgent 尚不可达时，JMeter GUI 显示中英双语提示，逐条列出 `无法连接 / Cannot connect: 主机:端口`；提示监控本机时把 Host/IP 改为 `localhost` 或 `127.0.0.1`，监控远程机器时必须在目标机器上启动 Agent 并放行 TCP 端口，同时提示先启动 `startAgent.bat --tcp-port 4444`，随后重新运行测试；
 - 本次不启动采集，避免产生冗长的连接异常；启动 Agent 后重新运行即可；
 - 命令行 `jmeter -n ...` 无 GUI 时，同样的双语提示会输出到标准输出并写入 JMeter 日志；
 - 错误提示使用与图表协调的浅红色样式，不再使用醒目的黄色警告条。
