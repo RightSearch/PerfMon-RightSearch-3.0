@@ -110,6 +110,10 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 
 ---
 
+## 图解使用步骤
+
+带中英文标注的分步截图见：[docs/usage/README.md](docs/usage/README.md)。
+
 ## Quick start / 快速上手
 
 ### 1. Start ServerAgent 3.0.0

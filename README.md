@@ -111,6 +111,10 @@ More details: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
+## Illustrated usage guide
+
+Step-by-step screenshots with Chinese/English annotations: [docs/usage/README.md](docs/usage/README.md).
+
 ## Quick start
 
 ### 1. Start ServerAgent 3.0.0
