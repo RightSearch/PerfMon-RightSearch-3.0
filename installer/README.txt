@@ -8,7 +8,9 @@ No need to find or manually delete old PerfMon plugin JARs.
 The matching ServerAgent is bundled inside this installer ZIP.
 
 What is in the ZIP
-- Install-PerfMon.bat / Install-PerfMon.ps1: Windows one-click installer.
+- Install-PerfMon-English.bat: English one-click installer.
+- Install-PerfMon-Chinese.bat: Chinese one-click installer (中文界面).
+- Install-PerfMon.ps1: shared installer script used by the two `.bat` files.
 - jmeter-plugins-perfmon-3.0.1-all-in-one.jar: single-file JMeter plugin (dependencies included).
 - ServerAgent-Windows-Only-3.0.0.zip: matching Windows ServerAgent.
 - This guide.
@@ -16,9 +18,9 @@ What is in the ZIP
 How to use
 1. Close JMeter.
 2. Extract PerfMon-RightSearch-3.0.3-Windows-Installer.zip to a folder (do not run it from inside the ZIP).
-3. Double-click Install-PerfMon.bat.
+3. Double-click `Install-PerfMon-English.bat` for the English UI, or `Install-PerfMon-Chinese.bat` for the Chinese UI.
 4. The installer searches for JMeter automatically. If it cannot find JMeter, enter or paste
-   the JMeter folder path; you can also drag the JMeter folder onto Install-PerfMon.bat.
+   the JMeter folder path; you can also drag the JMeter folder onto the `.bat`.
 5. The installer also prints bilingual ServerAgent instructions. Follow the prompts, then restart JMeter.
 
 What the installer does
@@ -55,7 +57,9 @@ Notes
 本安装包已经内置配套的 ServerAgent。
 
 【安装包里有什么】
-- Install-PerfMon.bat / Install-PerfMon.ps1：Windows 一键安装器。
+- Install-PerfMon-Chinese.bat：中文一键安装器。
+- Install-PerfMon-English.bat：English 一键安装器。
+- Install-PerfMon.ps1：两个 `.bat` 共用的安装脚本。
 - jmeter-plugins-perfmon-3.0.1-all-in-one.jar：单文件 JMeter 插件（已含依赖）。
 - ServerAgent-Windows-Only-3.0.0.zip：配套 Windows ServerAgent。
 - 本说明文件。
@@ -63,9 +67,9 @@ Notes
 【安装步骤】
 1. 关闭正在运行的 JMeter。
 2. 把 PerfMon-RightSearch-3.0.3-Windows-Installer.zip 解压到任意文件夹（不要直接在压缩包里双击）。
-3. 双击 Install-PerfMon.bat。
+3. 中文界面请双击 `Install-PerfMon-Chinese.bat`；英文界面请双击 `Install-PerfMon-English.bat`。
 4. 安装器会自动寻找 JMeter 目录。如果没有找到，会提示输入或粘贴 JMeter 路径；
-   也可以直接把 JMeter 文件夹拖到 Install-PerfMon.bat 上。
+   也可以直接把 JMeter 文件夹拖到对应的 `.bat` 上。
 5. 安装器同时会用中英文提示 ServerAgent 的用法；按窗口提示完成，重新启动 JMeter 即可。
 
 【安装器会做什么】

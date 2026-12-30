@@ -7,8 +7,9 @@ The current, self-contained Windows package for beginners. This release supersed
 ## Download / 下载
 
 - `PerfMon-RightSearch-3.0.3-Windows-Installer.zip` — the single complete package / 一个完整的安装包
-  - `Install-PerfMon.bat` — Windows one-click installer / Windows 一键安装器
-  - `Install-PerfMon.ps1`
+  - `Install-PerfMon-English.bat` — English one-click installer / English 一键安装器
+  - `Install-PerfMon-Chinese.bat` — Chinese one-click installer / 中文一键安装器
+  - `Install-PerfMon.ps1` — shared installer script selected by the two `.bat` files
   - `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` — client plugin with its runtime dependencies / 已内置依赖的客户端插件
   - `ServerAgent-Windows-Only-3.0.0.zip` — matching Windows ServerAgent / 配套 Windows Agent
   - `README.txt` — English / 简体中文 guide
@@ -21,7 +22,7 @@ The current, self-contained Windows package for beginners. This release supersed
 
 1. 关闭 JMeter。
 2. 下载并解压 `PerfMon-RightSearch-3.0.3-Windows-Installer.zip`（不要直接在压缩包里运行）。
-3. 双击 `Install-PerfMon.bat`。
+3. 双击 `Install-PerfMon-Chinese.bat`（中文界面）或 `Install-PerfMon-English.bat`（English UI）。
    - 安装器会自动查找 JMeter；找不到时按提示输入路径，或把 JMeter 文件夹拖到 `.bat` 上。
    - 自动识别并备份旧 `*perfmon*.jar` 到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（移动备份，不删除）。
    - 把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`，不需要在 `lib\` 另放 PerfMon 依赖。
@@ -39,7 +40,7 @@ ServerAgent 是独立程序，不在 JMeter 的 `lib\ext` 中运行：
 
 1. Close JMeter.
 2. Download and extract `PerfMon-RightSearch-3.0.3-Windows-Installer.zip` (do not run it from inside the ZIP).
-3. Double-click `Install-PerfMon.bat`.
+3. Double-click `Install-PerfMon-English.bat` (English UI) or `Install-PerfMon-Chinese.bat` (Chinese UI).
    - The installer finds JMeter automatically; if not found, enter the path or drag the JMeter folder onto the `.bat`.
    - It identifies and backs up old `*perfmon*.jar` files to `$JMETER_HOME\backup\PerfMon-RightSearch\<timestamp>\` (a backup, not deletion).
    - It installs `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` into `lib\ext\`; no extra PerfMon dependency is needed in `lib\`.

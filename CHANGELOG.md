@@ -5,7 +5,7 @@
 ## Third edition enhanced V3.0.3 — bundled ServerAgent and bilingual setup guide
 
 - Final package name: `PerfMon-RightSearch-3.0.3-Windows-Installer.zip`; it includes `ServerAgent-Windows-Only-3.0.0.zip` alongside the installer and the all-in-one plugin.
-- `Install-PerfMon.bat` prints bilingual instructions for starting and using ServerAgent (local/remote, TCP 4444, Java 8+, JMeter host/port), including the bundled Agent ZIP path.
+- `Install-PerfMon-English.bat` and `Install-PerfMon-Chinese.bat` start the installer in the selected language and guide the user through ServerAgent setup (local/remote, TCP 4444, Java 8+, JMeter host/port), including the bundled Agent ZIP path.
 - Improved installer UI and package readme (English / 简体中文); no change to plugin or Agent functionality.
 - Verified the installer on a JMeter 5.6.3 copy with the first-edition plugin: old JAR backed up, all-in-one installed, old test plan loads and runs, Agent ZIP present in the package.
 - Release cleanup: removed intermediate `V3.0.1` and `V3.0.2` releases/tags and their obsolete release-note files. Only current `V3.0.3` and legacy `V3.0.0` remain; changelog history is kept here.

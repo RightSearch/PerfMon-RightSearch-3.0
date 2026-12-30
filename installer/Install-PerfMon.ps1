@@ -1,11 +1,40 @@
 ﻿param(
     [Parameter(Position = 0)]
-    [string]$JmeterHome = ""
+    [string]$JmeterHome = "",
+    [Parameter(Position = 1)]
+    [string]$Language = "bi"
 )
 
 $ErrorActionPreference = "Stop"
 $BundleJarName = "jmeter-plugins-perfmon-3.0.1-all-in-one.jar"
 $AgentZipName = "ServerAgent-Windows-Only-3.0.0.zip"
+
+switch ($Language.ToLowerInvariant()) {
+    "en" { $locale = "en" }
+    "english" { $locale = "en" }
+    "zh" { $locale = "zh" }
+    "zh-cn" { $locale = "zh" }
+    "chinese" { $locale = "zh" }
+    default { $locale = "bi" }
+}
+
+function Write-Ui {
+    param([string]$Zh, [string]$En, [string]$Color = "")
+    $zhFirst = $true
+    if ($locale -eq "en") { $zhFirst = $false }
+    if ($zhFirst) {
+        if ($Color) { Write-Host $Zh -ForegroundColor $Color } else { Write-Host $Zh }
+    }
+    if ($locale -ne "zh") {
+        if ($Color) { Write-Host $En -ForegroundColor $Color } else { Write-Host $En }
+    }
+}
+
+function Get-UiPrompt {
+    param([string]$Zh, [string]$En)
+    if ($locale -eq "en") { return $En }
+    return $Zh
+}
 
 function Resolve-JmeterHome {
     param([string]$PathText)
@@ -60,58 +89,46 @@ function Find-JmeterCandidates {
     return $result
 }
 
-Write-Host ""
-Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " PerfMon RightSearch 3.0.3 - 一键安装器 / One-Click Installer" -ForegroundColor Cyan
-Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "中文：安装器会自动识别并备份旧的 PerfMon 插件 JAR，不需要你手动寻找或删除；旧文件可恢复。"
-Write-Host "EN:   The installer finds and backs up old PerfMon plugin JARs for you."
-Write-Host "      You do not need to find or delete them manually; backups are reversible."
-Write-Host ""
+Write-Ui "" ""
+Write-Ui "============================================================" "============================================================" -Color Cyan
+Write-Ui " PerfMon RightSearch 3.0.3 - 一键安装器" " PerfMon RightSearch 3.0.3 - One-Click Installer" -Color Cyan
+Write-Ui "============================================================" "============================================================" -Color Cyan
+Write-Ui "安装器会自动识别并备份旧的 PerfMon 插件 JAR，不需要手动寻找或删除；旧文件可恢复。" "The installer finds and backs up old PerfMon plugin JARs for you. You do not need to find or delete them manually; backups are reversible."
+Write-Ui ""
 
 $sourceJar = Join-Path $PSScriptRoot $BundleJarName
 $agentZip = Join-Path $PSScriptRoot $AgentZipName
 if (-not (Test-Path -LiteralPath $sourceJar -PathType Leaf)) {
-    throw "安装包缺少 $BundleJarName，请重新解压完整的安装 ZIP。 / Missing $BundleJarName. Please extract the complete installer ZIP again."
+    throw "Missing $BundleJarName. / 安装包缺少 $BundleJarName，请重新解压完整的安装 ZIP。"
 }
 if ((Get-Item -LiteralPath $sourceJar).Length -lt 300000) {
-    throw "安装包中的 $BundleJarName 不完整，请重新下载或重新解压。 / The bundled $BundleJarName is incomplete. Download and extract the ZIP again."
+    throw "The bundled $BundleJarName is incomplete. / 安装包中的 $BundleJarName 不完整，请重新下载或重新解压。"
 }
 
-Write-Host ""
-Write-Host "ServerAgent 使用说明 / How to use ServerAgent" -ForegroundColor Cyan
+Write-Ui "" ""
+Write-Ui "ServerAgent 使用说明" "How to use ServerAgent" -Color Cyan
 if (Test-Path -LiteralPath $agentZip -PathType Leaf) {
-    Write-Host "本安装包已内置配套 Agent：$AgentZipName"
-    Write-Host "The matching Agent is bundled in this installer package: $AgentZipName"
-    Write-Host "Agent ZIP 位置 / Agent ZIP path: $agentZip"
+    Write-Ui "本安装包已内置配套 Agent：$AgentZipName" "The matching Agent is bundled in this installer package: $AgentZipName"
+    Write-Ui "Agent ZIP 位置：$agentZip" "Agent ZIP path: $agentZip"
 } else {
-    Write-Host "安装包中未找到 $AgentZipName，请从 GitHub Release 单独下载。"
-    Write-Host "$AgentZipName was not found in this package; download it from the GitHub Release."
+    Write-Ui "安装包中未找到 $AgentZipName，请从 GitHub Release 单独下载。" "$AgentZipName was not found in this package; download it from the GitHub Release."
 }
-Write-Host "1. 本机监控：把 $AgentZipName 解压到独立文件夹（不要放进 JMeter 目录），"
-Write-Host "   运行 startAgent.bat --tcp-port 4444 --udp-port 0，并保持窗口打开。"
-Write-Host "   Local monitoring: extract $AgentZipName to a separate folder (not inside JMeter),"
-Write-Host "   run startAgent.bat --tcp-port 4444 --udp-port 0 and keep that window open."
-Write-Host "2. 监控其他 Windows 服务器：把解压后的整个文件夹复制到那台机器再运行；"
-Write-Host "   确保该机器防火墙允许 TCP 4444 入站。"
-Write-Host "   Remote monitoring: copy the extracted folder to that Windows server and run it there;"
-Write-Host "   allow inbound TCP 4444 in that server's firewall."
-Write-Host "3. 然后启动 JMeter，在 PerfMon 监听器里填写：主机 localhost（本机）或服务器 IP（远程），端口 4444。"
-Write-Host "   Then start JMeter and set Host to localhost (local Agent) or the server IP (remote), Port 4444."
-Write-Host "4. 若 Agent 没有启动，插件会显示中英文提示，不会抛出一屏 Java 异常。"
-Write-Host "   If the Agent is not running, the plugin shows a bilingual notice instead of a Java error stack trace."
-Write-Host ""
+Write-Ui "1. 本机监控：把 $AgentZipName 解压到独立文件夹（不要放进 JMeter 目录），运行 startAgent.bat --tcp-port 4444 --udp-port 0，并保持窗口打开；需要 Java 8+。" "1. Local monitoring: extract $AgentZipName to a separate folder (not inside JMeter), run startAgent.bat --tcp-port 4444 --udp-port 0 and keep that window open. Java 8+ is required."
+Write-Ui "2. 监控其他 Windows 服务器：把解压后的整个文件夹复制到那台机器再运行；确保该机器防火墙允许 TCP 4444 入站。" "2. Remote monitoring: copy the extracted folder to that Windows server and run it there; allow inbound TCP 4444 in that server's firewall."
+Write-Ui "3. 然后启动 JMeter，在 PerfMon 监听器里填写：主机 localhost（本机）或服务器 IP（远程），端口 4444。" "3. Then start JMeter and set Host to localhost (local Agent) or the server IP (remote), Port 4444."
+Write-Ui "4. 若 Agent 没有启动，插件会显示中英文提示，不会抛出一屏 Java 异常。" "4. If the Agent is not running, the plugin shows a bilingual notice instead of a Java error stack trace."
+Write-Ui ""
 
 $homePath = Resolve-JmeterHome $JmeterHome
 if (-not $homePath) {
     $found = @(Find-JmeterCandidates)
     if ($found.Count -eq 1) {
         $homePath = $found[0]
-        Write-Host "自动找到 JMeter / Found JMeter automatically: $homePath" -ForegroundColor Green
+        Write-Ui "自动找到 JMeter：$homePath" "Found JMeter automatically: $homePath" -Color Green
     } elseif ($found.Count -gt 1) {
-        Write-Host "找到多个 JMeter 目录，请选择要安装的编号 / Multiple JMeter folders found; choose one:" -ForegroundColor Yellow
+        Write-Ui "找到多个 JMeter 目录，请选择要安装的编号：" "Multiple JMeter folders found; choose one:" -Color Yellow
         for ($i = 0; $i -lt $found.Count; $i++) { Write-Host ("  [{0}] {1}" -f ($i + 1), $found[$i]) }
-        $choice = Read-Host "输入编号或粘贴 JMeter 安装目录 / Enter a number or paste the JMeter folder path"
+        $choice = Read-Host (Get-UiPrompt "输入编号或粘贴 JMeter 安装目录" "Enter a number or paste the JMeter folder path")
         $num = 0
         if ([int]::TryParse($choice, [ref]$num) -and $num -ge 1 -and $num -le $found.Count) {
             $homePath = $found[$num - 1]
@@ -122,27 +139,28 @@ if (-not $homePath) {
 }
 
 while (-not $homePath) {
-    Write-Host ""
-    Write-Host "没有自动找到 JMeter。请粘贴完整路径，或把 JMeter 文件夹拖到 Install-PerfMon.bat 上。" -ForegroundColor Yellow
-    Write-Host "JMeter was not found automatically. Paste its full path, or drag the JMeter folder onto Install-PerfMon.bat."
-    Write-Host "示例 / Example: D:\apache-jmeter-5.6.3  or  C:\apache-jmeter-5.6.3"
-    $typed = Read-Host "JMeter 安装目录 / JMeter folder"
+    Write-Ui "" ""
+    Write-Ui "没有自动找到 JMeter。请粘贴完整路径，或把 JMeter 文件夹拖到本安装器的 .bat 上。" "JMeter was not found automatically. Paste its full path, or drag the JMeter folder onto this installer's .bat."
+    Write-Ui "示例：D:\apache-jmeter-5.6.3 或 C:\apache-jmeter-5.6.3" "Example: D:\apache-jmeter-5.6.3 or C:\apache-jmeter-5.6.3"
+    $typed = Read-Host (Get-UiPrompt "JMeter 安装目录" "JMeter folder")
     $homePath = Resolve-JmeterHome $typed
     if (-not $homePath -and $typed) {
-        Write-Host "这个路径不是有效的 JMeter 目录（应包含 bin\jmeter.bat 和 lib\ext）。 / Not a valid JMeter folder (expected bin\jmeter.bat and lib\ext). Try again." -ForegroundColor Yellow
+        Write-Ui "这个路径不是有效的 JMeter 目录（应包含 bin\jmeter.bat 和 lib\ext）。请重试。" "Not a valid JMeter folder (expected bin\jmeter.bat and lib\ext). Try again." -Color Yellow
     }
 }
 
-Write-Host ""
-Write-Host "目标 JMeter / Target JMeter: $homePath" -ForegroundColor Green
+Write-Ui "" ""
+Write-Ui "目标 JMeter：$homePath" "Target JMeter: $homePath" -Color Green
 $extDir = Join-Path $homePath "lib\ext"
-if (-not (Test-Path -LiteralPath $extDir)) { throw "找不到 $extDir，这不是有效的 JMeter 目录。 / Cannot find $extDir. This is not a valid JMeter folder." }
+if (-not (Test-Path -LiteralPath $extDir)) {
+    throw "Cannot find $extDir. / 找不到 $extDir，这不是有效的 JMeter 目录。"
+}
 
-# 避免在 JMeter 正在运行时移动/覆盖 JAR（Windows 会锁住文件）。
+# Avoid moving or overwriting JARs while JMeter is running (Windows locks them).
 $running = @(Get-CimInstance Win32_Process -Filter "Name='java.exe'" -ErrorAction SilentlyContinue |
     Where-Object { $_.CommandLine -and $_.CommandLine.ToLowerInvariant().Contains($homePath.ToLowerInvariant()) -and $_.CommandLine -match 'ApacheJMeter|jmeter' })
 if ($running.Count -gt 0) {
-    throw "检测到这个 JMeter 正在运行，请先关闭所有 JMeter 窗口后再运行安装器。 / JMeter is running. Close all JMeter windows and run the installer again."
+    throw "JMeter is running. Close all JMeter windows and run the installer again. / 检测到这个 JMeter 正在运行，请先关闭所有 JMeter 窗口后再运行安装器。"
 }
 
 $oldJars = New-Object System.Collections.Generic.List[System.IO.FileInfo]
@@ -150,8 +168,7 @@ $perfmonJars = Get-ChildItem -LiteralPath $extDir -File -ErrorAction SilentlyCon
     Where-Object { $_.Name -match '(?i)perfmon.*\.jar$' }
 foreach ($j in $perfmonJars) { $oldJars.Add($j) }
 
-# 如果 lib/ext 里有一份公共库，而 lib 里也有同名公共库（之前解压位置不对产生的重复），
-# 把 lib/ext 里那一份也备份走；lib 中的公共库保持不动，不影响其他 JMeter 插件。
+# If lib/ext contains a duplicate shared library that also exists in lib, back it up too.
 $cmnExt = Get-ChildItem -LiteralPath $extDir -File -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -match '(?i)^jmeter-plugins-cmn-jmeter-.*\.jar$' }
 foreach ($j in $cmnExt) {
@@ -166,8 +183,8 @@ $moved = New-Object System.Collections.Generic.List[string]
 
 if ($oldJars.Count -gt 0) {
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-    Write-Host ""
-    Write-Host "发现旧 PerfMon 相关 JAR，将移动到备份目录（不删除） / Old PerfMon JARs will be moved to backup (not deleted):" -ForegroundColor Yellow
+    Write-Ui "" ""
+    Write-Ui "发现旧 PerfMon 相关 JAR，将移动到备份目录（不删除）：" "Old PerfMon JARs will be moved to backup (not deleted):" -Color Yellow
     try {
         foreach ($j in $oldJars) {
             Move-Item -LiteralPath $j.FullName -Destination (Join-Path $backupDir $j.Name) -Force
@@ -175,12 +192,11 @@ if ($oldJars.Count -gt 0) {
             Write-Host ("  - " + $j.Name) -ForegroundColor Yellow
         }
     } catch {
-        # 如果中途移动失败，尽量把已经移动的文件放回去
         foreach ($name in $moved) {
             $bak = Join-Path $backupDir $name
             if (Test-Path -LiteralPath $bak) { Move-Item -LiteralPath $bak -Destination (Join-Path $extDir $name) -Force -ErrorAction SilentlyContinue }
         }
-        throw "无法移动旧插件 JAR（可能 JMeter 还在运行或文件被占用）：$($_.Exception.Message) / Could not move old plugin JARs: $($_.Exception.Message)"
+        throw "Could not move old plugin JARs (JMeter may be running or a file is locked): $($_.Exception.Message) / 无法移动旧插件 JAR：$($_.Exception.Message)"
     }
 }
 
@@ -188,14 +204,13 @@ try {
     $destJar = Join-Path $extDir $BundleJarName
     Copy-Item -LiteralPath $sourceJar -Destination $destJar -Force
     $same = (Get-FileHash -LiteralPath $sourceJar).Hash -eq (Get-FileHash -LiteralPath $destJar).Hash
-    if (-not $same) { throw "复制后的文件校验失败，请重新运行安装器。 / Hash check failed after copy. Run the installer again." }
+    if (-not $same) { throw "Hash check failed after copy. / 复制后的文件校验失败。" }
 } catch {
-    # 安装失败时恢复旧插件，避免环境坏掉
     foreach ($name in $moved) {
         $bak = Join-Path $backupDir $name
         if (Test-Path -LiteralPath $bak) { Move-Item -LiteralPath $bak -Destination (Join-Path $extDir $name) -Force -ErrorAction SilentlyContinue }
     }
-    throw "安装失败，旧插件已尝试恢复：$($_.Exception.Message) / Installation failed; previous JARs were restored where possible: $($_.Exception.Message)"
+    throw "Installation failed; previous JARs were restored where possible: $($_.Exception.Message) / 安装失败，旧插件已尝试恢复。"
 }
 
 if ($moved.Count -gt 0) {
@@ -210,21 +225,21 @@ if ($moved.Count -gt 0) {
     Set-Content -LiteralPath $backupInfo -Value $info -Encoding UTF8
 }
 
-Write-Host ""
-Write-Host "============================================================" -ForegroundColor Green
-Write-Host " 安装完成 / Installation complete: $BundleJarName" -ForegroundColor Green
-Write-Host "============================================================" -ForegroundColor Green
-Write-Host "已安装到 / Installed to: $extDir"
+Write-Ui "" ""
+Write-Ui "============================================================" "============================================================" -Color Green
+Write-Ui " 安装完成：只需要 $BundleJarName 这一个插件文件" " Installation complete: only $BundleJarName is needed" -Color Green
+Write-Ui "============================================================" "============================================================" -Color Green
+Write-Ui "已安装到：$extDir" "Installed to: $extDir"
 if ($moved.Count -gt 0) {
-    Write-Host "旧 JAR 已移动到备份目录（没有删除） / Old JARs moved to backup (not deleted):" -ForegroundColor Yellow
+    Write-Ui "旧 JAR 已移动到备份目录（没有删除）：" "Old JARs moved to backup (not deleted):" -Color Yellow
     Write-Host "  $backupDir" -ForegroundColor Yellow
-    Write-Host "恢复旧版：先移除 all-in-one JAR，再把备份目录里的 JAR 复制回 lib\ext。 / To restore: remove the all-in-one JAR and copy backup JARs back to lib\ext."
+    Write-Ui "恢复旧版：先移除 all-in-one JAR，再把备份目录里的 JAR 复制回 lib\ext。" "To restore: remove the all-in-one JAR and copy the backup JARs back to lib\ext."
 } else {
-    Write-Host "没有发现需要备份的旧 PerfMon 插件 JAR。 / No old PerfMon plugin JARs needed to be backed up."
+    Write-Ui "没有发现需要备份的旧 PerfMon 插件 JAR。" "No old PerfMon plugin JARs needed to be backed up."
 }
-Write-Host ""
-Write-Host "请关闭原来的 JMeter 窗口，然后重新启动 JMeter。 / Close JMeter and start it again."
-Write-Host "all-in-one JAR 已内置依赖，不需要在 lib\ 放其他 PerfMon 依赖。 / The all-in-one JAR bundles its dependencies; no extra PerfMon JARs are needed in lib\."
-Write-Host "配套 ServerAgent 压缩包位于 / Bundled ServerAgent ZIP: $agentZip"
-Write-Host "解压后运行 startAgent.bat --tcp-port 4444 --udp-port 0；使用说明见上方。 / Extract it and run startAgent.bat --tcp-port 4444 --udp-port 0; see the guide above."
-Write-Host ""
+Write-Ui "" ""
+Write-Ui "请关闭原来的 JMeter 窗口，然后重新启动 JMeter。" "Close JMeter and start it again."
+Write-Ui "all-in-one JAR 已内置依赖，不需要在 lib\ 放其他 PerfMon 依赖。" "The all-in-one JAR bundles its dependencies; no extra PerfMon JARs are needed in lib\."
+Write-Ui "配套 ServerAgent 压缩包位于：$agentZip" "Bundled ServerAgent ZIP: $agentZip"
+Write-Ui "解压后运行 startAgent.bat --tcp-port 4444 --udp-port 0；使用说明见上方。" "Extract it and run startAgent.bat --tcp-port 4444 --udp-port 0; see the guide above."
+Write-Ui "" ""

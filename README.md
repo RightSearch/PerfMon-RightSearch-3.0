@@ -28,7 +28,7 @@ The repository publishes **one current release and one legacy release**. **Insta
 Release: [V3.0.3](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3)
 
 - **Complete Windows installer**: [PerfMon-RightSearch-3.0.3-Windows-Installer.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.3/PerfMon-RightSearch-3.0.3-Windows-Installer.zip)
-  Extract the ZIP and double-click `Install-PerfMon.bat`. The installer finds JMeter, moves old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\` (a reversible backup, not deletion), then installs the all-in-one JAR. **No need to identify or manually delete the old PerfMon plugin.**
+  Extract the ZIP and double-click `Install-PerfMon-English.bat` (English UI) or `Install-PerfMon-Chinese.bat` (中文界面). The installer finds JMeter, moves old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\` (a reversible backup, not deletion), then installs the all-in-one JAR. **No need to identify or manually delete the old PerfMon plugin.**
 - **Everything included**: the ZIP contains the all-in-one plugin JAR (`jmeter-plugins-perfmon-3.0.1-all-in-one.jar`) and the matching `ServerAgent-Windows-Only-3.0.0.zip`. During startup the installer shows bilingual instructions for starting and using ServerAgent.
 - **Checksums**: `SHA256SUMS.txt`
 
@@ -102,7 +102,7 @@ For a remote server, allow inbound TCP 4444 in that server's firewall.
 
 1. Close JMeter.
 2. Download `PerfMon-RightSearch-3.0.3-Windows-Installer.zip` from the [V3.0.3 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3) and **extract it** (do not run from inside the ZIP).
-3. Double-click `Install-PerfMon.bat`. It searches for JMeter automatically; if not found, enter the JMeter path when prompted or drag the JMeter folder onto the `.bat`.
+3. Double-click `Install-PerfMon-English.bat` for an English UI, or `Install-PerfMon-Chinese.bat` for a Chinese UI. It searches for JMeter automatically; if not found, enter the JMeter path when prompted or drag the JMeter folder onto the `.bat`.
 4. The installer moves old `*perfmon*.jar` files to `$JMETER_HOME\backup\PerfMon-RightSearch\<timestamp>\` (not deleted) and installs `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` into `lib\ext\`.
 5. At startup the installer also displays bilingual ServerAgent instructions. The Agent ZIP `ServerAgent-Windows-Only-3.0.0.zip` is inside the installer folder: extract it to a separate folder, run `startAgent.bat --tcp-port 4444 --udp-port 0`, then use `localhost:4444` for a local Agent or `<server-ip>:4444` for a remote one. Allow inbound TCP 4444 on a remote Windows server.
 6. Restart JMeter. To restore the old plugin later, remove the all-in-one JAR and copy the backed-up JARs back to `lib\ext\`.

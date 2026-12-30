@@ -30,7 +30,7 @@ packages are published on GitHub Releases.
 Release 页面：[V3.0.3](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3)
 
 - **完整 Windows 一键安装包**：[PerfMon-RightSearch-3.0.3-Windows-Installer.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.3/PerfMon-RightSearch-3.0.3-Windows-Installer.zip)  
-  解压后双击 `Install-PerfMon.bat`，安装器会自动查找 JMeter、识别并备份旧 `*perfmon*.jar` 到 `backup\PerfMon-RightSearch\<时间戳>\`（移动备份，不删除），再安装 all-in-one JAR。**不需要自己找旧 PerfMon 插件，也不需要手动删除。**
+  解压后双击 `Install-PerfMon-Chinese.bat`（中文界面）或 `Install-PerfMon-English.bat`（English UI），安装器会自动查找 JMeter、识别并备份旧 `*perfmon*.jar` 到 `backup\PerfMon-RightSearch\<时间戳>\`（移动备份，不删除），再安装 all-in-one JAR。**不需要自己找旧 PerfMon 插件，也不需要手动删除。**
 - **内置配套 Agent**：安装 ZIP 中已包含 `ServerAgent-Windows-Only-3.0.0.zip`；安装器启动时还会用中英文显示 ServerAgent 的使用方法。
 - **校验文件**：`SHA256SUMS.txt`
 
@@ -104,7 +104,7 @@ startAgent.bat --tcp-port 4444 --udp-port 0
 
 1. 关闭 JMeter。
 2. 从 [V3.0.3 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.3) 下载 `PerfMon-RightSearch-3.0.3-Windows-Installer.zip` 并**解压**（不要在压缩包里直接运行）。
-3. 双击 `Install-PerfMon.bat`。安装器会自动查找 JMeter；找不到时会提示输入/粘贴 JMeter 路径，也可以把 JMeter 文件夹拖到该 `.bat` 上。
+3. 双击 `Install-PerfMon-Chinese.bat`（中文界面）或 `Install-PerfMon-English.bat`（英文界面）。安装器会自动查找 JMeter；找不到时会提示输入/粘贴 JMeter 路径，也可以把 JMeter 文件夹拖到该 `.bat` 上。
 4. 安装器自动把旧 `*perfmon*.jar` 移动到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（不是删除），再把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`。
 5. 安装器启动时还会用中英文提示 ServerAgent 用法。配套的 `ServerAgent-Windows-Only-3.0.0.zip` 就在安装器文件夹里：把它解压到独立文件夹，运行 `startAgent.bat --tcp-port 4444 --udp-port 0`，本机 Agent 填 `localhost:4444`，远程 Agent 填服务器 IP:4444，并在远程 Windows 防火墙放行 TCP 4444。
 6. 重新启动 JMeter。若要换回旧插件，可先移除 all-in-one JAR，再把备份目录中的旧 JAR 复制回 `lib\ext\`。
