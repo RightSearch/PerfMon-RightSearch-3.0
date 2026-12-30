@@ -32,6 +32,9 @@ What the installer does
 - Copies jmeter-plugins-perfmon-3.0.1-all-in-one.jar into lib\ext.
 - The all-in-one JAR already contains jmeter-plugins-cmn-jmeter-0.7.jar and perfmon-2.2.2.jar;
   no additional PerfMon dependency is needed in lib\.
+- Running the installer again is safe: if the same all-in-one JAR is already installed, it reports
+  "already installed" and changes nothing. If other old PerfMon JARs are present, only those are
+  moved to backup; the current all-in-one JAR is not moved or overwritten.
 
 How to use ServerAgent (also shown by the installer)
 1. Local monitoring: extract ServerAgent-Windows-Only-3.0.0.zip to a separate folder under
@@ -83,6 +86,8 @@ Notes
 - 把 jmeter-plugins-perfmon-3.0.1-all-in-one.jar 复制到 lib\ext。
 - 这个 all-in-one JAR 已经内置 jmeter-plugins-cmn-jmeter-0.7.jar 与 perfmon-2.2.2.jar，
   lib\ 中不需要再放 PerfMon 依赖。
+- 重复运行安装器是安全的：如果相同的 all-in-one JAR 已经安装，会提示“已经安装”，不会重复覆盖或新增备份；
+  如果还残留其他旧 PerfMon JAR，只会把这些残留旧 JAR 移到备份目录，当前 all-in-one JAR 不会被移动。
 
 【ServerAgent 使用方法（安装器启动时也会显示）】
 1. 本机监控：把 ServerAgent-Windows-Only-3.0.0.zip 解压到简单路径下的独立文件夹

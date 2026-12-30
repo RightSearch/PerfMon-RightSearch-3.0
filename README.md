@@ -116,6 +116,8 @@ For a remote server, allow inbound TCP 4444 in that server's firewall.
 5. At startup the installer also displays ServerAgent instructions in the language you selected. The Agent ZIP `ServerAgent-Windows-Only-3.0.0.zip` is inside the installer folder: extract it to a separate folder (for example `D:\ServerAgent-3.0.0`; avoid Chinese characters, spaces or unusual symbols in the path), run `startAgent.bat --tcp-port 4444 --udp-port 0`, then use `localhost:4444` for a local Agent or `<server-ip>:4444` for a remote one. The bundled runtime is used automatically, so no local Java is needed. Allow inbound TCP 4444 on a remote Windows server.
 6. Restart JMeter. To restore the old plugin later, remove the all-in-one JAR and copy the backed-up JARs back to `lib\ext\`.
 
+> **Re-running is safe**: the installer compares the installed all-in-one JAR with its bundled copy. If they are identical it reports "already installed" and changes nothing. If an old extra PerfMon JAR remains alongside it, only that old JAR is moved to backup. Backup folders use a unique timestamp, so repeated runs do not overwrite earlier backups.
+
 #### Legacy release V3.0.0 — modular installation (kept for existing setups)
 
 Download `PerfMon-Plugin-3.0.1-Bundle.zip` from the [V3.0.0 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0). It contains the modular plugin JAR and the two dependency JARs. Close JMeter, extract the ZIP and merge its `lib` folder into `$JMETER_HOME`:

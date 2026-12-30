@@ -115,6 +115,8 @@ startAgent.bat --tcp-port 4444 --udp-port 0
 5. 安装器启动时会按所选语言提示 ServerAgent 用法。配套的 `ServerAgent-Windows-Only-3.0.0.zip` 就在安装器文件夹里：把它解压到独立文件夹（例如 `D:\ServerAgent-3.0.0`，路径建议不含中文、空格或特殊符号），运行 `startAgent.bat --tcp-port 4444 --udp-port 0`，本机 Agent 填 `localhost:4444`，远程 Agent 填服务器 IP:4444，并在远程 Windows 防火墙放行 TCP 4444。ServerAgent 自动使用内置运行时，不需要本机 Java。
 6. 重新启动 JMeter。若要换回旧插件，可先移除 all-in-one JAR，再把备份目录中的旧 JAR 复制回 `lib\ext\`。
 
+> **重复运行是安全的**：安装器会比较已安装的 all-in-one JAR 与安装包内置版本。若二者相同，会提示“已经安装”，不会覆盖文件，也不会新增备份；若同一目录还残留其他旧 PerfMon JAR，则只备份这些旧文件。备份目录带唯一时间戳，重复运行不会覆盖以前的备份。
+
 #### 兼容旧版 V3.0.0 — 模块化安装（保留）
 
 从 [V3.0.0 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0) 下载 `PerfMon-Plugin-3.0.1-Bundle.zip`，包含原模块化插件 JAR + 两个依赖 JAR：关闭 JMeter，解压后将其中的 `lib` 文件夹合并到 `$JMETER_HOME`。对应路径：

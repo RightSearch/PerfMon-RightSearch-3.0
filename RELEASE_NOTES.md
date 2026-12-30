@@ -88,6 +88,7 @@ Intermediate standalone V3.0.1/V3.0.3 packages have been removed from Releases t
 - `startAgent.bat` uses `runtime\bin\java.exe` when present and falls back to system Java 8+ only when the runtime is missing (source builds).
 - The installer ZIP includes `ServerAgent-Windows-Only-3.0.0.zip` with `runtime/`, `RUNTIME-NOTICE.txt` and the runtime's `legal/` files.
 - On a JMeter 5.6.3 copy with the legacy plugin installed: the old `jmeter-plugins-perfmon-3.0.1-local.jar` was moved to backup, `lib\ext` retained only the all-in-one JAR, and JMeter CLI loaded and ran the existing test plan with no `ClassNotFoundException` or XML error.
+- Repeated-run boundary tested: a second run detected the identical all-in-one JAR, printed "already installed", changed no files and created no additional backup. Adding a leftover old PerfMon JAR beside the current all-in-one JAR and rerunning moved only the old JAR to backup. Existing old JARs with multiple entries are handled by the same backup loop, and unique millisecond backup folder names prevent overwriting earlier backups.
 - Client: 69 JUnit tests pass; Agent: 164 tests pass. Legacy V3.0.0 installation is still verified separately.
 
 License: Apache-2.0 for the project (based on undera/perfmon-agent and undera/jmeter-plugins); bundled OpenJDK runtime under GPLv2+CE.  

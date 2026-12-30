@@ -104,6 +104,7 @@ if (-not (Test-Path -LiteralPath $sourceJar -PathType Leaf)) {
 if ((Get-Item -LiteralPath $sourceJar).Length -lt 300000) {
     throw "The bundled $BundleJarName is incomplete. / 安装包中的 $BundleJarName 不完整，请重新下载或重新解压。"
 }
+$sourceHash = (Get-FileHash -LiteralPath $sourceJar).Hash
 
 Write-Ui "" ""
 Write-Ui "ServerAgent 使用说明" "How to use ServerAgent" -Color Cyan
@@ -165,9 +166,18 @@ if ($running.Count -gt 0) {
 }
 
 $oldJars = New-Object System.Collections.Generic.List[System.IO.FileInfo]
+$destJar = Join-Path $extDir $BundleJarName
+$upToDate = $false
+if (Test-Path -LiteralPath $destJar -PathType Leaf) {
+    $upToDate = ((Get-FileHash -LiteralPath $destJar).Hash -eq $sourceHash)
+}
 $perfmonJars = Get-ChildItem -LiteralPath $extDir -File -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -match '(?i)perfmon.*\.jar$' }
-foreach ($j in $perfmonJars) { $oldJars.Add($j) }
+foreach ($j in $perfmonJars) {
+    # Re-running the installer must not back up the current all-in-one JAR and overwrite it with the same file.
+    if ($upToDate -and ($j.FullName -ieq $destJar)) { continue }
+    $oldJars.Add($j)
+}
 
 # If lib/ext contains a duplicate shared library that also exists in lib, back it up too.
 $cmnExt = Get-ChildItem -LiteralPath $extDir -File -ErrorAction SilentlyContinue |
@@ -178,11 +188,17 @@ foreach ($j in $cmnExt) {
     }
 }
 
-$stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-$backupDir = Join-Path $homePath ("backup\PerfMon-RightSearch\" + $stamp)
 $moved = New-Object System.Collections.Generic.List[string]
 
 if ($oldJars.Count -gt 0) {
+    $stamp = Get-Date -Format "yyyyMMdd-HHmmss-fff"
+    $backupRoot = Join-Path $homePath "backup\PerfMon-RightSearch"
+    $backupDir = Join-Path $backupRoot $stamp
+    $suffix = 2
+    while (Test-Path -LiteralPath $backupDir) {
+        $backupDir = Join-Path $backupRoot ("$stamp-$suffix")
+        $suffix++
+    }
     New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
     Write-Ui "" ""
     Write-Ui "发现旧 PerfMon 相关 JAR，将移动到备份目录（不删除）：" "Old PerfMon JARs will be moved to backup (not deleted):" -Color Yellow
@@ -202,10 +218,11 @@ if ($oldJars.Count -gt 0) {
 }
 
 try {
-    $destJar = Join-Path $extDir $BundleJarName
-    Copy-Item -LiteralPath $sourceJar -Destination $destJar -Force
-    $same = (Get-FileHash -LiteralPath $sourceJar).Hash -eq (Get-FileHash -LiteralPath $destJar).Hash
-    if (-not $same) { throw "Hash check failed after copy. / 复制后的文件校验失败。" }
+    if (-not $upToDate) {
+        Copy-Item -LiteralPath $sourceJar -Destination $destJar -Force
+        $same = (Get-FileHash -LiteralPath $sourceJar).Hash -eq (Get-FileHash -LiteralPath $destJar).Hash
+        if (-not $same) { throw "Hash check failed after copy. / 复制后的文件校验失败。" }
+    }
 } catch {
     foreach ($name in $moved) {
         $bak = Join-Path $backupDir $name
@@ -224,6 +241,20 @@ if ($moved.Count -gt 0) {
         ($moved | ForEach-Object { "  $_" })
     )
     Set-Content -LiteralPath $backupInfo -Value $info -Encoding UTF8
+}
+
+if ($upToDate) {
+    Write-Ui "" ""
+    Write-Ui "已经安装了相同的 $BundleJarName，不需要重复安装，也没有重复覆盖文件。" "The same $BundleJarName is already installed; no reinstall or overwrite was needed."
+    if ($moved.Count -gt 0) {
+        Write-Ui "残留的旧 PerfMon 插件 JAR 已移到备份目录（没有删除）：" "Leftover old PerfMon plugin JARs were moved to backup (not deleted):" -Color Yellow
+        Write-Host "  $backupDir" -ForegroundColor Yellow
+        Write-Ui "请关闭并重新启动 JMeter，让 JMeter 重新加载 lib\ext。" "Close and restart JMeter so it reloads lib\ext."
+    } else {
+        Write-Ui "没有移动或修改任何文件。" "No files were moved or modified."
+    }
+    Write-Ui "" ""
+    exit 0
 }
 
 Write-Ui "" ""
