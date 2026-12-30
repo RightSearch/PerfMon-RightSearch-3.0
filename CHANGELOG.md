@@ -1,5 +1,15 @@
 # Changelog — RightSearch PerfMon 3.0
 
+## Third edition V3.0.2 — Windows one-click installer
+
+- 新增 `installer/Install-PerfMon.bat`、`Install-PerfMon.ps1` 与安装说明。
+- 安装器自动识别目标 JMeter 的 `lib\ext\*perfmon*.jar` 旧插件及重复依赖，移动到
+  `backup\PerfMon-RightSearch\<时间戳>\` 备份（不是删除），再安装单文件 all-in-one JAR。
+- 自动检测常见 JMeter 目录；找不到时支持输入路径或把 JMeter 文件夹拖到 bat 上。
+- 安装前后尽可能回滚：移动旧文件或复制新 JAR 失败时恢复旧文件；安装成功后提示重启 JMeter。
+- 在已安装第一版旧插件的 JMeter 5.6.3 副本上实测：旧 JAR 自动进备份目录，仅保留
+  all-in-one JAR，旧测试计划加载/启动/运行正常，无 `ClassNotFoundException`。
+
 ## Client plugin 3.0.1-local
 
 - **安装依赖说明（packaging fix）**：全新 JMeter 除 `jmeter-plugins-perfmon-3.0.1-local.jar`

@@ -21,7 +21,16 @@ packages are published on GitHub Releases.
 
 ## Download / 下载
 
-项目提供**两个独立的安装版本**：第二版为单文件安装，第一版为模块化安装。两版资产分别存放在不同的 GitHub Release 中，互不覆盖；**同一台 JMeter 一次只安装其中一个版本，不要混装。**
+项目提供**三个独立的安装版本**。三版资产分别存放在不同的 GitHub Release 中，互不覆盖；**同一台 JMeter 一次只安装其中一个版本，不要混装。**
+
+### 第三版 V3.0.2 — 一键安装（推荐给初学者 / 自动备份旧插件）
+
+Release 页面：[V3.0.2](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2)
+
+- **一键安装包**：[PerfMon-OneClick-Installer-3.0.2.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/PerfMon-OneClick-Installer-3.0.2.zip)  
+  解压后双击 `Install-PerfMon.bat`，安装器会自动查找 JMeter、识别并备份旧 `*perfmon*.jar` 到 `backup\PerfMon-RightSearch\<时间戳>\`（移动备份，不删除），再安装 all-in-one JAR。**不需要自己找旧 PerfMon 插件，也不需要手动删除。**
+- **配套 Agent**：[ServerAgent-Windows-Only-3.0.0.zip](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/download/V3.0.2/ServerAgent-Windows-Only-3.0.0.zip)
+- **校验文件**：`SHA256SUMS.txt`
 
 ### 第二版 V3.0.1 — 单文件安装（推荐全新 JMeter）
 
@@ -47,6 +56,7 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 
 | 版本 / 客户端插件 | 推荐 ServerAgent | 说明 |
 |---|---|---|
+| **第三版 V3.0.2** OneClick Installer | `ServerAgent-Windows-Only-3.0.0.zip` | Windows 一键安装器：自动备份旧 `*perfmon*.jar`，安装 all-in-one；无需手动删除旧插件 |
 | **第二版 V3.0.1** `all-in-one.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | 单个 JAR 含插件与全部依赖；支持 0.5 秒刷新、GB 单位和 Agent 启动前检查 |
 | **第一版 V3.0.0** `jmeter-plugins-perfmon-3.0.1-local.jar` | `ServerAgent-Windows-Only-3.0.0.zip` | 原模块化插件，需要另外安装两个依赖 JAR；或使用第一版 Bundle |
 | 原版 PerfMon 客户端 2.1 / 2.2.x | `ServerAgent-Win10-Win11-Fix` 仓库的 2.2.4 | 保持原版协议，支持整数秒与 b/kb/mb 单位 |
@@ -98,14 +108,22 @@ startAgent.bat --tcp-port 4444 --udp-port 0
 
 ### 2. Install the JMeter plugin
 
-#### 第二版 V3.0.1 — 单文件安装（推荐全新 JMeter）
+#### 第三版 V3.0.2 — 一键安装（推荐初学者）
+
+1. 关闭 JMeter。
+2. 从 [V3.0.2 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.2) 下载 `PerfMon-OneClick-Installer-3.0.2.zip` 并**解压**（不要在压缩包里直接运行）。
+3. 双击 `Install-PerfMon.bat`。安装器会自动查找 JMeter；找不到时会提示输入/粘贴 JMeter 路径，也可以把 JMeter 文件夹拖到该 `.bat` 上。
+4. 安装器自动把旧 `*perfmon*.jar` 移动到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（不是删除），再把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`。
+5. 重新启动 JMeter。若要换回旧插件，可先移除 all-in-one JAR，再把备份目录中的旧 JAR 复制回 `lib\ext\`。
+
+#### 第二版 V3.0.1 — 单文件安装（手动，适合全新 JMeter）
 
 1. 关闭 JMeter。
 2. 从 [V3.0.1 Release](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1) 下载 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`。
 3. 只把这**一个 JAR** 复制到 `$JMETER_HOME/lib/ext/`。
 4. 删除旧的 PerfMon 插件 JAR，重启 JMeter。
 
-`all-in-one` 已经包含插件本身以及运行所需的 `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`，**不需要**再把任何依赖放到 `$JMETER_HOME/lib/`。已在全新 JMeter 5.6.3 环境中验证：只放这一个文件即可正常加载使用 PerfMon 监听器的旧测试计划。
+第二版 `all-in-one` 已经包含插件本身以及运行所需的 `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`，**不需要**再把任何依赖放到 `$JMETER_HOME/lib/`。已在全新 JMeter 5.6.3 环境中验证：只放这一个文件即可正常加载使用 PerfMon 监听器的旧测试计划。
 
 > 如果此前的 JMeter 已按第一版模块化方式安装过 `jmeter-plugins-perfmon-3.0.1-local.jar`、`jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`，请先移除这三个文件，再只放第二版 `all-in-one` JAR，避免重复类。若其他插件也依赖公共库 `jmeter-plugins-cmn-jmeter-0.7.jar`，请保留它并继续使用第一版模块化安装方式。
 
@@ -192,6 +210,7 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 ## Validation / 验证摘要
 
 - 客户端 69 个 JUnit 测试通过；Agent 2.2.4 / 3.0.0 各 164 个测试通过。
+- 三个安装版本分别验证：第三版安装器在已安装旧 PerfMon 插件的 JMeter 5.6.3 副本上自动备份旧 JAR 并成功运行旧计划；第二版仅放 all-in-one JAR 也能加载旧计划；第一版模块化安装仍然正常。
 - 真实 JMeter CLI + ServerAgent 3.0.0：5 个监控系列，每个系列 8 个样本，采样时间戳中位差约 511 ms。
 - 原版插件 2.1 + Agent 2.2.4：5 个系列、20 个样本，约 1 秒/点，兼容性验证通过。
 - 在实际 `jmeter-plugins-cmn-jmeter-0.7.jar` classpath 下运行验证通过（编译依赖为 0.8，仅使用两版本共有 API）。
