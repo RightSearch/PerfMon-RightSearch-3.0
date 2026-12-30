@@ -2,6 +2,8 @@
 
 **English | [简体中文](README.zh-CN.md)**
 
+> **New here? Start with the [7-step illustrated guide](docs/usage/README.md).**
+
 A beginner-friendly JMeter PerfMon client plugin, together with its matching Windows ServerAgent. This repository contains source code, tests, build configuration and documentation. Ready-to-use packages are published on GitHub Releases.
 
 > Current client plugin: `3.0.1-local` · ServerAgent Windows Only: `3.0.0`  
@@ -113,7 +115,28 @@ More details: [CHANGELOG.md](CHANGELOG.md).
 
 ## Illustrated usage guide
 
-Step-by-step screenshots with Chinese/English annotations: [docs/usage/README.md](docs/usage/README.md).
+[Open the full bilingual 7-step guide](docs/usage/README.md). The same images are shown here so beginners can follow directly from the repository homepage.
+
+### 1. Download and extract
+![Download JMeter and the installer](docs/usage/01-download-and-extract.png)
+
+### 2. Choose the Chinese or English BAT
+![Choose the Chinese or English BAT](docs/usage/02-choose-bat-and-extract.png)
+
+### 3. Close JMeter, run the BAT and choose [1] Install/update
+![Run BAT and install or update](docs/usage/03-run-bat-install.png)
+
+### 4. Open JMeter and add the PerfMon listener
+![Load the PerfMon listener in JMeter](docs/usage/04-load-perfmon-listener.png)
+
+### 5. Start ServerAgent and configure metrics
+![Start ServerAgent and configure metrics](docs/usage/05-configure-serveragent-and-metrics.png)
+
+### 6. Run the test and view the charts
+![View PerfMon charts](docs/usage/06-view-charts.png)
+
+### 7. To restore the previous plugin, run the BAT and choose [2]
+![Restore the previous plugin](docs/usage/07-restore-previous-plugin.png)
 
 ## Quick start
 

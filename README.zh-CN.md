@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文（当前）**
 
+> **新手先看：[7 步图解使用步骤](docs/usage/README.md)。**
+
 面向初学者的 JMeter PerfMon 性能监控插件及配套 Windows ServerAgent。本仓库提供**客户端插件与 Agent 源码、自动化测试、构建配置和说明文档**；可运行的 JAR/ZIP 安装包统一在 GitHub Releases 发布。
 
 > 当前版本线：客户端插件 `3.0.1-local` + ServerAgent Windows Only `3.0.0`。  
@@ -112,7 +114,28 @@ Release 页面：[V3.0.0](https://github.com/RightSearch/PerfMon-RightSearch-3.0
 
 ## 图解使用步骤
 
-带中英文标注的分步截图见：[docs/usage/README.md](docs/usage/README.md)。
+[打开完整的中英文 7 步图解说明](docs/usage/README.md)。下面也直接放上同样的图片，初学者打开仓库首页就能照着操作。
+
+### 1. 下载并解压
+![下载 JMeter 和安装包](docs/usage/01-download-and-extract.png)
+
+### 2. 选择中文版或英文版 BAT
+![选择中文版或英文版 BAT](docs/usage/02-choose-bat-and-extract.png)
+
+### 3. 关闭 JMeter，运行 BAT，输入 1 安装或更新
+![运行 BAT 安装或更新](docs/usage/03-run-bat-install.png)
+
+### 4. 打开 JMeter，添加 PerfMon 监听器
+![在 JMeter 中添加 PerfMon 监听器](docs/usage/04-load-perfmon-listener.png)
+
+### 5. 启动 ServerAgent 并配置监控项
+![启动 ServerAgent 并配置指标](docs/usage/05-configure-serveragent-and-metrics.png)
+
+### 6. 运行测试并查看图表
+![查看 PerfMon 图表](docs/usage/06-view-charts.png)
+
+### 7. 要恢复旧插件：再次运行 BAT，输入 2
+![恢复旧插件](docs/usage/07-restore-previous-plugin.png)
 
 ## Quick start / 快速上手
 
