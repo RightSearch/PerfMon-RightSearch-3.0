@@ -126,7 +126,7 @@ startAgent.bat --tcp-port 4444 --udp-port 0
 3. 双击 `Install-PerfMon-Chinese.bat`（中文界面）或 `Install-PerfMon-English.bat`（英文界面）。安装器会自动查找 JMeter；找不到时会提示输入/粘贴 JMeter 路径，也可以把 JMeter 文件夹拖到该 `.bat` 上。
 4. 安装器自动把旧 `*perfmon*.jar` 移动到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（不是删除），再把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`。
 5. 安装器启动时会按所选语言提示 ServerAgent 用法。配套的 `ServerAgent-Windows-Only-3.0.0.zip` 就在安装器文件夹里：把它解压到独立文件夹（例如 `D:\ServerAgent-3.0.0`，路径建议不含中文、空格或特殊符号），运行 `startAgent.bat --tcp-port 4444 --udp-port 0`，本机 Agent 填 `localhost:4444`，远程 Agent 填服务器 IP:4444，并在远程 Windows 防火墙放行 TCP 4444。ServerAgent 自动使用内置运行时，不需要本机 Java。
-6. 重新启动 JMeter。若要换回旧插件，重新运行安装器，选择 **[2] 恢复安装前的旧插件**，再选择备份。
+6. 重新启动 JMeter。若要换回旧插件，重新运行安装器并选择 **[2] 恢复安装前的旧插件** 即可，**不需要输入备份编号，也不需要选择目录**；安装器会自动使用固定文件夹 `backup\PerfMon-RightSearch\Previous`。
 
 > **重复运行是安全的**：安装器会比较已安装的 all-in-one JAR 与安装包内置版本。若二者相同，会提示“已经安装”，不会覆盖文件，也不会新增备份；若同一目录还残留其他旧 PerfMon JAR，则只备份这些旧文件。备份目录带唯一时间戳，重复运行不会覆盖以前的备份。
 

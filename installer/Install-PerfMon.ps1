@@ -6,8 +6,7 @@
     [Parameter(Position = 2)]
     [string]$Action = "Menu",
     [Parameter(Position = 3)]
-    [string]$PackageVersion = "",
-    [int]$BackupIndex = 0
+    [string]$PackageVersion = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -143,16 +142,6 @@ function Assert-JmeterNotRunning {
     }
 }
 
-function Get-BackupDirectories {
-    param([string]$BackupRoot)
-    if (-not (Test-Path -LiteralPath $BackupRoot)) { return @() }
-    return @(Get-ChildItem -LiteralPath $BackupRoot -Directory -ErrorAction SilentlyContinue |
-        Where-Object {
-            ($_.Name -match '^\d{8}-\d{6}') -and
-            (@(Get-ChildItem -LiteralPath $_.FullName -File -Filter '*.jar' -ErrorAction SilentlyContinue).Count -gt 0)
-        } | Sort-Object LastWriteTime -Descending)
-}
-
 function Invoke-Restore {
     $homePath = Select-JmeterHome
     $extDir = Join-Path $homePath "lib\ext"
@@ -164,38 +153,46 @@ function Invoke-Restore {
     Assert-JmeterNotRunning $homePath
 
     $backupRoot = Join-Path $homePath "backup\PerfMon-RightSearch"
-    $backups = @(Get-BackupDirectories $backupRoot)
-    if ($backups.Count -eq 0) {
+    $previousDir = Join-Path $backupRoot "Previous"
+    $previousJars = @()
+    if (Test-Path -LiteralPath $previousDir -PathType Container) {
+        $previousJars = @(Get-ChildItem -LiteralPath $previousDir -File -Filter '*.jar' -ErrorAction SilentlyContinue | Sort-Object Name)
+    }
+
+    # Backward compatibility: earlier installer builds used timestamped backup folders.
+    # Automatically promote the oldest such backup to the fixed Previous folder.
+    if ($previousJars.Count -eq 0 -and (Test-Path -LiteralPath $backupRoot)) {
+        $legacyBackups = @(Get-ChildItem -LiteralPath $backupRoot -Directory -ErrorAction SilentlyContinue |
+            Where-Object {
+                ($_.Name -match '^\d{8}-\d{6}') -and
+                (@(Get-ChildItem -LiteralPath $_.FullName -File -Filter '*.jar' -ErrorAction SilentlyContinue).Count -gt 0)
+            } | Sort-Object Name)
+        if ($legacyBackups.Count -gt 0) {
+            $legacyJars = @(Get-ChildItem -LiteralPath $legacyBackups[0].FullName -File -Filter '*.jar' | Sort-Object Name)
+            if ($legacyJars.Count -gt 0) {
+                New-Item -ItemType Directory -Path $previousDir -Force | Out-Null
+                foreach ($j in $legacyJars) {
+                    Copy-Item -LiteralPath $j.FullName -Destination (Join-Path $previousDir $j.Name) -Force
+                }
+                $previousJars = @(Get-ChildItem -LiteralPath $previousDir -File -Filter '*.jar' | Sort-Object Name)
+                Write-Ui "已把旧安装器留下的最早备份整理到固定恢复文件夹：$previousDir" "The oldest backup from the earlier installer was organized into the fixed restore folder: $previousDir"
+            }
+        }
+    }
+
+    if ($previousJars.Count -eq 0) {
         Write-Ui "" ""
         Write-Ui "没有找到可恢复的旧插件备份。安装前可能没有旧 PerfMon 插件。" "No previous-plugin backup was found. There may have been no old PerfMon plugin before installation."
-        Write-Ui "备份位置：$backupRoot" "Backup location: $backupRoot"
+        Write-Ui "固定备份位置：$previousDir" "Fixed backup location: $previousDir"
         return
     }
 
-    Write-Ui "" ""
-    Write-Ui "找到以下旧插件备份（最新在前）：" "Available old-plugin backups (newest first):" -Color Cyan
-    for ($i = 0; $i -lt $backups.Count; $i++) {
-        $b = $backups[$i]
-        $names = @(Get-ChildItem -LiteralPath $b.FullName -File -Filter '*.jar' | Sort-Object Name | ForEach-Object { $_.Name }) -join ", "
-        Write-Host ("  [{0}] {1}  —  {2}" -f ($i + 1), $b.Name, $names) -ForegroundColor Yellow
-    }
-    $selectedIndex = $BackupIndex
-    if ($selectedIndex -le 0) {
-        $answer = Read-Host (Get-UiPrompt "选择要恢复的备份编号（直接回车 = 1，最新）" "Choose a backup number (Enter = 1, newest)")
-        if ([string]::IsNullOrWhiteSpace($answer)) { $selectedIndex = 1 }
-        else { [void][int]::TryParse($answer.Trim(), [ref]$selectedIndex) }
-    }
-    if ($selectedIndex -lt 1 -or $selectedIndex -gt $backups.Count) {
-        throw "Invalid backup number. / 备份编号无效。"
-    }
-    $backupDir = $backups[$selectedIndex - 1].FullName
-    $backupJars = @(Get-ChildItem -LiteralPath $backupDir -File -Filter '*.jar' | Sort-Object Name)
-    $backupNames = @($backupJars | ForEach-Object { $_.Name })
+    $backupNames = @($previousJars | ForEach-Object { $_.Name })
     $currentJars = @(Get-ChildItem -LiteralPath $extDir -File -ErrorAction SilentlyContinue |
         Where-Object { ($_.Name -match '(?i)perfmon.*\.jar$') -or ($backupNames -contains $_.Name) })
 
     $alreadyRestored = $true
-    foreach ($bj in $backupJars) {
+    foreach ($bj in $previousJars) {
         $current = Join-Path $extDir $bj.Name
         if (-not (Test-Path -LiteralPath $current -PathType Leaf)) { $alreadyRestored = $false; break }
         if ((Get-FileHash -LiteralPath $current).Hash -ne (Get-FileHash -LiteralPath $bj.FullName).Hash) { $alreadyRestored = $false; break }
@@ -211,7 +208,7 @@ function Invoke-Restore {
     }
 
     Write-Ui "" ""
-    Write-Ui "将从备份恢复以下文件到 lib\ext（备份本身保留）：" "The following files will be restored from backup to lib\ext (the backup is kept):" -Color Cyan
+    Write-Ui "将从固定的旧版备份恢复以下文件到 lib\ext：" "The following files will be restored from the fixed previous-plugin backup to lib\ext:" -Color Cyan
     foreach ($name in $backupNames) { Write-Host ("  - " + $name) -ForegroundColor Cyan }
     $currentJarNames = @($currentJars | ForEach-Object { $_.Name })
     if ($currentJarNames.Count -gt 0) {
@@ -234,7 +231,7 @@ function Invoke-Restore {
                 $moved.Add($j.Name)
             }
         }
-        foreach ($bj in $backupJars) {
+        foreach ($bj in $previousJars) {
             $target = Join-Path $extDir $bj.Name
             Copy-Item -LiteralPath $bj.FullName -Destination $target -Force
             $copied.Add($bj.Name)
@@ -259,7 +256,7 @@ function Invoke-Restore {
             "PerfMon RightSearch restore operation",
             "Restore time / 恢复时间: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
             "JMeter folder / JMeter 目录: $homePath",
-            "Restored from / 使用备份: $backupDir",
+            "Restored from / 使用固定备份: $previousDir",
             "Current plugin files moved here (not deleted) / 当前插件已移到这里（未删除）:",
             ($moved | ForEach-Object { "  $_" })
         )
@@ -270,7 +267,7 @@ function Invoke-Restore {
     Write-Ui "============================================================" "============================================================" -Color Green
     Write-Ui " 恢复完成：旧插件已放回 lib\ext" " Restore complete: the previous plugin is back in lib\ext" -Color Green
     Write-Ui "============================================================" "============================================================" -Color Green
-    Write-Ui "恢复来源：$backupDir" "Restored from: $backupDir"
+    Write-Ui "恢复来源：$previousDir" "Restored from: $previousDir"
     if ($moved.Count -gt 0) {
         Write-Ui "安装器之前放进去的插件已移到安全目录（没有删除）：" "The plugin previously installed by this installer was moved to a safety folder (not deleted):" -Color Yellow
         Write-Host "  $removedDir" -ForegroundColor Yellow
@@ -278,6 +275,7 @@ function Invoke-Restore {
     Write-Ui "请重新启动 JMeter。" "Start JMeter again."
     Write-Ui "" ""
 }
+
 
 function Show-AgentGuide {
     param([string]$AgentZip)
@@ -442,6 +440,18 @@ if ($moved.Count -gt 0) {
         ($moved | ForEach-Object { "  $_" })
     )
     Set-Content -LiteralPath $backupInfo -Value $info -Encoding UTF8
+}
+
+# Keep a fixed, single restore point containing the plugin JARs moved during this install.
+# The timestamped folder above remains as history; the menu's restore action reads only Previous.
+$previousDir = Join-Path $homePath "backup\PerfMon-RightSearch\Previous"
+$hasMovedPerfmon = @($moved | Where-Object { $_ -match '(?i)perfmon.*\.jar$' }).Count -gt 0
+if ($moved.Count -gt 0 -and $hasMovedPerfmon) {
+    if (Test-Path -LiteralPath $previousDir) { Remove-Item -LiteralPath $previousDir -Recurse -Force }
+    New-Item -ItemType Directory -Path $previousDir -Force | Out-Null
+    foreach ($name in $moved) {
+        Copy-Item -LiteralPath (Join-Path $backupDir $name) -Destination (Join-Path $previousDir $name) -Force
+    }
 }
 
 if ($upToDate) {

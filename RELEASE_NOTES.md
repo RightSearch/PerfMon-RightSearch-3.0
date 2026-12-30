@@ -28,7 +28,7 @@ The current release for beginners. Version naming: first edition **V3.0.0** (leg
    - 自动识别并备份旧 `*perfmon*.jar` 到 `$JMETER_HOME\backup\PerfMon-RightSearch\<时间戳>\`（移动备份，不删除）。
    - 把 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` 安装到 `lib\ext\`，不需要在 `lib\` 另放 PerfMon 依赖。
    - 启动时按所选语言显示 ServerAgent 使用方法，并给出内置 Agent ZIP 的路径。
-4. 按窗口提示完成，然后重新启动 JMeter。以后想恢复安装前的旧插件：再次运行同一个 `.bat`，选择 **[2] 恢复安装前的旧插件**，再选择备份目录。
+4. 按窗口提示完成，然后重新启动 JMeter。以后想恢复安装前的旧插件：再次运行同一个 `.bat`，选择 **[2] 恢复安装前的旧插件** 即可；**不需要输入编号或选择目录**，安装器自动使用固定文件夹 `backup\PerfMon-RightSearch\Previous`。
 
 ServerAgent 是独立程序，不在 JMeter 的 `lib\ext` 中运行：
 
@@ -46,7 +46,7 @@ ServerAgent 是独立程序，不在 JMeter 的 `lib\ext` 中运行：
    - It identifies and backs up old `*perfmon*.jar` files to `$JMETER_HOME\backup\PerfMon-RightSearch\<timestamp>\` (a backup, not deletion).
    - It installs `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` into `lib\ext\`; no extra PerfMon dependency is needed in `lib\`.
    - At startup it prints ServerAgent instructions in the selected language, including the path to the bundled Agent ZIP.
-4. Follow the prompts, then start JMeter again. To restore the plugin used before installation: run the same `.bat`, choose **[2] Restore previous PerfMon plugin from backup**, then select a backup folder.
+4. Follow the prompts, then start JMeter again. To restore the plugin used before installation: run the same `.bat` and choose **[2] Restore previous PerfMon plugin from backup**. No number or folder selection is needed; it automatically uses the fixed `backup\PerfMon-RightSearch\Previous` folder.
 
 ServerAgent is a separate application, not a JMeter `lib\ext` plugin:
 
@@ -62,8 +62,9 @@ Old PerfMon plugin JARs and the all-in-one JAR contain the same class names (for
 旧插件与 all-in-one JAR 包含同名类（例如 `kg.apc.jmeter.perfmon.PerfMonCollector`）；同时留在 `lib\ext` 可能加载到旧版本或产生冲突。所以安装器将旧 JAR **移动到备份目录**，不删除。
 
 - Old files are not deleted; they remain in the backup folder.
-- Restore from the menu: run either `.bat`, choose **[2] Restore previous PerfMon plugin from backup**, then pick a backup folder (newest first). The installer lists the JAR names in each backup so the original old plugin can be distinguished from a later backup.
-- Restore copies the selected backup JARs back to `lib\ext` and keeps the backup. Before restoring, it moves current PerfMon JARs to `backup\PerfMon-RightSearch-Removed\<timestamp>\` (not deleted), so even the restore can be reversed. Repeated restore is a no-op; when no backup exists, the installer says so clearly.
+- Restore from the menu: run either `.bat` and choose **[2] Restore previous PerfMon plugin from backup**. No backup list or number input is shown; for novice users it automatically uses the single fixed `backup\PerfMon-RightSearch\Previous` folder.
+- Install/update copies the original PerfMon JARs into `Previous` as the restore point. Timestamped backup folders are internal history only; restore always reads `Previous`. For a JMeter that already has only timestamped backups from an earlier installer build, restore automatically promotes the oldest such backup into `Previous` once.
+- Restore copies the JARs from `Previous` back to `lib\ext` and keeps `Previous`. Before restoring, it moves current PerfMon JARs to `backup\PerfMon-RightSearch-Removed\<timestamp>\` (not deleted), so even the restore can be reversed. Repeated restore is a no-op; when no backup exists, the installer says so clearly.
 - Test plans (`.jmx`) and user data are not modified.
 
 ## Releases / 版本
@@ -99,7 +100,7 @@ The intermediate V3.0.3 package was removed and its work was folded into the cur
 - On a JMeter 5.6.3 copy with the legacy plugin installed: the old `jmeter-plugins-perfmon-3.0.1-local.jar` was moved to backup, `lib\ext` retained only the all-in-one JAR, and JMeter CLI loaded and ran the existing test plan with no `ClassNotFoundException` or XML error.
 - Repeated-run boundary tested: a second run detected the identical all-in-one JAR, printed "already installed", changed no files and created no additional backup. Adding a leftover old PerfMon JAR beside the current all-in-one JAR and rerunning moved only the old JAR to backup. Existing old JARs with multiple entries are handled by the same backup loop, and unique millisecond backup folder names prevent overwriting earlier backups.
 - Same-name/different-content test: replacing the installed `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` with an older JAR of the same name caused the installer to back up that conflicting JAR and install the bundled correct version; the following run was a no-op again.
-- Restore menu tested end-to-end: install backed up the original local JAR; choosing restore (newest backup) moved the installed all-in-one to `backup\PerfMon-RightSearch-Removed\<timestamp>\` and put the original local JAR back into `lib\ext`; a second restore made no change. The same menu is included in the second-edition V3.0.1 installer ZIP (without a bundled Java runtime).
+- Restore menu tested end-to-end with **no backup selection prompt**: install copied the original local JAR to `Previous`; choosing restore automatically moved the installed all-in-one to `backup\PerfMon-RightSearch-Removed\<timestamp>\` and put the original local JAR back into `lib\ext`; a second restore made no change. A copy with only old timestamped backups was also migrated automatically to `Previous`. The same menu is included in the second-edition V3.0.1 installer ZIP (without a bundled Java runtime).
 - Client: 69 JUnit tests pass; Agent: 164 tests pass. Legacy V3.0.0 installation is still verified separately.
 
 License: Apache-2.0 for the project (based on undera/perfmon-agent and undera/jmeter-plugins); bundled OpenJDK runtime under GPLv2+CE.  

@@ -36,9 +36,10 @@ Install / update
 - Restart JMeter after installation.
 
 Restore the previous plugin
-- Re-run the `.bat`, choose [2], pick a backup folder (newest listed first), and follow the prompts.
-- Backups are under backup\PerfMon-RightSearch\; the installer lists the JAR names in each backup.
-- Restore copies the selected backup JARs back to lib\ext and keeps the backup.
+- Re-run the `.bat` and choose [2]. No backup number or folder selection is needed: it automatically
+  restores from the fixed folder backup\PerfMon-RightSearch\Previous.
+- During install/update the original PerfMon JARs are copied to Previous as the restore point; timestamped folders are history only.
+- Restore copies the JARs from Previous back to lib\ext and keeps the Previous folder.
 - Current PerfMon JARs are first moved to backup\PerfMon-RightSearch-Removed\<timestamp>\ (not deleted).
 - Restore is idempotent; if there is no backup, the installer says so clearly.
 - Restart JMeter after restoring.
@@ -91,9 +92,10 @@ Notes
 - 安装后重新启动 JMeter。
 
 【恢复旧插件】
-- 再次运行 `.bat`，选择 [2]，按提示选择备份目录（最新在前）。
-- 备份位于 backup\PerfMon-RightSearch\；安装器会列出每个备份里的 JAR 文件名。
-- 恢复会把所选备份的 JAR 复制回 lib\ext，原备份保留。
+- 再次运行 `.bat`，选择 [2] 即可，**不需要输入备份编号，也不需要选择目录**；安装器会自动从固定文件夹
+  backup\PerfMon-RightSearch\Previous 恢复。
+- 安装/更新时原 PerfMon JAR 会复制到 `Previous` 作为恢复点；带时间戳的文件夹仅作为内部历史保留。
+- 恢复会把 `Previous` 里的 JAR 复制回 lib\ext，`Previous` 本身保留。
 - 恢复前会把当前 PerfMon JAR 移到 backup\PerfMon-RightSearch-Removed\<时间戳>\（不删除）。
 - 重复恢复不会改变文件；没有任何备份时会明确提示。
 - 恢复后重新启动 JMeter。
