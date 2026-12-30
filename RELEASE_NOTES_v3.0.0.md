@@ -5,9 +5,10 @@ This release bundles the beginner-friendly JMeter PerfMon client plugin with its
 
 ## Downloads
 
-- `PerfMon-Plugin-3.0.1-Bundle.zip` — **推荐**：包含插件 JAR 与两个必需的公共依赖，全新 JMeter 可直接合并到 `lib/`。
+- `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` — **全新 JMeter 最简安装（推荐）**：单个 JAR，内含插件和两个运行依赖；只需复制到 `$JMETER_HOME/lib/ext/`。
 - `ServerAgent-Windows-Only-3.0.0.zip` — 配套的 Windows ServerAgent。
-- `jmeter-plugins-perfmon-3.0.1-local.jar` — 单独插件 JAR（适用于已安装两个依赖的环境）。
+- `PerfMon-Plugin-3.0.1-Bundle.zip` — 可选：模块化插件 JAR 加两个依赖的完整目录包。
+- `jmeter-plugins-perfmon-3.0.1-local.jar` — 原模块化插件 JAR（适用于已安装两个依赖的环境）。
 - `jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar` — 单独依赖文件，放入 `$JMETER_HOME/lib/`。
 - `SHA256SUMS.txt` — 发布资产校验值。源码仅维护在 Git 仓库，安装包统一通过 Releases 发布。
 
@@ -40,13 +41,13 @@ This release bundles the beginner-friendly JMeter PerfMon client plugin with its
 ## Quick start (Chinese)
 
 1. 解压 `ServerAgent-Windows-Only-3.0.0.zip`，在 Windows 中运行 `startAgent.bat --tcp-port 4444 --udp-port 0`（需要 Java 8+）。
-2. 关闭 JMeter。全新环境建议下载 `PerfMon-Plugin-3.0.1-Bundle.zip`，解压后将其中的 `lib` 文件夹合并到 `$JMETER_HOME`。手动安装时：`jmeter-plugins-cmn-jmeter-0.7.jar` 和 `perfmon-2.2.2.jar` 放入 `$JMETER_HOME/lib/`，`jmeter-plugins-perfmon-3.0.1-local.jar` 放入 `$JMETER_HOME/lib/ext/`。删除旧的 PerfMon 插件 JAR，重启 JMeter。仅复制插件 JAR 可能因缺少 `CorrectedResultCollector` 而无法打开旧计划。
+2. 关闭 JMeter。全新环境最简单：下载 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`，只把这一个 JAR 复制到 `$JMETER_HOME/lib/ext/`；它已包含两个运行依赖，无需再复制其他 JAR。删除旧的 PerfMon 插件 JAR 后重启 JMeter。若使用模块化安装：可下载 `PerfMon-Plugin-3.0.1-Bundle.zip` 并将其中 `lib` 文件夹合并到 `$JMETER_HOME`；仅复制模块化插件 JAR 可能因缺少 `CorrectedResultCollector` 而无法打开旧计划。
 3. 添加监听器 `PerfMon Metrics Collector — modified by RightSearch for beginners`，填写 `localhost:4444`，选择指标与刷新间隔后运行测试。
 
 ## Quick start (English)
 
 1. Extract `ServerAgent-Windows-Only-3.0.0.zip` and run `startAgent.bat --tcp-port 4444 --udp-port 0` on Windows (Java 8+).
-2. Close JMeter. For a fresh JMeter, use `PerfMon-Plugin-3.0.1-Bundle.zip`: extract it and merge its `lib` folder into `$JMETER_HOME` (it contains the plugin in `lib/ext/` and the two required dependencies `jmeter-plugins-cmn-jmeter-0.7.jar` and `perfmon-2.2.2.jar` in `lib/`). Remove old PerfMon plugin JARs and restart JMeter.
+2. Close JMeter. For a fresh installation, download `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` and copy that single JAR into `$JMETER_HOME/lib/ext/`. It already contains the two runtime dependencies. Remove old PerfMon plugin JARs and restart JMeter. The modular option is `PerfMon-Plugin-3.0.1-Bundle.zip`: merge its `lib` folder into `$JMETER_HOME` (plugin in `lib/ext/`, dependencies in `lib/`).
 3. Add `PerfMon Metrics Collector — modified by RightSearch for beginners`, enter `localhost:4444`, choose a metric/parameter and run the test.
 
 Source, detailed documentation, changelog and license: see repository root `README.md`.

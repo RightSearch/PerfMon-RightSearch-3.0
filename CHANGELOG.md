@@ -6,6 +6,8 @@
   外还需要公共库 `jmeter-plugins-cmn-jmeter-0.7.jar`（包含 `CorrectedResultCollector`）与
   `perfmon-2.2.2.jar`，分别放 `lib/`，插件放 `lib/ext/`。新增
   `PerfMon-Plugin-3.0.1-Bundle.zip` 作为 GitHub Release 资产发布，包含三者及安装说明。
+  **最简安装**：新增 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`，合并插件和上述两个依赖；
+  全新 JMeter 只需将这一个 JAR 放入 `lib/ext/`。已在干净 JMeter 5.6.3 环境验证旧计划加载。
   仓库只保留源码和文档，不提交 `dist/` 或构建产物。
 - 初学者指标目录：只保留 6 个常用指标家族、11 个子项：
   CPU（使用率/空闲率）、Memory（使用率%/已用量GB）、Swap（已用GB）、
