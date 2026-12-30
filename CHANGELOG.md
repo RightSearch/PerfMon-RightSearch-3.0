@@ -5,6 +5,7 @@
 ## Third edition V3.0.2 — current release
 
 - Added prominent Chinese/English usage-order warnings in README, installer output and package README: close JMeter, run the `.bat` installer first, then open JMeter; re-run the installer if JMeter is moved to another folder.
+- Windows 10 21H2 console compatibility: removed the forced `chcp 65001` from both `.bat` launchers so the console keeps the system code page (936 on Chinese Windows) and displays the Chinese UI correctly. Package `.txt` guides are UTF-8 with BOM for legacy Notepad detection.
 - Added `PerfMon-RightSearch-3.0.2-Windows-Installer.zip`, the single complete Windows package for beginners.
 - The ZIP contains `Install-PerfMon-English.bat`, `Install-PerfMon-Chinese.bat`, the shared `Install-PerfMon.ps1`, `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`, `ServerAgent-Windows-Only-3.0.0.zip`, `README.txt`, `LICENSE` and `NOTICE.md`.
 - Two clearly named `.bat` entry points: `Install-PerfMon-English.bat` shows an English UI; `Install-PerfMon-Chinese.bat` shows a Chinese UI. Both use the same safe installer logic.

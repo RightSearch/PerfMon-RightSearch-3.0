@@ -1,4 +1,4 @@
-PerfMon RightSearch Third Edition - Windows Installer (V3.0.2)
+﻿PerfMon RightSearch Third Edition - Windows Installer (V3.0.2)
 PerfMon RightSearch 第三版 · Windows 一键安装器（V3.0.2，内置 ServerAgent 与 Java 运行时）
 ================================================================
 

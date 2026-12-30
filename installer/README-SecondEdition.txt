@@ -1,4 +1,4 @@
-PerfMon RightSearch Second Edition - Windows Installer (V3.0.1, no bundled Java runtime)
+﻿PerfMon RightSearch Second Edition - Windows Installer (V3.0.1, no bundled Java runtime)
 PerfMon RightSearch 第二版 · Windows 一键安装器（V3.0.1，不内置 Java 运行时）
 ================================================================
 
