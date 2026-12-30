@@ -97,6 +97,7 @@ mvn -s ../settings.xml -B -f pom.xml "-DargLine=--add-opens java.base/java.util=
 - Runtime validation passed on the actual JMeter 5.6.3 library `jmeter-plugins-cmn-jmeter-0.7.jar` classpath (compiled against 0.8; only common APIs are used).
 - **Installation options**:
 - **Third edition V3.0.2 (recommended for beginners)**: download `PerfMon-RightSearch-3.0.2-Windows-Installer.zip` from the V3.0.2 Release, extract it, and run `Install-PerfMon-English.bat` for the English UI or `Install-PerfMon-Chinese.bat` for the Chinese UI. It backs up old `*perfmon*.jar` files to `backup\PerfMon-RightSearch\<timestamp>\`, installs the all-in-one JAR, and includes the matching `ServerAgent-Windows-Only-3.0.0.zip` with a bundled minimal Java runtime; ServerAgent startup instructions are shown in the selected language.
+- **Second edition V3.0.1 (manual single file, no bundled runtime)**: from the V3.0.1 Release, copy `jmeter-plugins-perfmon-3.0.1-all-in-one.jar` to `$JMETER_HOME/lib/ext/`; the matching standalone `ServerAgent-Windows-Only-3.0.0.zip` requires Java 8+ on the machine where it runs.
 - **Legacy release V3.0.0 (modular)**: copy `jmeter-plugins-perfmon-3.0.1-local.jar` to `$JMETER_HOME/lib/ext/` and place `jmeter-plugins-cmn-jmeter-0.7.jar` plus `perfmon-2.2.2.jar` in `$JMETER_HOME/lib/`; or use the V3.0.0 `PerfMon-Plugin-3.0.1-Bundle.zip`. Remove old PerfMon plugin JARs and restart JMeter. Install only one edition in a given JMeter copy.
 
 ## Known limits

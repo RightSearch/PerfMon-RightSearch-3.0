@@ -1,8 +1,8 @@
 # PerfMon RightSearch 3.0.2 — Third Edition: Windows Installer with Bundled ServerAgent and Java Runtime / 第三版：内置 ServerAgent 与 Java 运行时的 Windows 一键安装包
 
-The current release for beginners. Version naming: first edition **V3.0.0** (legacy modular), second edition **V3.0.1** (single-file manual install, superseded), third edition **V3.0.2** (this release). The legacy V3.0.0 release is kept separately; only one edition should be installed in a given JMeter copy.
+The current release for beginners. Version naming: first edition **V3.0.0** (legacy modular), second edition **V3.0.1** (single-file manual install, no bundled runtime), third edition **V3.0.2** (this release). All three editions are kept in separate Releases; only one edition should be installed in a given JMeter copy.
 
-面向初学者的当前版本。版本命名：第一版 **V3.0.0**（旧版模块化）、第二版 **V3.0.1**（单文件手动安装，已由当前版替代）、第三版 **V3.0.2**（本次发布）。兼容旧版 V3.0.0 单独保留；同一个 JMeter 一次只安装一个版本。
+面向初学者的当前版本。版本命名：第一版 **V3.0.0**（旧版模块化）、第二版 **V3.0.1**（单文件手动安装，不内置运行时）、第三版 **V3.0.2**（本次发布）。三个版本分别保留在独立 Release；同一个 JMeter 一次只安装一个版本。
 
 ## Download / 下载
 
@@ -69,10 +69,10 @@ Old PerfMon plugin JARs and the all-in-one JAR contain the same class names (for
 | Edition | Version | Status / Install |
 |---|---|---|
 | Third edition | **V3.0.2** (current) | Complete Windows installer with bundled ServerAgent and Java runtime |
-| Second edition | V3.0.1 | Superseded single-file manual install; merged into the current release |
+| [Second edition](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.1) | V3.0.1 (available) | Single-file manual install without a bundled runtime; its standalone Agent requires Java 8+ |
 | [First edition](https://github.com/RightSearch/PerfMon-RightSearch-3.0/releases/tag/V3.0.0) | V3.0.0 (legacy) | Kept for existing modular setups: plugin JAR + two dependencies, or the Bundle |
 
-Intermediate standalone V3.0.1/V3.0.3 packages have been removed from Releases to keep the download page clean. Install only one edition in a given JMeter copy.
+The intermediate V3.0.3 package was removed and its work was folded into the current V3.0.2 third edition. The second-edition V3.0.1 Release is retained. Install only one edition in a given JMeter copy.
 
 ## Runtime and licensing / 运行时与许可
 

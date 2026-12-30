@@ -17,11 +17,11 @@
 - 重复运行行为：第二次运行会识别到相同的 all-in-one JAR，直接提示“已经安装”并退出，不覆盖文件、不新增备份；若同一目录残留其他旧 JAR，只备份这些旧文件。备份目录名包含毫秒并在必要时添加后缀，避免快速重复运行时目录冲突。
 - 冲突情况：若同名 all-in-one JAR 的内容不同（哈希不一致），会将它当作旧 JAR 移入备份，再安装安装包内正确的版本。
 
-## 第二版 V3.0.1 — 已由当前版替代的单文件手动安装版
+## 第二版 V3.0.1 — 单文件手动安装版（独立保留）
 
 - 把客户端插件与运行依赖合并为 `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`；全新 JMeter 只需在 `lib/ext/` 放这个 JAR。
 - 同时提供原模块化文件和 `PerfMon-Plugin-3.0.1-Bundle.zip`（`jmeter-plugins-perfmon-3.0.1-local.jar`、`jmeter-plugins-cmn-jmeter-0.7.jar`、`perfmon-2.2.2.jar`），给已有环境使用。
-- 已由第三版安装器替代：安装器仍使用同一个 all-in-one JAR，并自动备份旧插件 JAR。独立的 V3.0.1 Release 不再发布，版本号仅作为历史保留。
+- 根据反馈恢复为独立 Release：V3.0.1 保留单文件 `all-in-one.jar`、**不含内置 Java 运行时**的独立 `ServerAgent-Windows-Only-3.0.0.zip` 和 `SHA256SUMS.txt`。这是给已经安装 Java 8+ 的用户使用的手动安装版本；第三版 V3.0.2 是当前推荐的、带内置运行时的一键安装版。
 
 ## 第一版 V3.0.0 — 兼容旧版的模块化版本
 

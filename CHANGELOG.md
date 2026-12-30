@@ -17,11 +17,11 @@
 - Re-run behavior: a second run detects the identical all-in-one JAR and exits without overwriting or creating a new backup; leftover old JARs are backed up separately. Backup folder names include milliseconds and a suffix if needed, avoiding collisions on quick repeated runs.
 - Conflict case: if a same-named all-in-one JAR has different content (hash mismatch), it is treated as an old JAR, moved to backup, and the correct bundled version is installed.
 
-## Second edition V3.0.1 — superseded single-file manual package
+## Second edition V3.0.1 — single-file manual package (available)
 
 - Packaged the client plugin with its runtime dependencies as `jmeter-plugins-perfmon-3.0.1-all-in-one.jar`; on a fresh JMeter only this JAR is needed in `lib/ext/`.
 - Also provided the original modular files (`jmeter-plugins-perfmon-3.0.1-local.jar`, `jmeter-plugins-cmn-jmeter-0.7.jar`, `perfmon-2.2.2.jar`) and `PerfMon-Plugin-3.0.1-Bundle.zip` for existing setups.
-- Superseded by the third-edition installer, which keeps the same all-in-one JAR and backs up old plugin JARs automatically. The standalone V3.0.1 Release is no longer published; its version number is kept here for history.
+- Restored as a separate Release after user feedback: the V3.0.1 Release keeps the single-file `all-in-one.jar`, the standalone `ServerAgent-Windows-Only-3.0.0.zip` **without a bundled Java runtime**, and `SHA256SUMS.txt`. It is the manual alternative for users who already have Java 8+; the third edition V3.0.2 is the recommended current installer with a bundled runtime.
 
 ## First edition V3.0.0 — legacy modular release
 
