@@ -5,6 +5,7 @@
 
 $ErrorActionPreference = "Stop"
 $BundleJarName = "jmeter-plugins-perfmon-3.0.1-all-in-one.jar"
+$AgentZipName = "ServerAgent-Windows-Only-3.0.0.zip"
 
 function Resolve-JmeterHome {
     param([string]$PathText)
@@ -61,7 +62,7 @@ function Find-JmeterCandidates {
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " PerfMon RightSearch 3.0.2 - 一键安装器 / One-Click Installer" -ForegroundColor Cyan
+Write-Host " PerfMon RightSearch 3.0.3 - 一键安装器 / One-Click Installer" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "中文：安装器会自动识别并备份旧的 PerfMon 插件 JAR，不需要你手动寻找或删除；旧文件可恢复。"
 Write-Host "EN:   The installer finds and backs up old PerfMon plugin JARs for you."
@@ -69,12 +70,37 @@ Write-Host "      You do not need to find or delete them manually; backups are r
 Write-Host ""
 
 $sourceJar = Join-Path $PSScriptRoot $BundleJarName
+$agentZip = Join-Path $PSScriptRoot $AgentZipName
 if (-not (Test-Path -LiteralPath $sourceJar -PathType Leaf)) {
     throw "安装包缺少 $BundleJarName，请重新解压完整的安装 ZIP。 / Missing $BundleJarName. Please extract the complete installer ZIP again."
 }
 if ((Get-Item -LiteralPath $sourceJar).Length -lt 300000) {
     throw "安装包中的 $BundleJarName 不完整，请重新下载或重新解压。 / The bundled $BundleJarName is incomplete. Download and extract the ZIP again."
 }
+
+Write-Host ""
+Write-Host "ServerAgent 使用说明 / How to use ServerAgent" -ForegroundColor Cyan
+if (Test-Path -LiteralPath $agentZip -PathType Leaf) {
+    Write-Host "本安装包已内置配套 Agent：$AgentZipName"
+    Write-Host "The matching Agent is bundled in this installer package: $AgentZipName"
+    Write-Host "Agent ZIP 位置 / Agent ZIP path: $agentZip"
+} else {
+    Write-Host "安装包中未找到 $AgentZipName，请从 GitHub Release 单独下载。"
+    Write-Host "$AgentZipName was not found in this package; download it from the GitHub Release."
+}
+Write-Host "1. 本机监控：把 $AgentZipName 解压到独立文件夹（不要放进 JMeter 目录），"
+Write-Host "   运行 startAgent.bat --tcp-port 4444 --udp-port 0，并保持窗口打开。"
+Write-Host "   Local monitoring: extract $AgentZipName to a separate folder (not inside JMeter),"
+Write-Host "   run startAgent.bat --tcp-port 4444 --udp-port 0 and keep that window open."
+Write-Host "2. 监控其他 Windows 服务器：把解压后的整个文件夹复制到那台机器再运行；"
+Write-Host "   确保该机器防火墙允许 TCP 4444 入站。"
+Write-Host "   Remote monitoring: copy the extracted folder to that Windows server and run it there;"
+Write-Host "   allow inbound TCP 4444 in that server's firewall."
+Write-Host "3. 然后启动 JMeter，在 PerfMon 监听器里填写：主机 localhost（本机）或服务器 IP（远程），端口 4444。"
+Write-Host "   Then start JMeter and set Host to localhost (local Agent) or the server IP (remote), Port 4444."
+Write-Host "4. 若 Agent 没有启动，插件会显示中英文提示，不会抛出一屏 Java 异常。"
+Write-Host "   If the Agent is not running, the plugin shows a bilingual notice instead of a Java error stack trace."
+Write-Host ""
 
 $homePath = Resolve-JmeterHome $JmeterHome
 if (-not $homePath) {
@@ -175,7 +201,7 @@ try {
 if ($moved.Count -gt 0) {
     $backupInfo = Join-Path $backupDir "backup-info.txt"
     $info = @(
-        "PerfMon RightSearch 3.0.2 one-click installer automatic backup",
+        "PerfMon RightSearch 3.0.3 one-click installer automatic backup",
         "Backup time / 备份时间: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
         "JMeter folder / 原 JMeter 目录: $homePath",
         "Files moved from lib/ext (not deleted) / 以下原 lib/ext 文件已被移到这里（未删除）:",
@@ -199,4 +225,6 @@ if ($moved.Count -gt 0) {
 Write-Host ""
 Write-Host "请关闭原来的 JMeter 窗口，然后重新启动 JMeter。 / Close JMeter and start it again."
 Write-Host "all-in-one JAR 已内置依赖，不需要在 lib\ 放其他 PerfMon 依赖。 / The all-in-one JAR bundles its dependencies; no extra PerfMon JARs are needed in lib\."
+Write-Host "配套 ServerAgent 压缩包位于 / Bundled ServerAgent ZIP: $agentZip"
+Write-Host "解压后运行 startAgent.bat --tcp-port 4444 --udp-port 0；使用说明见上方。 / Extract it and run startAgent.bat --tcp-port 4444 --udp-port 0; see the guide above."
 Write-Host ""
